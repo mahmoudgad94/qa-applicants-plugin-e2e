@@ -1,0 +1,92 @@
+{
+ "group": "keyboard",
+ "engine": "chromium",
+ "results": [
+  {
+   "id": "E30",
+   "area": "Accessibility",
+   "title": "Keyboard only, original: tab order and visible focus",
+   "expected": "Tab follows the visual order and every focused field shows a focus ring.",
+   "actual": "Order: qa_test_fullname > qa_test_nickname > qa_test_address > qa_test_dob_d > qa_test_dob_m > qa_test_dob_y > qa_test_email > qa_test_web > Submit. Focus visible on 9 of 9.",
+   "status": "PASS",
+   "img": "keyboard-keyboard-original",
+   "data": {
+    "order": [
+     "qa_test_fullname",
+     "qa_test_nickname",
+     "qa_test_address",
+     "qa_test_dob_d",
+     "qa_test_dob_m",
+     "qa_test_dob_y",
+     "qa_test_email",
+     "qa_test_web",
+     "Submit"
+    ],
+    "visible": [
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true
+    ]
+   }
+  },
+  {
+   "id": "E32",
+   "area": "Accessibility",
+   "title": "Keyboard only, original: Enter in a field saves the form",
+   "expected": "Form submits and returns with a notice.",
+   "actual": "Returned to page: True; notices: ['Settings saved.\\n\\nDismiss this notice.'].",
+   "status": "PASS",
+   "img": null,
+   "data": {}
+  },
+  {
+   "id": "E31",
+   "area": "Accessibility",
+   "title": "Keyboard only, fixed: tab order and visible focus",
+   "expected": "Tab follows the visual order and every focused field shows a focus ring.",
+   "actual": "Order: qa_test_fullname > qa_test_nickname > qa_test_address > qa_test_dob_d > qa_test_dob_m > qa_test_dob_y > qa_test_email > qa_test_web > submit. Focus visible on 9 of 9.",
+   "status": "PASS",
+   "img": "keyboard-keyboard-fixed",
+   "data": {
+    "order": [
+     "qa_test_fullname",
+     "qa_test_nickname",
+     "qa_test_address",
+     "qa_test_dob_d",
+     "qa_test_dob_m",
+     "qa_test_dob_y",
+     "qa_test_email",
+     "qa_test_web",
+     "submit"
+    ],
+    "visible": [
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true
+    ]
+   }
+  },
+  {
+   "id": "E33",
+   "area": "Accessibility",
+   "title": "Keyboard only, fixed: Enter in a field saves the form",
+   "expected": "Form submits and returns with a notice.",
+   "actual": "Returned to page: True; notices: ['Settings saved.\\n\\nDismiss this notice.'].",
+   "status": "PASS",
+   "img": null,
+   "data": {}
+  }
+ ]
+}

@@ -1,0 +1,251 @@
+
+================================================================================
+
+  (Run Starting)
+
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ Cypress:        16.5.1                                                                         │
+  │ Browser:        Electron 150 (headless) (deprecated)                                           │
+  │ Node Version:   v24.13.0                  │
+  │ Specs:          1 found (settings-bugs.cy.js)                                                  │
+  │ Searched:       cypress/e2e/**/*.cy.js                                                         │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+Warning: The Electron browser is deprecated as a test browser and will be removed in a future version of Cypress.
+
+Switch to Chrome or another installed browser to avoid a breaking change when you upgrade.
+
+Read more about supported browsers: https://on.cypress.io/launching-browsers
+
+
+────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                    
+  Running:  settings-bugs.cy.js                                                             (1 of 1)
+{
+  "stats": {
+    "suites": 1,
+    "tests": 11,
+    "passes": 11,
+    "pending": 0,
+    "failures": 0,
+    "start": "2026-12-10T08:40:23.362Z",
+    "end": "2026-12-10T08:41:21.016Z",
+    "duration": 57654
+  },
+  "tests": [
+    {
+      "title": "BUG-01: saves the nickname",
+      "fullTitle": "QA Test settings page BUG-01: saves the nickname",
+      "file": null,
+      "duration": 11106,
+      "currentRetry": 0,
+      "err": {}
+    },
+    {
+      "title": "BUG-02: saves and changes the website",
+      "fullTitle": "QA Test settings page BUG-02: saves and changes the website",
+      "file": null,
+      "duration": 6966,
+      "currentRetry": 0,
+      "err": {}
+    },
+    {
+      "title": "BUG-04: keeps the last valid email when an invalid one is rejected",
+      "fullTitle": "QA Test settings page BUG-04: keeps the last valid email when an invalid one is rejected",
+      "file": null,
+      "duration": 7770,
+      "currentRetry": 0,
+      "err": {}
+    },
+    {
+      "title": "BUG-05: rejects an empty required nickname and accepts an empty optional address",
+      "fullTitle": "QA Test settings page BUG-05: rejects an empty required nickname and accepts an empty optional address",
+      "file": null,
+      "duration": 6826,
+      "currentRetry": 0,
+      "err": {}
+    },
+    {
+      "title": "BUG-06: lists all 12 months, including October",
+      "fullTitle": "QA Test settings page BUG-06: lists all 12 months, including October",
+      "file": null,
+      "duration": 728,
+      "currentRetry": 0,
+      "err": {}
+    },
+    {
+      "title": "BUG-07: accepts 1950 (inside 1900-2017) and rejects 1990abc",
+      "fullTitle": "QA Test settings page BUG-07: accepts 1950 (inside 1900-2017) and rejects 1990abc",
+      "file": null,
+      "duration": 7860,
+      "currentRetry": 0,
+      "err": {}
+    },
+    {
+      "title": "BUG-08: rejects 31 February",
+      "fullTitle": "QA Test settings page BUG-08: rejects 31 February",
+      "file": null,
+      "duration": 3507,
+      "currentRetry": 0,
+      "err": {}
+    },
+    {
+      "title": "BUG-09: accepts a hyphenated name and rejects symbols",
+      "fullTitle": "QA Test settings page BUG-09: accepts a hyphenated name and rejects symbols",
+      "file": null,
+      "duration": 7020,
+      "currentRetry": 0,
+      "err": {}
+    },
+    {
+      "title": "BUG-10: rejects a javascript: URL",
+      "fullTitle": "QA Test settings page BUG-10: rejects a javascript: URL",
+      "file": null,
+      "duration": 3405,
+      "currentRetry": 0,
+      "err": {}
+    },
+    {
+      "title": "BUG-13: gives every field a label",
+      "fullTitle": "QA Test settings page BUG-13: gives every field a label",
+      "file": null,
+      "duration": 788,
+      "currentRetry": 0,
+      "err": {}
+    },
+    {
+      "title": "BUG-12: keeps a side margin on a 375 px phone screen",
+      "fullTitle": "QA Test settings page BUG-12: keeps a side margin on a 375 px phone screen",
+      "file": null,
+      "duration": 1496,
+      "currentRetry": 0,
+      "err": {}
+    }
+  ],
+  "pending": [],
+  "failures": [],
+  "passes": [
+    {
+      "title": "BUG-01: saves the nickname",
+      "fullTitle": "QA Test settings page BUG-01: saves the nickname",
+      "file": null,
+      "duration": 11106,
+      "currentRetry": 0,
+      "err": {}
+    },
+    {
+      "title": "BUG-02: saves and changes the website",
+      "fullTitle": "QA Test settings page BUG-02: saves and changes the website",
+      "file": null,
+      "duration": 6966,
+      "currentRetry": 0,
+      "err": {}
+    },
+    {
+      "title": "BUG-04: keeps the last valid email when an invalid one is rejected",
+      "fullTitle": "QA Test settings page BUG-04: keeps the last valid email when an invalid one is rejected",
+      "file": null,
+      "duration": 7770,
+      "currentRetry": 0,
+      "err": {}
+    },
+    {
+      "title": "BUG-05: rejects an empty required nickname and accepts an empty optional address",
+      "fullTitle": "QA Test settings page BUG-05: rejects an empty required nickname and accepts an empty optional address",
+      "file": null,
+      "duration": 6826,
+      "currentRetry": 0,
+      "err": {}
+    },
+    {
+      "title": "BUG-06: lists all 12 months, including October",
+      "fullTitle": "QA Test settings page BUG-06: lists all 12 months, including October",
+      "file": null,
+      "duration": 728,
+      "currentRetry": 0,
+      "err": {}
+    },
+    {
+      "title": "BUG-07: accepts 1950 (inside 1900-2017) and rejects 1990abc",
+      "fullTitle": "QA Test settings page BUG-07: accepts 1950 (inside 1900-2017) and rejects 1990abc",
+      "file": null,
+      "duration": 7860,
+      "currentRetry": 0,
+      "err": {}
+    },
+    {
+      "title": "BUG-08: rejects 31 February",
+      "fullTitle": "QA Test settings page BUG-08: rejects 31 February",
+      "file": null,
+      "duration": 3507,
+      "currentRetry": 0,
+      "err": {}
+    },
+    {
+      "title": "BUG-09: accepts a hyphenated name and rejects symbols",
+      "fullTitle": "QA Test settings page BUG-09: accepts a hyphenated name and rejects symbols",
+      "file": null,
+      "duration": 7020,
+      "currentRetry": 0,
+      "err": {}
+    },
+    {
+      "title": "BUG-10: rejects a javascript: URL",
+      "fullTitle": "QA Test settings page BUG-10: rejects a javascript: URL",
+      "file": null,
+      "duration": 3405,
+      "currentRetry": 0,
+      "err": {}
+    },
+    {
+      "title": "BUG-13: gives every field a label",
+      "fullTitle": "QA Test settings page BUG-13: gives every field a label",
+      "file": null,
+      "duration": 788,
+      "currentRetry": 0,
+      "err": {}
+    },
+    {
+      "title": "BUG-12: keeps a side margin on a 375 px phone screen",
+      "fullTitle": "QA Test settings page BUG-12: keeps a side margin on a 375 px phone screen",
+      "file": null,
+      "duration": 1496,
+      "currentRetry": 0,
+      "err": {}
+    }
+  ]
+}
+  (Results)
+
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ Tests:        11                                                                               │
+  │ Passing:      11                                                                               │
+  │ Failing:      0                                                                                │
+  │ Pending:      0                                                                                │
+  │ Skipped:      0                                                                                │
+  │ Screenshots:  0                                                                                │
+  │ Video:        true                                                                             │
+  │ Duration:     57 seconds                                                                       │
+  │ Spec Ran:     settings-bugs.cy.js                                                              │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+
+  (Video)
+
+  -  Started compressing: Compressing to 32 CRF                                                     
+  -  Finished compressing: 1 second                                                  
+
+  -  Video output: e2e/cypress/cypress/videos/settings-bugs.cy.js.mp4
+
+
+================================================================================
+
+  (Run Finished)
+
+
+       Spec                                              Tests  Passing  Failing  Pending  Skipped  
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ ✔  settings-bugs.cy.js                      00:57       11       11        -        -        - │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+    ✔  All specs passed!                        00:57       11       11        -        -        -  
+

@@ -1,0 +1,9 @@
+{"steps":[
+ {"step":"installPlugin","pluginData":{"resource":"wordpress.org/plugins","slug":"wp-smushit"}},
+ {"step":"installPlugin","pluginData":{"resource":"wordpress.org/plugins","slug":"forminator"}},
+ {"step":"installPlugin","pluginData":{"resource":"wordpress.org/plugins","slug":"hummingbird-performance"}},
+ {"step":"activatePlugin","pluginPath":"qa-applicants-task/qa-applicants-task.php"},
+ {"step":"wp-cli","command":"wp user create editor1 editor1@example.com --role=editor --user_pass=password"},
+ {"step":"wp-cli","command":"wp user create author1 author1@example.com --role=author --user_pass=password"},
+ {"step":"wp-cli","command":"wp user create subscriber1 subscriber1@example.com --role=subscriber --user_pass=password"}
+]}

@@ -1,0 +1,107 @@
+{
+ "group": "rtl",
+ "engine": "chromium",
+ "results": [
+  {
+   "id": "E20",
+   "area": "Localization / RTL",
+   "title": "Arabic (RTL) admin, desktop: layout",
+   "expected": "Page mirrors right-to-left; no sideways scroll; no field cut at the edge.",
+   "actual": "dir=rtl lang=ar; sideways scroll: False; fields at edge: 0.",
+   "status": "PASS",
+   "img": "rtl-arabic-desktop",
+   "data": {
+    "dir": "rtl",
+    "lang": "ar",
+    "overflow": false,
+    "cut": 0,
+    "english": [
+     "QA Test",
+     "How to do test",
+     "You can enter various options here. Do any tests you need to ensure all fields are working properly.",
+     "In test results submit a description of all the tests you have done and results as pass or fail. You can provide multiple tests for single field.",
+     "Settings",
+     "Full Name *",
+     "Nickname *",
+     "Address",
+     "Date of Birth Day",
+     "Date of Birth Month",
+     "Date of Birth Year",
+     "Email Address *"
+    ]
+   }
+  },
+  {
+   "id": "E22",
+   "area": "Localization / RTL",
+   "title": "Arabic admin: plugin text can be translated",
+   "expected": "Labels, headings and messages follow the site language.",
+   "actual": "English text left in the Arabic screen: QA Test, How to do test, You can enter various options here. Do any tests you need to ensure all fields are working properly., In test results submit a description of all the tests you have done and results as pass or fail. You can provide multiple tests for single field., Settings, Full Name *, Nickname *, Address.",
+   "status": "FAIL",
+   "img": null,
+   "data": {
+    "dir": "rtl",
+    "lang": "ar",
+    "overflow": false,
+    "cut": 0,
+    "english": [
+     "QA Test",
+     "How to do test",
+     "You can enter various options here. Do any tests you need to ensure all fields are working properly.",
+     "In test results submit a description of all the tests you have done and results as pass or fail. You can provide multiple tests for single field.",
+     "Settings",
+     "Full Name *",
+     "Nickname *",
+     "Address",
+     "Date of Birth Day",
+     "Date of Birth Month",
+     "Date of Birth Year",
+     "Email Address *"
+    ]
+   }
+  },
+  {
+   "id": "E23",
+   "area": "Localization / RTL",
+   "title": "Arabic name, nickname and address save",
+   "expected": "Arabic letters accepted and stored unchanged.",
+   "actual": "Stored: {'qa_test_fullname': 'محمد علي', 'qa_test_nickname': '', 'qa_test_address': 'شارع التحرير ١٠، القاهرة'}.",
+   "status": "PASS",
+   "img": "rtl-arabic-saved",
+   "data": {
+    "qa_test_fullname": "محمد علي",
+    "qa_test_nickname": "",
+    "qa_test_address": "شارع التحرير ١٠، القاهرة"
+   }
+  },
+  {
+   "id": "E21",
+   "area": "Localization / RTL",
+   "title": "Arabic (RTL) admin, phone: layout",
+   "expected": "Page mirrors right-to-left; no sideways scroll; no field cut at the edge.",
+   "actual": "dir=rtl lang=ar; sideways scroll: False; fields at edge: 0.",
+   "status": "PASS",
+   "img": "rtl-arabic-phone",
+   "data": {
+    "dir": "rtl",
+    "lang": "ar",
+    "overflow": false,
+    "cut": 0,
+    "english": [
+     "QA Test",
+     "How to do test",
+     "You can enter various options here. Do any tests you need to ensure all fields are working properly.",
+     "In test results submit a description of all the tests you have done and results as pass or fail. You can provide multiple tests for single field.",
+     "Settings",
+     "Full Name *",
+     "Nickname *",
+     "Address",
+     "Date of Birth Day",
+     "Date of Birth Month",
+     "Date of Birth Year",
+     "Email Address *"
+    ]
+   }
+  }
+ ]
+}

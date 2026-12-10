@@ -1,0 +1,98 @@
+{
+ "group": "multisite",
+ "engine": "chromium",
+ "results": [
+  {
+   "id": "E10",
+   "area": "Multisite",
+   "title": "Plugin can be network-activated",
+   "expected": "Listed as Network Active in Network Admin > Plugins.",
+   "actual": "Network active rows: 1; PHP messages: 0.",
+   "status": "PASS",
+   "img": "multisite-network-plugins",
+   "data": {}
+  },
+  {
+   "id": "E11a",
+   "area": "Multisite",
+   "title": "Settings page opens on the main site",
+   "expected": "Form shown, no fatal error.",
+   "actual": "Form: True; PHP messages: 3.",
+   "status": "PASS",
+   "img": "multisite-page-main",
+   "data": {
+    "php": [
+     {
+      "type": "Warning",
+      "message": "Trying to access array offset on false",
+      "file": "qa-applicants-task.php",
+      "line": 94
+     },
+     {
+      "type": "Warning",
+      "message": "Trying to access array offset on false",
+      "file": "qa-applicants-task.php",
+      "line": 110
+     },
+     {
+      "type": "Warning",
+      "message": "Trying to access array offset on false",
+      "file": "qa-applicants-task.php",
+      "line": 94
+     }
+    ]
+   }
+  },
+  {
+   "id": "E11b",
+   "area": "Multisite",
+   "title": "Settings page opens on the site 2",
+   "expected": "Form shown, no fatal error.",
+   "actual": "Form: True; PHP messages: 3.",
+   "status": "PASS",
+   "img": "multisite-page-site2",
+   "data": {
+    "php": [
+     {
+      "type": "Warning",
+      "message": "Trying to access array offset on false",
+      "file": "qa-applicants-task.php",
+      "line": 94
+     },
+     {
+      "type": "Warning",
+      "message": "Trying to access array offset on false",
+      "file": "qa-applicants-task.php",
+      "line": 110
+     },
+     {
+      "type": "Warning",
+      "message": "Trying to access array offset on false",
+      "file": "qa-applicants-task.php",
+      "line": 94
+     }
+    ]
+   }
+  },
+  {
+   "id": "E12",
+   "area": "Multisite",
+   "title": "Each site keeps its own settings",
+   "expected": "Main site keeps \"Main Site\", site 2 keeps \"Second Site\".",
+   "actual": "Main site: \"Main Site\"; site 2: \"Second Site\"; site 2 save returned to page: False.",
+   "status": "PASS",
+   "img": "multisite-site2-after-save",
+   "data": {}
+  },
+  {
+   "id": "E13",
+   "area": "Multisite",
+   "title": "Network Admin has no settings page for this plugin",
+   "expected": "Expected for a per-site plugin; recorded as a product question.",
+   "actual": "Network menu link present: False.",
+   "status": "PASS",
+   "img": null,
+   "data": {}
+  }
+ ]
+}

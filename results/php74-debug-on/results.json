@@ -1,0 +1,4576 @@
+{
+ "base_url": "http://127.0.0.1:9474",
+ "engine": "chromium",
+ "first_load_php": [
+  {
+   "type": "Notice",
+   "message": "Trying to access array offset on value of type bool",
+   "file": "qa-applicants-task.php",
+   "line": 94
+  },
+  {
+   "type": "Notice",
+   "message": "Trying to access array offset on value of type bool",
+   "file": "qa-applicants-task.php",
+   "line": 110
+  },
+  {
+   "type": "Notice",
+   "message": "Trying to access array offset on value of type bool",
+   "file": "qa-applicants-task.php",
+   "line": 94
+  }
+ ],
+ "console_errors": [],
+ "total": 54,
+ "pass": 0,
+ "fail": 54,
+ "results": [
+  {
+   "id": "TC-001",
+   "area": "Fresh install",
+   "priority": "P1",
+   "title": "First valid save on a fresh install",
+   "why": "Happy path: every field valid, first save ever.",
+   "input": {},
+   "expected": {
+    "error": false,
+    "stored": {
+     "fullname": "John Smith",
+     "nickname": "johnny",
+     "web": "https://example.com"
+    }
+   },
+   "tampered_request": false,
+   "browser_would_block": false,
+   "before": {
+    "fullname": "",
+    "nickname": "",
+    "address": "",
+    "dob_d": "",
+    "dob_m": "",
+    "dob_y": "",
+    "email": "",
+    "web": ""
+   },
+   "after_save": {
+    "url": "/wp-admin/options.php",
+    "back_on_settings": false,
+    "notices": [],
+    "php": [
+     {
+      "type": "Notice",
+      "message": "Undefined index: qa_test_web",
+      "file": "qa-applicants-task.php",
+      "line": 203
+     },
+     {
+      "type": "Notice",
+      "message": "Undefined index: qa_test_web",
+      "file": "qa-applicants-task.php",
+      "line": 184
+     },
+     {
+      "type": "Notice",
+      "message": "Undefined index: qa_test_web",
+      "file": "qa-applicants-task.php",
+      "line": 203
+     },
+     {
+      "type": "Warning",
+      "message": "Cannot modify header information - headers already sent by (output started at /wordpress/wp-content/plugins/qa-applicants-task/qa-applicants-task.php:203)",
+      "file": "pluggable.php",
+      "line": 1545
+     },
+     {
+      "type": "Warning",
+      "message": "Cannot modify header information - headers already sent by (output started at /wordpress/wp-content/plugins/qa-applicants-task/qa-applicants-task.php:203)",
+      "file": "pluggable.php",
+      "line": 1548
+     }
+    ],
+    "title": ""
+   },
+   "stored_after_reload": {
+    "fullname": "John Smith",
+    "nickname": "",
+    "address": "Rua A 1, Braga",
+    "dob_d": "15",
+    "dob_m": "6",
+    "dob_y": "1990",
+    "email": "john@example.com",
+    "web": ""
+   },
+   "php_on_reload": [
+    {
+     "type": "Notice",
+     "message": "Undefined index: qa_test_nickname",
+     "file": "qa-applicants-task.php",
+     "line": 94
+    },
+    {
+     "type": "Notice",
+     "message": "Undefined index: qa_test_web",
+     "file": "qa-applicants-task.php",
+     "line": 94
+    }
+   ],
+   "script_ran": false,
+   "status": "FAIL",
+   "reasons": [
+    "nickname: expected stored \"johnny\", got \"\"",
+    "web: expected stored \"https://example.com\", got \"\"",
+    "5 PHP message(s) on the page after save",
+    "after save the user was not returned to the settings page"
+   ],
+   "ms": 2387
+  },
+  {
+   "id": "TC-002",
+   "area": "Happy path",
+   "priority": "P1",
+   "title": "Second valid save keeps every value",
+   "why": "Every value typed must come back after reload.",
+   "input": {},
+   "expected": {
+    "error": false,
+    "stored": {
+     "fullname": "John Smith",
+     "nickname": "johnny",
+     "address": "Rua A 1, Braga",
+     "dob_d": "15",
+     "dob_m": "6",
+     "dob_y": "1990",
+     "email": "john@example.com",
+     "web": "https://example.com"
+    }
+   },
+   "tampered_request": false,
+   "browser_would_block": false,
+   "before": {
+    "fullname": "John Smith",
+    "nickname": "",
+    "address": "Rua A 1, Braga",
+    "dob_d": "15",
+    "dob_m": "6",
+    "dob_y": "1990",
+    "email": "john@example.com",
+    "web": ""
+   },
+   "after_save": {
+    "url": "/wp-admin/options.php",
+    "back_on_settings": false,
+    "notices": [],
+    "php": [
+     {
+      "type": "Notice",
+      "message": "Undefined index: qa_test_web",
+      "file": "qa-applicants-task.php",
+      "line": 203
+     },
+     {
+      "type": "Warning",
+      "message": "Cannot modify header information - headers already sent by (output started at /wordpress/wp-content/plugins/qa-applicants-task/qa-applicants-task.php:203)",
+      "file": "pluggable.php",
+      "line": 1545
+     },
+     {
+      "type": "Warning",
+      "message": "Cannot modify header information - headers already sent by (output started at /wordpress/wp-content/plugins/qa-applicants-task/qa-applicants-task.php:203)",
+      "file": "pluggable.php",
+      "line": 1548
+     }
+    ],
+    "title": ""
+   },
+   "stored_after_reload": {
+    "fullname": "John Smith",
+    "nickname": "",
+    "address": "Rua A 1, Braga",
+    "dob_d": "15",
+    "dob_m": "6",
+    "dob_y": "1990",
+    "email": "john@example.com",
+    "web": ""
+   },
+   "php_on_reload": [
+    {
+     "type": "Notice",
+     "message": "Undefined index: qa_test_nickname",
+     "file": "qa-applicants-task.php",
+     "line": 94
+    },
+    {
+     "type": "Notice",
+     "message": "Undefined index: qa_test_web",
+     "file": "qa-applicants-task.php",
+     "line": 94
+    }
+   ],
+   "script_ran": false,
+   "status": "FAIL",
+   "reasons": [
+    "nickname: expected stored \"johnny\", got \"\"",
+    "web: expected stored \"https://example.com\", got \"\"",
+    "3 PHP message(s) on the page after save",
+    "after save the user was not returned to the settings page"
+   ],
+   "ms": 2128
+  },
+  {
+   "id": "TC-003",
+   "area": "Nickname",
+   "priority": "P1",
+   "title": "Nickname is saved",
+   "why": "Required field must persist.",
+   "input": {
+    "nickname": "mo_dev"
+   },
+   "expected": {
+    "error": false,
+    "stored": {
+     "nickname": "mo_dev"
+    }
+   },
+   "tampered_request": false,
+   "browser_would_block": false,
+   "before": {
+    "fullname": "John Smith",
+    "nickname": "",
+    "address": "Rua A 1, Braga",
+    "dob_d": "15",
+    "dob_m": "6",
+    "dob_y": "1990",
+    "email": "john@example.com",
+    "web": ""
+   },
+   "after_save": {
+    "url": "/wp-admin/options.php",
+    "back_on_settings": false,
+    "notices": [],
+    "php": [
+     {
+      "type": "Notice",
+      "message": "Undefined index: qa_test_web",
+      "file": "qa-applicants-task.php",
+      "line": 203
+     },
+     {
+      "type": "Warning",
+      "message": "Cannot modify header information - headers already sent by (output started at /wordpress/wp-content/plugins/qa-applicants-task/qa-applicants-task.php:203)",
+      "file": "pluggable.php",
+      "line": 1545
+     },
+     {
+      "type": "Warning",
+      "message": "Cannot modify header information - headers already sent by (output started at /wordpress/wp-content/plugins/qa-applicants-task/qa-applicants-task.php:203)",
+      "file": "pluggable.php",
+      "line": 1548
+     }
+    ],
+    "title": ""
+   },
+   "stored_after_reload": {
+    "fullname": "John Smith",
+    "nickname": "",
+    "address": "Rua A 1, Braga",
+    "dob_d": "15",
+    "dob_m": "6",
+    "dob_y": "1990",
+    "email": "john@example.com",
+    "web": ""
+   },
+   "php_on_reload": [
+    {
+     "type": "Notice",
+     "message": "Undefined index: qa_test_nickname",
+     "file": "qa-applicants-task.php",
+     "line": 94
+    },
+    {
+     "type": "Notice",
+     "message": "Undefined index: qa_test_web",
+     "file": "qa-applicants-task.php",
+     "line": 94
+    }
+   ],
+   "script_ran": false,
+   "status": "FAIL",
+   "reasons": [
+    "nickname: expected stored \"mo_dev\", got \"\"",
+    "3 PHP message(s) on the page after save",
+    "after save the user was not returned to the settings page"
+   ],
+   "ms": 1941
+  },
+  {
+   "id": "TC-004",
+   "area": "Nickname",
+   "priority": "P2",
+   "title": "Empty nickname is rejected (field marked required)",
+   "why": "Asterisk says required.",
+   "input": {
+    "nickname": ""
+   },
+   "expected": {
+    "error": true
+   },
+   "tampered_request": false,
+   "browser_would_block": false,
+   "before": {
+    "fullname": "John Smith",
+    "nickname": "",
+    "address": "Rua A 1, Braga",
+    "dob_d": "15",
+    "dob_m": "6",
+    "dob_y": "1990",
+    "email": "john@example.com",
+    "web": ""
+   },
+   "after_save": {
+    "url": "/wp-admin/options.php",
+    "back_on_settings": false,
+    "notices": [],
+    "php": [
+     {
+      "type": "Notice",
+      "message": "Undefined index: qa_test_web",
+      "file": "qa-applicants-task.php",
+      "line": 203
+     },
+     {
+      "type": "Warning",
+      "message": "Cannot modify header information - headers already sent by (output started at /wordpress/wp-content/plugins/qa-applicants-task/qa-applicants-task.php:203)",
+      "file": "pluggable.php",
+      "line": 1545
+     },
+     {
+      "type": "Warning",
+      "message": "Cannot modify header information - headers already sent by (output started at /wordpress/wp-content/plugins/qa-applicants-task/qa-applicants-task.php:203)",
+      "file": "pluggable.php",
+      "line": 1548
+     }
+    ],
+    "title": ""
+   },
+   "stored_after_reload": {
+    "fullname": "John Smith",
+    "nickname": "",
+    "address": "Rua A 1, Braga",
+    "dob_d": "15",
+    "dob_m": "6",
+    "dob_y": "1990",
+    "email": "john@example.com",
+    "web": ""
+   },
+   "php_on_reload": [
+    {
+     "type": "Notice",
+     "message": "Undefined index: qa_test_nickname",
+     "file": "qa-applicants-task.php",
+     "line": 94
+    },
+    {
+     "type": "Notice",
+     "message": "Undefined index: qa_test_web",
+     "file": "qa-applicants-task.php",
+     "line": 94
+    }
+   ],
+   "script_ran": false,
+   "status": "FAIL",
+   "reasons": [
+    "expected a validation error, none shown",
+    "3 PHP message(s) on the page after save",
+    "after save the user was not returned to the settings page"
+   ],
+   "ms": 1901
+  },
+  {
+   "id": "TC-005",
+   "area": "Website",
+   "priority": "P1",
+   "title": "Website is saved",
+   "why": "Valid URL must persist.",
+   "input": {
+    "web": "https://wpmudev.com"
+   },
+   "expected": {
+    "error": false,
+    "stored": {
+     "web": "https://wpmudev.com"
+    }
+   },
+   "tampered_request": false,
+   "browser_would_block": false,
+   "before": {
+    "fullname": "John Smith",
+    "nickname": "",
+    "address": "Rua A 1, Braga",
+    "dob_d": "15",
+    "dob_m": "6",
+    "dob_y": "1990",
+    "email": "john@example.com",
+    "web": ""
+   },
+   "after_save": {
+    "url": "/wp-admin/options.php",
+    "back_on_settings": false,
+    "notices": [],
+    "php": [
+     {
+      "type": "Notice",
+      "message": "Undefined index: qa_test_web",
+      "file": "qa-applicants-task.php",
+      "line": 203
+     },
+     {
+      "type": "Warning",
+      "message": "Cannot modify header information - headers already sent by (output started at /wordpress/wp-content/plugins/qa-applicants-task/qa-applicants-task.php:203)",
+      "file": "pluggable.php",
+      "line": 1545
+     },
+     {
+      "type": "Warning",
+      "message": "Cannot modify header information - headers already sent by (output started at /wordpress/wp-content/plugins/qa-applicants-task/qa-applicants-task.php:203)",
+      "file": "pluggable.php",
+      "line": 1548
+     }
+    ],
+    "title": ""
+   },
+   "stored_after_reload": {
+    "fullname": "John Smith",
+    "nickname": "",
+    "address": "Rua A 1, Braga",
+    "dob_d": "15",
+    "dob_m": "6",
+    "dob_y": "1990",
+    "email": "john@example.com",
+    "web": ""
+   },
+   "php_on_reload": [
+    {
+     "type": "Notice",
+     "message": "Undefined index: qa_test_nickname",
+     "file": "qa-applicants-task.php",
+     "line": 94
+    },
+    {
+     "type": "Notice",
+     "message": "Undefined index: qa_test_web",
+     "file": "qa-applicants-task.php",
+     "line": 94
+    }
+   ],
+   "script_ran": false,
+   "status": "FAIL",
+   "reasons": [
+    "web: expected stored \"https://wpmudev.com\", got \"\"",
+    "3 PHP message(s) on the page after save",
+    "after save the user was not returned to the settings page"
+   ],
+   "ms": 2076
+  },
+  {
+   "id": "TC-006",
+   "area": "Website",
+   "priority": "P2",
+   "title": "Website without protocol is rejected",
+   "why": "Help text says 'including protocol'.",
+   "input": {
+    "web": "example.com"
+   },
+   "expected": {
+    "error": true
+   },
+   "tampered_request": false,
+   "browser_would_block": false,
+   "before": {
+    "fullname": "John Smith",
+    "nickname": "",
+    "address": "Rua A 1, Braga",
+    "dob_d": "15",
+    "dob_m": "6",
+    "dob_y": "1990",
+    "email": "john@example.com",
+    "web": ""
+   },
+   "after_save": {
+    "url": "/wp-admin/options.php",
+    "back_on_settings": false,
+    "notices": [],
+    "php": [
+     {
+      "type": "Notice",
+      "message": "Undefined index: qa_test_web",
+      "file": "qa-applicants-task.php",
+      "line": 203
+     },
+     {
+      "type": "Warning",
+      "message": "Cannot modify header information - headers already sent by (output started at /wordpress/wp-content/plugins/qa-applicants-task/qa-applicants-task.php:203)",
+      "file": "pluggable.php",
+      "line": 1545
+     },
+     {
+      "type": "Warning",
+      "message": "Cannot modify header information - headers already sent by (output started at /wordpress/wp-content/plugins/qa-applicants-task/qa-applicants-task.php:203)",
+      "file": "pluggable.php",
+      "line": 1548
+     }
+    ],
+    "title": ""
+   },
+   "stored_after_reload": {
+    "fullname": "John Smith",
+    "nickname": "",
+    "address": "Rua A 1, Braga",
+    "dob_d": "15",
+    "dob_m": "6",
+    "dob_y": "1990",
+    "email": "john@example.com",
+    "web": ""
+   },
+   "php_on_reload": [
+    {
+     "type": "Notice",
+     "message": "Undefined index: qa_test_nickname",
+     "file": "qa-applicants-task.php",
+     "line": 94
+    },
+    {
+     "type": "Notice",
+     "message": "Undefined index: qa_test_web",
+     "file": "qa-applicants-task.php",
+     "line": 94
+    }
+   ],
+   "script_ran": false,
+   "status": "FAIL",
+   "reasons": [
+    "expected a validation error, none shown",
+    "3 PHP message(s) on the page after save",
+    "after save the user was not returned to the settings page"
+   ],
+   "ms": 1950
+  },
+  {
+   "id": "TC-007",
+   "area": "Website",
+   "priority": "P2",
+   "title": "javascript: URL is rejected",
+   "why": "Only http/https make sense for a website.",
+   "input": {
+    "web": "javascript://%0Aalert(1)"
+   },
+   "expected": {
+    "error": true
+   },
+   "tampered_request": false,
+   "browser_would_block": false,
+   "before": {
+    "fullname": "John Smith",
+    "nickname": "",
+    "address": "Rua A 1, Braga",
+    "dob_d": "15",
+    "dob_m": "6",
+    "dob_y": "1990",
+    "email": "john@example.com",
+    "web": ""
+   },
+   "after_save": {
+    "url": "/wp-admin/options.php",
+    "back_on_settings": false,
+    "notices": [],
+    "php": [
+     {
+      "type": "Notice",
+      "message": "Undefined index: qa_test_web",
+      "file": "qa-applicants-task.php",
+      "line": 203
+     },
+     {
+      "type": "Warning",
+      "message": "Cannot modify header information - headers already sent by (output started at /wordpress/wp-content/plugins/qa-applicants-task/qa-applicants-task.php:203)",
+      "file": "pluggable.php",
+      "line": 1545
+     },
+     {
+      "type": "Warning",
+      "message": "Cannot modify header information - headers already sent by (output started at /wordpress/wp-content/plugins/qa-applicants-task/qa-applicants-task.php:203)",
+      "file": "pluggable.php",
+      "line": 1548
+     }
+    ],
+    "title": ""
+   },
+   "stored_after_reload": {
+    "fullname": "John Smith",
+    "nickname": "",
+    "address": "Rua A 1, Braga",
+    "dob_d": "15",
+    "dob_m": "6",
+    "dob_y": "1990",
+    "email": "john@example.com",
+    "web": ""
+   },
+   "php_on_reload": [
+    {
+     "type": "Notice",
+     "message": "Undefined index: qa_test_nickname",
+     "file": "qa-applicants-task.php",
+     "line": 94
+    },
+    {
+     "type": "Notice",
+     "message": "Undefined index: qa_test_web",
+     "file": "qa-applicants-task.php",
+     "line": 94
+    }
+   ],
+   "script_ran": false,
+   "status": "FAIL",
+   "reasons": [
+    "expected a validation error, none shown",
+    "3 PHP message(s) on the page after save",
+    "after save the user was not returned to the settings page"
+   ],
+   "ms": 1982
+  },
+  {
+   "id": "TC-008",
+   "area": "Website",
+   "priority": "P3",
+   "title": "ftp:// URL is rejected",
+   "why": "Only http/https make sense for a website.",
+   "input": {
+    "web": "ftp://example.com"
+   },
+   "expected": {
+    "error": true
+   },
+   "tampered_request": false,
+   "browser_would_block": false,
+   "before": {
+    "fullname": "John Smith",
+    "nickname": "",
+    "address": "Rua A 1, Braga",
+    "dob_d": "15",
+    "dob_m": "6",
+    "dob_y": "1990",
+    "email": "john@example.com",
+    "web": ""
+   },
+   "after_save": {
+    "url": "/wp-admin/options.php",
+    "back_on_settings": false,
+    "notices": [],
+    "php": [
+     {
+      "type": "Notice",
+      "message": "Undefined index: qa_test_web",
+      "file": "qa-applicants-task.php",
+      "line": 203
+     },
+     {
+      "type": "Warning",
+      "message": "Cannot modify header information - headers already sent by (output started at /wordpress/wp-content/plugins/qa-applicants-task/qa-applicants-task.php:203)",
+      "file": "pluggable.php",
+      "line": 1545
+     },
+     {
+      "type": "Warning",
+      "message": "Cannot modify header information - headers already sent by (output started at /wordpress/wp-content/plugins/qa-applicants-task/qa-applicants-task.php:203)",
+      "file": "pluggable.php",
+      "line": 1548
+     }
+    ],
+    "title": ""
+   },
+   "stored_after_reload": {
+    "fullname": "John Smith",
+    "nickname": "",
+    "address": "Rua A 1, Braga",
+    "dob_d": "15",
+    "dob_m": "6",
+    "dob_y": "1990",
+    "email": "john@example.com",
+    "web": ""
+   },
+   "php_on_reload": [
+    {
+     "type": "Notice",
+     "message": "Undefined index: qa_test_nickname",
+     "file": "qa-applicants-task.php",
+     "line": 94
+    },
+    {
+     "type": "Notice",
+     "message": "Undefined index: qa_test_web",
+     "file": "qa-applicants-task.php",
+     "line": 94
+    }
+   ],
+   "script_ran": false,
+   "status": "FAIL",
+   "reasons": [
+    "expected a validation error, none shown",
+    "3 PHP message(s) on the page after save",
+    "after save the user was not returned to the settings page"
+   ],
+   "ms": 1919
+  },
+  {
+   "id": "TC-009",
+   "area": "Website",
+   "priority": "P3",
+   "title": "URL with surrounding spaces is trimmed and accepted",
+   "why": "Pasted values often carry spaces.",
+   "input": {
+    "web": " https://example.com "
+   },
+   "expected": {
+    "error": false
+   },
+   "tampered_request": false,
+   "browser_would_block": false,
+   "before": {
+    "fullname": "John Smith",
+    "nickname": "",
+    "address": "Rua A 1, Braga",
+    "dob_d": "15",
+    "dob_m": "6",
+    "dob_y": "1990",
+    "email": "john@example.com",
+    "web": ""
+   },
+   "after_save": {
+    "url": "/wp-admin/options.php",
+    "back_on_settings": false,
+    "notices": [],
+    "php": [
+     {
+      "type": "Notice",
+      "message": "Undefined index: qa_test_web",
+      "file": "qa-applicants-task.php",
+      "line": 203
+     },
+     {
+      "type": "Warning",
+      "message": "Cannot modify header information - headers already sent by (output started at /wordpress/wp-content/plugins/qa-applicants-task/qa-applicants-task.php:203)",
+      "file": "pluggable.php",
+      "line": 1545
+     },
+     {
+      "type": "Warning",
+      "message": "Cannot modify header information - headers already sent by (output started at /wordpress/wp-content/plugins/qa-applicants-task/qa-applicants-task.php:203)",
+      "file": "pluggable.php",
+      "line": 1548
+     }
+    ],
+    "title": ""
+   },
+   "stored_after_reload": {
+    "fullname": "John Smith",
+    "nickname": "",
+    "address": "Rua A 1, Braga",
+    "dob_d": "15",
+    "dob_m": "6",
+    "dob_y": "1990",
+    "email": "john@example.com",
+    "web": ""
+   },
+   "php_on_reload": [
+    {
+     "type": "Notice",
+     "message": "Undefined index: qa_test_nickname",
+     "file": "qa-applicants-task.php",
+     "line": 94
+    },
+    {
+     "type": "Notice",
+     "message": "Undefined index: qa_test_web",
+     "file": "qa-applicants-task.php",
+     "line": 94
+    }
+   ],
+   "script_ran": false,
+   "status": "FAIL",
+   "reasons": [
+    "3 PHP message(s) on the page after save",
+    "after save the user was not returned to the settings page"
+   ],
+   "ms": 1950
+  },
+  {
+   "id": "TC-010",
+   "area": "Email",
+   "priority": "P1",
+   "title": "Empty email is rejected (field marked required)",
+   "why": "Asterisk says required.",
+   "input": {
+    "email": ""
+   },
+   "expected": {
+    "error": true
+   },
+   "tampered_request": false,
+   "browser_would_block": false,
+   "before": {
+    "fullname": "John Smith",
+    "nickname": "",
+    "address": "Rua A 1, Braga",
+    "dob_d": "15",
+    "dob_m": "6",
+    "dob_y": "1990",
+    "email": "john@example.com",
+    "web": ""
+   },
+   "after_save": {
+    "url": "/wp-admin/options.php",
+    "back_on_settings": false,
+    "notices": [],
+    "php": [
+     {
+      "type": "Notice",
+      "message": "Undefined index: qa_test_web",
+      "file": "qa-applicants-task.php",
+      "line": 203
+     },
+     {
+      "type": "Warning",
+      "message": "Cannot modify header information - headers already sent by (output started at /wordpress/wp-content/plugins/qa-applicants-task/qa-applicants-task.php:203)",
+      "file": "pluggable.php",
+      "line": 1545
+     },
+     {
+      "type": "Warning",
+      "message": "Cannot modify header information - headers already sent by (output started at /wordpress/wp-content/plugins/qa-applicants-task/qa-applicants-task.php:203)",
+      "file": "pluggable.php",
+      "line": 1548
+     }
+    ],
+    "title": ""
+   },
+   "stored_after_reload": {
+    "fullname": "John Smith",
+    "nickname": "",
+    "address": "Rua A 1, Braga",
+    "dob_d": "15",
+    "dob_m": "6",
+    "dob_y": "1990",
+    "email": "",
+    "web": ""
+   },
+   "php_on_reload": [
+    {
+     "type": "Notice",
+     "message": "Undefined index: qa_test_nickname",
+     "file": "qa-applicants-task.php",
+     "line": 94
+    },
+    {
+     "type": "Notice",
+     "message": "Undefined index: qa_test_web",
+     "file": "qa-applicants-task.php",
+     "line": 94
+    }
+   ],
+   "script_ran": false,
+   "status": "FAIL",
+   "reasons": [
+    "expected a validation error, none shown",
+    "3 PHP message(s) on the page after save",
+    "after save the user was not returned to the settings page"
+   ],
+   "ms": 2202
+  },
+  {
+   "id": "TC-011",
+   "area": "Email",
+   "priority": "P2",
+   "title": "Email without domain is rejected",
+   "why": "Invalid email must not be stored.",
+   "input": {
+    "email": "john@"
+   },
+   "expected": {
+    "error": true,
+    "stored_not": {
+     "email": "john@"
+    }
+   },
+   "tampered_request": false,
+   "browser_would_block": false,
+   "before": {
+    "fullname": "John Smith",
+    "nickname": "",
+    "address": "Rua A 1, Braga",
+    "dob_d": "15",
+    "dob_m": "6",
+    "dob_y": "1990",
+    "email": "",
+    "web": ""
+   },
+   "after_save": {
+    "url": "/wp-admin/options.php",
+    "back_on_settings": false,
+    "notices": [],
+    "php": [
+     {
+      "type": "Notice",
+      "message": "Undefined index: qa_test_web",
+      "file": "qa-applicants-task.php",
+      "line": 203
+     },
+     {
+      "type": "Warning",
+      "message": "Cannot modify header information - headers already sent by (output started at /wordpress/wp-content/plugins/qa-applicants-task/qa-applicants-task.php:203)",
+      "file": "pluggable.php",
+      "line": 1545
+     },
+     {
+      "type": "Warning",
+      "message": "Cannot modify header information - headers already sent by (output started at /wordpress/wp-content/plugins/qa-applicants-task/qa-applicants-task.php:203)",
+      "file": "pluggable.php",
+      "line": 1548
+     }
+    ],
+    "title": ""
+   },
+   "stored_after_reload": {
+    "fullname": "John Smith",
+    "nickname": "",
+    "address": "Rua A 1, Braga",
+    "dob_d": "15",
+    "dob_m": "6",
+    "dob_y": "1990",
+    "email": "john@",
+    "web": ""
+   },
+   "php_on_reload": [
+    {
+     "type": "Notice",
+     "message": "Undefined index: qa_test_nickname",
+     "file": "qa-applicants-task.php",
+     "line": 94
+    },
+    {
+     "type": "Notice",
+     "message": "Undefined index: qa_test_web",
+     "file": "qa-applicants-task.php",
+     "line": 94
+    }
+   ],
+   "script_ran": false,
+   "status": "FAIL",
+   "reasons": [
+    "expected a validation error, none shown",
+    "email: invalid value \"john@\" was stored",
+    "3 PHP message(s) on the page after save",
+    "after save the user was not returned to the settings page"
+   ],
+   "ms": 2390
+  },
+  {
+   "id": "TC-012",
+   "area": "Email",
+   "priority": "P3",
+   "title": "Email without TLD is rejected",
+   "why": "Matches WordPress is_email() rules.",
+   "input": {
+    "email": "john@localhost"
+   },
+   "expected": {
+    "error": true
+   },
+   "tampered_request": false,
+   "browser_would_block": false,
+   "before": {
+    "fullname": "John Smith",
+    "nickname": "",
+    "address": "Rua A 1, Braga",
+    "dob_d": "15",
+    "dob_m": "6",
+    "dob_y": "1990",
+    "email": "john@",
+    "web": ""
+   },
+   "after_save": {
+    "url": "/wp-admin/options.php",
+    "back_on_settings": false,
+    "notices": [],
+    "php": [
+     {
+      "type": "Notice",
+      "message": "Undefined index: qa_test_web",
+      "file": "qa-applicants-task.php",
+      "line": 203
+     },
+     {
+      "type": "Warning",
+      "message": "Cannot modify header information - headers already sent by (output started at /wordpress/wp-content/plugins/qa-applicants-task/qa-applicants-task.php:203)",
+      "file": "pluggable.php",
+      "line": 1545
+     },
+     {
+      "type": "Warning",
+      "message": "Cannot modify header information - headers already sent by (output started at /wordpress/wp-content/plugins/qa-applicants-task/qa-applicants-task.php:203)",
+      "file": "pluggable.php",
+      "line": 1548
+     }
+    ],
+    "title": ""
+   },
+   "stored_after_reload": {
+    "fullname": "John Smith",
+    "nickname": "",
+    "address": "Rua A 1, Braga",
+    "dob_d": "15",
+    "dob_m": "6",
+    "dob_y": "1990",
+    "email": "john@localhost",
+    "web": ""
+   },
+   "php_on_reload": [
+    {
+     "type": "Notice",
+     "message": "Undefined index: qa_test_nickname",
+     "file": "qa-applicants-task.php",
+     "line": 94
+    },
+    {
+     "type": "Notice",
+     "message": "Undefined index: qa_test_web",
+     "file": "qa-applicants-task.php",
+     "line": 94
+    }
+   ],
+   "script_ran": false,
+   "status": "FAIL",
+   "reasons": [
+    "expected a validation error, none shown",
+    "3 PHP message(s) on the page after save",
+    "after save the user was not returned to the settings page"
+   ],
+   "ms": 2489
+  },
+  {
+   "id": "TC-013",
+   "area": "Email",
+   "priority": "P3",
+   "title": "Email with two @ is rejected",
+   "why": "Invalid email must not be stored.",
+   "input": {
+    "email": "a@b@example.com"
+   },
+   "expected": {
+    "error": true,
+    "stored_not": {
+     "email": "a@b@example.com"
+    }
+   },
+   "tampered_request": false,
+   "browser_would_block": false,
+   "before": {
+    "fullname": "John Smith",
+    "nickname": "",
+    "address": "Rua A 1, Braga",
+    "dob_d": "15",
+    "dob_m": "6",
+    "dob_y": "1990",
+    "email": "john@localhost",
+    "web": ""
+   },
+   "after_save": {
+    "url": "/wp-admin/options.php",
+    "back_on_settings": false,
+    "notices": [],
+    "php": [
+     {
+      "type": "Notice",
+      "message": "Undefined index: qa_test_web",
+      "file": "qa-applicants-task.php",
+      "line": 203
+     },
+     {
+      "type": "Warning",
+      "message": "Cannot modify header information - headers already sent by (output started at /wordpress/wp-content/plugins/qa-applicants-task/qa-applicants-task.php:203)",
+      "file": "pluggable.php",
+      "line": 1545
+     },
+     {
+      "type": "Warning",
+      "message": "Cannot modify header information - headers already sent by (output started at /wordpress/wp-content/plugins/qa-applicants-task/qa-applicants-task.php:203)",
+      "file": "pluggable.php",
+      "line": 1548
+     }
+    ],
+    "title": ""
+   },
+   "stored_after_reload": {
+    "fullname": "John Smith",
+    "nickname": "",
+    "address": "Rua A 1, Braga",
+    "dob_d": "15",
+    "dob_m": "6",
+    "dob_y": "1990",
+    "email": "a@b@example.com",
+    "web": ""
+   },
+   "php_on_reload": [
+    {
+     "type": "Notice",
+     "message": "Undefined index: qa_test_nickname",
+     "file": "qa-applicants-task.php",
+     "line": 94
+    },
+    {
+     "type": "Notice",
+     "message": "Undefined index: qa_test_web",
+     "file": "qa-applicants-task.php",
+     "line": 94
+    }
+   ],
+   "script_ran": false,
+   "status": "FAIL",
+   "reasons": [
+    "expected a validation error, none shown",
+    "email: invalid value \"a@b@example.com\" was stored",
+    "3 PHP message(s) on the page after save",
+    "after save the user was not returned to the settings page"
+   ],
+   "ms": 2038
+  },
+  {
+   "id": "TC-014",
+   "area": "Email",
+   "priority": "P3",
+   "title": "Email with surrounding spaces is trimmed and accepted",
+   "why": "Pasted values often carry spaces.",
+   "input": {
+    "email": " john@example.com "
+   },
+   "expected": {
+    "error": false
+   },
+   "tampered_request": false,
+   "browser_would_block": false,
+   "before": {
+    "fullname": "John Smith",
+    "nickname": "",
+    "address": "Rua A 1, Braga",
+    "dob_d": "15",
+    "dob_m": "6",
+    "dob_y": "1990",
+    "email": "a@b@example.com",
+    "web": ""
+   },
+   "after_save": {
+    "url": "/wp-admin/options.php",
+    "back_on_settings": false,
+    "notices": [],
+    "php": [
+     {
+      "type": "Notice",
+      "message": "Undefined index: qa_test_web",
+      "file": "qa-applicants-task.php",
+      "line": 203
+     },
+     {
+      "type": "Warning",
+      "message": "Cannot modify header information - headers already sent by (output started at /wordpress/wp-content/plugins/qa-applicants-task/qa-applicants-task.php:203)",
+      "file": "pluggable.php",
+      "line": 1545
+     },
+     {
+      "type": "Warning",
+      "message": "Cannot modify header information - headers already sent by (output started at /wordpress/wp-content/plugins/qa-applicants-task/qa-applicants-task.php:203)",
+      "file": "pluggable.php",
+      "line": 1548
+     }
+    ],
+    "title": ""
+   },
+   "stored_after_reload": {
+    "fullname": "John Smith",
+    "nickname": "",
+    "address": "Rua A 1, Braga",
+    "dob_d": "15",
+    "dob_m": "6",
+    "dob_y": "1990",
+    "email": " john@example.com ",
+    "web": ""
+   },
+   "php_on_reload": [
+    {
+     "type": "Notice",
+     "message": "Undefined index: qa_test_nickname",
+     "file": "qa-applicants-task.php",
+     "line": 94
+    },
+    {
+     "type": "Notice",
+     "message": "Undefined index: qa_test_web",
+     "file": "qa-applicants-task.php",
+     "line": 94
+    }
+   ],
+   "script_ran": false,
+   "status": "FAIL",
+   "reasons": [
+    "3 PHP message(s) on the page after save",
+    "after save the user was not returned to the settings page"
+   ],
+   "ms": 2180
+  },
+  {
+   "id": "TC-015",
+   "area": "Email",
+   "priority": "P4",
+   "title": "Email with two dots in a row is rejected",
+   "why": "Not a valid address (RFC 5321).",
+   "input": {
+    "email": "john..doe@example.com"
+   },
+   "expected": {
+    "error": true
+   },
+   "tampered_request": false,
+   "browser_would_block": false,
+   "before": {
+    "fullname": "John Smith",
+    "nickname": "",
+    "address": "Rua A 1, Braga",
+    "dob_d": "15",
+    "dob_m": "6",
+    "dob_y": "1990",
+    "email": " john@example.com ",
+    "web": ""
+   },
+   "after_save": {
+    "url": "/wp-admin/options.php",
+    "back_on_settings": false,
+    "notices": [],
+    "php": [
+     {
+      "type": "Notice",
+      "message": "Undefined index: qa_test_web",
+      "file": "qa-applicants-task.php",
+      "line": 203
+     },
+     {
+      "type": "Warning",
+      "message": "Cannot modify header information - headers already sent by (output started at /wordpress/wp-content/plugins/qa-applicants-task/qa-applicants-task.php:203)",
+      "file": "pluggable.php",
+      "line": 1545
+     },
+     {
+      "type": "Warning",
+      "message": "Cannot modify header information - headers already sent by (output started at /wordpress/wp-content/plugins/qa-applicants-task/qa-applicants-task.php:203)",
+      "file": "pluggable.php",
+      "line": 1548
+     }
+    ],
+    "title": ""
+   },
+   "stored_after_reload": {
+    "fullname": "John Smith",
+    "nickname": "",
+    "address": "Rua A 1, Braga",
+    "dob_d": "15",
+    "dob_m": "6",
+    "dob_y": "1990",
+    "email": "john..doe@example.com",
+    "web": ""
+   },
+   "php_on_reload": [
+    {
+     "type": "Notice",
+     "message": "Undefined index: qa_test_nickname",
+     "file": "qa-applicants-task.php",
+     "line": 94
+    },
+    {
+     "type": "Notice",
+     "message": "Undefined index: qa_test_web",
+     "file": "qa-applicants-task.php",
+     "line": 94
+    }
+   ],
+   "script_ran": false,
+   "status": "FAIL",
+   "reasons": [
+    "expected a validation error, none shown",
+    "3 PHP message(s) on the page after save",
+    "after save the user was not returned to the settings page"
+   ],
+   "ms": 2230
+  },
+  {
+   "id": "TC-016",
+   "area": "Email",
+   "priority": "P3",
+   "title": "Plus alias email is accepted",
+   "why": "Common valid form.",
+   "input": {
+    "email": "john+wp@example.com"
+   },
+   "expected": {
+    "error": false,
+    "stored": {
+     "email": "john+wp@example.com"
+    }
+   },
+   "tampered_request": false,
+   "browser_would_block": false,
+   "before": {
+    "fullname": "John Smith",
+    "nickname": "",
+    "address": "Rua A 1, Braga",
+    "dob_d": "15",
+    "dob_m": "6",
+    "dob_y": "1990",
+    "email": "john..doe@example.com",
+    "web": ""
+   },
+   "after_save": {
+    "url": "/wp-admin/options.php",
+    "back_on_settings": false,
+    "notices": [],
+    "php": [
+     {
+      "type": "Notice",
+      "message": "Undefined index: qa_test_web",
+      "file": "qa-applicants-task.php",
+      "line": 203
+     },
+     {
+      "type": "Warning",
+      "message": "Cannot modify header information - headers already sent by (output started at /wordpress/wp-content/plugins/qa-applicants-task/qa-applicants-task.php:203)",
+      "file": "pluggable.php",
+      "line": 1545
+     },
+     {
+      "type": "Warning",
+      "message": "Cannot modify header information - headers already sent by (output started at /wordpress/wp-content/plugins/qa-applicants-task/qa-applicants-task.php:203)",
+      "file": "pluggable.php",
+      "line": 1548
+     }
+    ],
+    "title": ""
+   },
+   "stored_after_reload": {
+    "fullname": "John Smith",
+    "nickname": "",
+    "address": "Rua A 1, Braga",
+    "dob_d": "15",
+    "dob_m": "6",
+    "dob_y": "1990",
+    "email": "john+wp@example.com",
+    "web": ""
+   },
+   "php_on_reload": [
+    {
+     "type": "Notice",
+     "message": "Undefined index: qa_test_nickname",
+     "file": "qa-applicants-task.php",
+     "line": 94
+    },
+    {
+     "type": "Notice",
+     "message": "Undefined index: qa_test_web",
+     "file": "qa-applicants-task.php",
+     "line": 94
+    }
+   ],
+   "script_ran": false,
+   "status": "FAIL",
+   "reasons": [
+    "3 PHP message(s) on the page after save",
+    "after save the user was not returned to the settings page"
+   ],
+   "ms": 2590
+  },
+  {
+   "id": "TC-017",
+   "area": "Address",
+   "priority": "P2",
+   "title": "Empty address is accepted (field not marked required)",
+   "why": "No asterisk on Address.",
+   "input": {
+    "address": ""
+   },
+   "expected": {
+    "error": false
+   },
+   "tampered_request": false,
+   "browser_would_block": false,
+   "before": {
+    "fullname": "John Smith",
+    "nickname": "",
+    "address": "Rua A 1, Braga",
+    "dob_d": "15",
+    "dob_m": "6",
+    "dob_y": "1990",
+    "email": "john+wp@example.com",
+    "web": ""
+   },
+   "after_save": {
+    "url": "/wp-admin/options.php",
+    "back_on_settings": false,
+    "notices": [],
+    "php": [
+     {
+      "type": "Notice",
+      "message": "Undefined index: qa_test_web",
+      "file": "qa-applicants-task.php",
+      "line": 203
+     },
+     {
+      "type": "Warning",
+      "message": "Cannot modify header information - headers already sent by (output started at /wordpress/wp-content/plugins/qa-applicants-task/qa-applicants-task.php:203)",
+      "file": "pluggable.php",
+      "line": 1545
+     },
+     {
+      "type": "Warning",
+      "message": "Cannot modify header information - headers already sent by (output started at /wordpress/wp-content/plugins/qa-applicants-task/qa-applicants-task.php:203)",
+      "file": "pluggable.php",
+      "line": 1548
+     }
+    ],
+    "title": ""
+   },
+   "stored_after_reload": {
+    "fullname": "John Smith",
+    "nickname": "",
+    "address": "",
+    "dob_d": "15",
+    "dob_m": "6",
+    "dob_y": "1990",
+    "email": "john@example.com",
+    "web": ""
+   },
+   "php_on_reload": [
+    {
+     "type": "Notice",
+     "message": "Undefined index: qa_test_nickname",
+     "file": "qa-applicants-task.php",
+     "line": 94
+    },
+    {
+     "type": "Notice",
+     "message": "Undefined index: qa_test_web",
+     "file": "qa-applicants-task.php",
+     "line": 94
+    }
+   ],
+   "script_ran": false,
+   "status": "FAIL",
+   "reasons": [
+    "3 PHP message(s) on the page after save",
+    "after save the user was not returned to the settings page"
+   ],
+   "ms": 2124
+  },
+  {
+   "id": "TC-018",
+   "area": "Address",
+   "priority": "P3",
+   "title": "Address of a single non-breaking space is treated as empty",
+   "why": "Visually empty value.",
+   "input": {
+    "address": " "
+   },
+   "expected": {
+    "stored_not": {
+     "address": " "
+    }
+   },
+   "tampered_request": false,
+   "browser_would_block": false,
+   "before": {
+    "fullname": "John Smith",
+    "nickname": "",
+    "address": "",
+    "dob_d": "15",
+    "dob_m": "6",
+    "dob_y": "1990",
+    "email": "john@example.com",
+    "web": ""
+   },
+   "after_save": {
+    "url": "/wp-admin/options.php",
+    "back_on_settings": false,
+    "notices": [],
+    "php": [
+     {
+      "type": "Notice",
+      "message": "Undefined index: qa_test_web",
+      "file": "qa-applicants-task.php",
+      "line": 203
+     },
+     {
+      "type": "Warning",
+      "message": "Cannot modify header information - headers already sent by (output started at /wordpress/wp-content/plugins/qa-applicants-task/qa-applicants-task.php:203)",
+      "file": "pluggable.php",
+      "line": 1545
+     },
+     {
+      "type": "Warning",
+      "message": "Cannot modify header information - headers already sent by (output started at /wordpress/wp-content/plugins/qa-applicants-task/qa-applicants-task.php:203)",
+      "file": "pluggable.php",
+      "line": 1548
+     }
+    ],
+    "title": ""
+   },
+   "stored_after_reload": {
+    "fullname": "John Smith",
+    "nickname": "",
+    "address": " ",
+    "dob_d": "15",
+    "dob_m": "6",
+    "dob_y": "1990",
+    "email": "john@example.com",
+    "web": ""
+   },
+   "php_on_reload": [
+    {
+     "type": "Notice",
+     "message": "Undefined index: qa_test_nickname",
+     "file": "qa-applicants-task.php",
+     "line": 94
+    },
+    {
+     "type": "Notice",
+     "message": "Undefined index: qa_test_web",
+     "file": "qa-applicants-task.php",
+     "line": 94
+    }
+   ],
+   "script_ran": false,
+   "status": "FAIL",
+   "reasons": [
+    "address: invalid value \" \" was stored",
+    "3 PHP message(s) on the page after save",
+    "after save the user was not returned to the settings page"
+   ],
+   "ms": 1934
+  },
+  {
+   "id": "TC-019",
+   "area": "Address",
+   "priority": "P2",
+   "title": "Script tags in address are shown as text (XSS)",
+   "why": "Output escaping.",
+   "input": {
+    "address": "\"><script>window.__xss=1</script>"
+   },
+   "expected": {
+    "no_xss": true
+   },
+   "tampered_request": false,
+   "browser_would_block": false,
+   "before": {
+    "fullname": "John Smith",
+    "nickname": "",
+    "address": " ",
+    "dob_d": "15",
+    "dob_m": "6",
+    "dob_y": "1990",
+    "email": "john@example.com",
+    "web": ""
+   },
+   "after_save": {
+    "url": "/wp-admin/options.php",
+    "back_on_settings": false,
+    "notices": [],
+    "php": [
+     {
+      "type": "Notice",
+      "message": "Undefined index: qa_test_web",
+      "file": "qa-applicants-task.php",
+      "line": 203
+     },
+     {
+      "type": "Warning",
+      "message": "Cannot modify header information - headers already sent by (output started at /wordpress/wp-content/plugins/qa-applicants-task/qa-applicants-task.php:203)",
+      "file": "pluggable.php",
+      "line": 1545
+     },
+     {
+      "type": "Warning",
+      "message": "Cannot modify header information - headers already sent by (output started at /wordpress/wp-content/plugins/qa-applicants-task/qa-applicants-task.php:203)",
+      "file": "pluggable.php",
+      "line": 1548
+     }
+    ],
+    "title": ""
+   },
+   "stored_after_reload": {
+    "fullname": "John Smith",
+    "nickname": "",
+    "address": "\"><script>window.__xss=1</script>",
+    "dob_d": "15",
+    "dob_m": "6",
+    "dob_y": "1990",
+    "email": "john@example.com",
+    "web": ""
+   },
+   "php_on_reload": [
+    {
+     "type": "Notice",
+     "message": "Undefined index: qa_test_nickname",
+     "file": "qa-applicants-task.php",
+     "line": 94
+    },
+    {
+     "type": "Notice",
+     "message": "Undefined index: qa_test_web",
+     "file": "qa-applicants-task.php",
+     "line": 94
+    }
+   ],
+   "script_ran": false,
+   "status": "FAIL",
+   "reasons": [
+    "3 PHP message(s) on the page after save",
+    "after save the user was not returned to the settings page"
+   ],
+   "ms": 1994
+  },
+  {
+   "id": "TC-020",
+   "area": "Address",
+   "priority": "P3",
+   "title": "Address of 5,000 characters saves",
+   "why": "Large input handling.",
+   "input": {
+    "address": "LONG5000"
+   },
+   "expected": {
+    "error": false
+   },
+   "tampered_request": false,
+   "browser_would_block": false,
+   "before": {
+    "fullname": "John Smith",
+    "nickname": "",
+    "address": "\"><script>window.__xss=1</script>",
+    "dob_d": "15",
+    "dob_m": "6",
+    "dob_y": "1990",
+    "email": "john@example.com",
+    "web": ""
+   },
+   "after_save": {
+    "url": "/wp-admin/options.php",
+    "back_on_settings": false,
+    "notices": [],
+    "php": [
+     {
+      "type": "Notice",
+      "message": "Undefined index: qa_test_web",
+      "file": "qa-applicants-task.php",
+      "line": 203
+     },
+     {
+      "type": "Warning",
+      "message": "Cannot modify header information - headers already sent by (output started at /wordpress/wp-content/plugins/qa-applicants-task/qa-applicants-task.php:203)",
+      "file": "pluggable.php",
+      "line": 1545
+     },
+     {
+      "type": "Warning",
+      "message": "Cannot modify header information - headers already sent by (output started at /wordpress/wp-content/plugins/qa-applicants-task/qa-applicants-task.php:203)",
+      "file": "pluggable.php",
+      "line": 1548
+     }
+    ],
+    "title": ""
+   },
+   "stored_after_reload": {
+    "fullname": "John Smith",
+    "nickname": "",
+    "address": "Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, ",
+    "dob_d": "15",
+    "dob_m": "6",
+    "dob_y": "1990",
+    "email": "john@example.com",
+    "web": ""
+   },
+   "php_on_reload": [
+    {
+     "type": "Notice",
+     "message": "Undefined index: qa_test_nickname",
+     "file": "qa-applicants-task.php",
+     "line": 94
+    },
+    {
+     "type": "Notice",
+     "message": "Undefined index: qa_test_web",
+     "file": "qa-applicants-task.php",
+     "line": 94
+    }
+   ],
+   "script_ran": false,
+   "status": "FAIL",
+   "reasons": [
+    "3 PHP message(s) on the page after save",
+    "after save the user was not returned to the settings page"
+   ],
+   "ms": 2024
+  },
+  {
+   "id": "TC-021",
+   "area": "Address",
+   "priority": "P3",
+   "title": "Literal '&amp;' typed survives save and reload",
+   "why": "What you type is what you see.",
+   "input": {
+    "address": "A &amp; B"
+   },
+   "expected": {
+    "stored": {
+     "address": "A &amp; B"
+    }
+   },
+   "tampered_request": false,
+   "browser_would_block": false,
+   "before": {
+    "fullname": "John Smith",
+    "nickname": "",
+    "address": "Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, Rua das Flores 123, ",
+    "dob_d": "15",
+    "dob_m": "6",
+    "dob_y": "1990",
+    "email": "john@example.com",
+    "web": ""
+   },
+   "after_save": {
+    "url": "/wp-admin/options.php",
+    "back_on_settings": false,
+    "notices": [],
+    "php": [
+     {
+      "type": "Notice",
+      "message": "Undefined index: qa_test_web",
+      "file": "qa-applicants-task.php",
+      "line": 203
+     },
+     {
+      "type": "Warning",
+      "message": "Cannot modify header information - headers already sent by (output started at /wordpress/wp-content/plugins/qa-applicants-task/qa-applicants-task.php:203)",
+      "file": "pluggable.php",
+      "line": 1545
+     },
+     {
+      "type": "Warning",
+      "message": "Cannot modify header information - headers already sent by (output started at /wordpress/wp-content/plugins/qa-applicants-task/qa-applicants-task.php:203)",
+      "file": "pluggable.php",
+      "line": 1548
+     }
+    ],
+    "title": ""
+   },
+   "stored_after_reload": {
+    "fullname": "John Smith",
+    "nickname": "",
+    "address": "A & B",
+    "dob_d": "15",
+    "dob_m": "6",
+    "dob_y": "1990",
+    "email": "john@example.com",
+    "web": ""
+   },
+   "php_on_reload": [
+    {
+     "type": "Notice",
+     "message": "Undefined index: qa_test_nickname",
+     "file": "qa-applicants-task.php",
+     "line": 94
+    },
+    {
+     "type": "Notice",
+     "message": "Undefined index: qa_test_web",
+     "file": "qa-applicants-task.php",
+     "line": 94
+    }
+   ],
+   "script_ran": false,
+   "status": "FAIL",
+   "reasons": [
+    "address: expected stored \"A &amp; B\", got \"A & B\"",
+    "3 PHP message(s) on the page after save",
+    "after save the user was not returned to the settings page"
+   ],
+   "ms": 1924
+  },
+  {
+   "id": "TC-022",
+   "area": "Full Name",
+   "priority": "P1",
+   "title": "Empty full name is rejected",
+   "why": "Required field.",
+   "input": {
+    "fullname": ""
+   },
+   "expected": {
+    "error": true
+   },
+   "tampered_request": false,
+   "browser_would_block": false,
+   "before": {
+    "fullname": "John Smith",
+    "nickname": "",
+    "address": "A & B",
+    "dob_d": "15",
+    "dob_m": "6",
+    "dob_y": "1990",
+    "email": "john@example.com",
+    "web": ""
+   },
+   "after_save": {
+    "url": "/wp-admin/options.php",
+    "back_on_settings": false,
+    "notices": [],
+    "php": [
+     {
+      "type": "Notice",
+      "message": "Undefined index: qa_test_web",
+      "file": "qa-applicants-task.php",
+      "line": 203
+     },
+     {
+      "type": "Warning",
+      "message": "Cannot modify header information - headers already sent by (output started at /wordpress/wp-content/plugins/qa-applicants-task/qa-applicants-task.php:203)",
+      "file": "pluggable.php",
+      "line": 1545
+     },
+     {
+      "type": "Warning",
+      "message": "Cannot modify header information - headers already sent by (output started at /wordpress/wp-content/plugins/qa-applicants-task/qa-applicants-task.php:203)",
+      "file": "pluggable.php",
+      "line": 1548
+     }
+    ],
+    "title": ""
+   },
+   "stored_after_reload": {
+    "fullname": "",
+    "nickname": "",
+    "address": "Rua A 1, Braga",
+    "dob_d": "15",
+    "dob_m": "6",
+    "dob_y": "1990",
+    "email": "john@example.com",
+    "web": ""
+   },
+   "php_on_reload": [
+    {
+     "type": "Notice",
+     "message": "Undefined index: qa_test_nickname",
+     "file": "qa-applicants-task.php",
+     "line": 94
+    },
+    {
+     "type": "Notice",
+     "message": "Undefined index: qa_test_web",
+     "file": "qa-applicants-task.php",
+     "line": 94
+    }
+   ],
+   "script_ran": false,
+   "status": "FAIL",
+   "reasons": [
+    "expected a validation error, none shown",
+    "3 PHP message(s) on the page after save",
+    "after save the user was not returned to the settings page"
+   ],
+   "ms": 2042
+  },
+  {
+   "id": "TC-023",
+   "area": "Full Name",
+   "priority": "P2",
+   "title": "Spaces-only full name is rejected",
+   "why": "Visually empty value.",
+   "input": {
+    "fullname": "   "
+   },
+   "expected": {
+    "error": true
+   },
+   "tampered_request": false,
+   "browser_would_block": false,
+   "before": {
+    "fullname": "",
+    "nickname": "",
+    "address": "Rua A 1, Braga",
+    "dob_d": "15",
+    "dob_m": "6",
+    "dob_y": "1990",
+    "email": "john@example.com",
+    "web": ""
+   },
+   "after_save": {
+    "url": "/wp-admin/options.php",
+    "back_on_settings": false,
+    "notices": [],
+    "php": [
+     {
+      "type": "Notice",
+      "message": "Undefined index: qa_test_web",
+      "file": "qa-applicants-task.php",
+      "line": 203
+     },
+     {
+      "type": "Warning",
+      "message": "Cannot modify header information - headers already sent by (output started at /wordpress/wp-content/plugins/qa-applicants-task/qa-applicants-task.php:203)",
+      "file": "pluggable.php",
+      "line": 1545
+     },
+     {
+      "type": "Warning",
+      "message": "Cannot modify header information - headers already sent by (output started at /wordpress/wp-content/plugins/qa-applicants-task/qa-applicants-task.php:203)",
+      "file": "pluggable.php",
+      "line": 1548
+     }
+    ],
+    "title": ""
+   },
+   "stored_after_reload": {
+    "fullname": "   ",
+    "nickname": "",
+    "address": "Rua A 1, Braga",
+    "dob_d": "15",
+    "dob_m": "6",
+    "dob_y": "1990",
+    "email": "john@example.com",
+    "web": ""
+   },
+   "php_on_reload": [
+    {
+     "type": "Notice",
+     "message": "Undefined index: qa_test_nickname",
+     "file": "qa-applicants-task.php",
+     "line": 94
+    },
+    {
+     "type": "Notice",
+     "message": "Undefined index: qa_test_web",
+     "file": "qa-applicants-task.php",
+     "line": 94
+    }
+   ],
+   "script_ran": false,
+   "status": "FAIL",
+   "reasons": [
+    "expected a validation error, none shown",
+    "3 PHP message(s) on the page after save",
+    "after save the user was not returned to the settings page"
+   ],
+   "ms": 1986
+  },
+  {
+   "id": "TC-024",
+   "area": "Full Name",
+   "priority": "P2",
+   "title": "Name with digits is rejected and not stored",
+   "why": "Invalid value must not replace the saved one.",
+   "input": {
+    "fullname": "John2"
+   },
+   "expected": {
+    "error": true,
+    "stored_not": {
+     "fullname": "John2"
+    }
+   },
+   "tampered_request": false,
+   "browser_would_block": false,
+   "before": {
+    "fullname": "   ",
+    "nickname": "",
+    "address": "Rua A 1, Braga",
+    "dob_d": "15",
+    "dob_m": "6",
+    "dob_y": "1990",
+    "email": "john@example.com",
+    "web": ""
+   },
+   "after_save": {
+    "url": "/wp-admin/options.php",
+    "back_on_settings": false,
+    "notices": [],
+    "php": [
+     {
+      "type": "Notice",
+      "message": "Undefined index: qa_test_web",
+      "file": "qa-applicants-task.php",
+      "line": 203
+     },
+     {
+      "type": "Warning",
+      "message": "Cannot modify header information - headers already sent by (output started at /wordpress/wp-content/plugins/qa-applicants-task/qa-applicants-task.php:203)",
+      "file": "pluggable.php",
+      "line": 1545
+     },
+     {
+      "type": "Warning",
+      "message": "Cannot modify header information - headers already sent by (output started at /wordpress/wp-content/plugins/qa-applicants-task/qa-applicants-task.php:203)",
+      "file": "pluggable.php",
+      "line": 1548
+     }
+    ],
+    "title": ""
+   },
+   "stored_after_reload": {
+    "fullname": "John2",
+    "nickname": "",
+    "address": "Rua A 1, Braga",
+    "dob_d": "15",
+    "dob_m": "6",
+    "dob_y": "1990",
+    "email": "john@example.com",
+    "web": ""
+   },
+   "php_on_reload": [
+    {
+     "type": "Notice",
+     "message": "Undefined index: qa_test_nickname",
+     "file": "qa-applicants-task.php",
+     "line": 94
+    },
+    {
+     "type": "Notice",
+     "message": "Undefined index: qa_test_web",
+     "file": "qa-applicants-task.php",
+     "line": 94
+    }
+   ],
+   "script_ran": false,
+   "status": "FAIL",
+   "reasons": [
+    "expected a validation error, none shown",
+    "fullname: invalid value \"John2\" was stored",
+    "3 PHP message(s) on the page after save",
+    "after save the user was not returned to the settings page"
+   ],
+   "ms": 2653
+  },
+  {
+   "id": "TC-025",
+   "area": "Full Name",
+   "priority": "P3",
+   "title": "Name with digit and underscore gives one error",
+   "why": "One message per problem.",
+   "input": {
+    "fullname": "John_2"
+   },
+   "expected": {
+    "error": true,
+    "error_count": 1
+   },
+   "tampered_request": false,
+   "browser_would_block": false,
+   "before": {
+    "fullname": "John2",
+    "nickname": "",
+    "address": "Rua A 1, Braga",
+    "dob_d": "15",
+    "dob_m": "6",
+    "dob_y": "1990",
+    "email": "john@example.com",
+    "web": ""
+   },
+   "after_save": {
+    "url": "/wp-admin/options.php",
+    "back_on_settings": false,
+    "notices": [],
+    "php": [
+     {
+      "type": "Notice",
+      "message": "Undefined index: qa_test_web",
+      "file": "qa-applicants-task.php",
+      "line": 203
+     },
+     {
+      "type": "Warning",
+      "message": "Cannot modify header information - headers already sent by (output started at /wordpress/wp-content/plugins/qa-applicants-task/qa-applicants-task.php:203)",
+      "file": "pluggable.php",
+      "line": 1545
+     },
+     {
+      "type": "Warning",
+      "message": "Cannot modify header information - headers already sent by (output started at /wordpress/wp-content/plugins/qa-applicants-task/qa-applicants-task.php:203)",
+      "file": "pluggable.php",
+      "line": 1548
+     }
+    ],
+    "title": ""
+   },
+   "stored_after_reload": {
+    "fullname": "John_2",
+    "nickname": "",
+    "address": "Rua A 1, Braga",
+    "dob_d": "15",
+    "dob_m": "6",
+    "dob_y": "1990",
+    "email": "john@example.com",
+    "web": ""
+   },
+   "php_on_reload": [
+    {
+     "type": "Notice",
+     "message": "Undefined index: qa_test_nickname",
+     "file": "qa-applicants-task.php",
+     "line": 94
+    },
+    {
+     "type": "Notice",
+     "message": "Undefined index: qa_test_web",
+     "file": "qa-applicants-task.php",
+     "line": 94
+    }
+   ],
+   "script_ran": false,
+   "status": "FAIL",
+   "reasons": [
+    "expected a validation error, none shown",
+    "expected 1 error message(s), got 0",
+    "3 PHP message(s) on the page after save",
+    "after save the user was not returned to the settings page"
+   ],
+   "ms": 2008
+  },
+  {
+   "id": "TC-026",
+   "area": "Full Name",
+   "priority": "P2",
+   "title": "Hyphenated name is accepted",
+   "why": "Real names contain hyphens.",
+   "input": {
+    "fullname": "Mary-Jane Watson"
+   },
+   "expected": {
+    "error": false
+   },
+   "tampered_request": false,
+   "browser_would_block": false,
+   "before": {
+    "fullname": "John_2",
+    "nickname": "",
+    "address": "Rua A 1, Braga",
+    "dob_d": "15",
+    "dob_m": "6",
+    "dob_y": "1990",
+    "email": "john@example.com",
+    "web": ""
+   },
+   "after_save": {
+    "url": "/wp-admin/options.php",
+    "back_on_settings": false,
+    "notices": [],
+    "php": [
+     {
+      "type": "Notice",
+      "message": "Undefined index: qa_test_web",
+      "file": "qa-applicants-task.php",
+      "line": 203
+     },
+     {
+      "type": "Warning",
+      "message": "Cannot modify header information - headers already sent by (output started at /wordpress/wp-content/plugins/qa-applicants-task/qa-applicants-task.php:203)",
+      "file": "pluggable.php",
+      "line": 1545
+     },
+     {
+      "type": "Warning",
+      "message": "Cannot modify header information - headers already sent by (output started at /wordpress/wp-content/plugins/qa-applicants-task/qa-applicants-task.php:203)",
+      "file": "pluggable.php",
+      "line": 1548
+     }
+    ],
+    "title": ""
+   },
+   "stored_after_reload": {
+    "fullname": "Mary-Jane Watson",
+    "nickname": "",
+    "address": "Rua A 1, Braga",
+    "dob_d": "15",
+    "dob_m": "6",
+    "dob_y": "1990",
+    "email": "john@example.com",
+    "web": ""
+   },
+   "php_on_reload": [
+    {
+     "type": "Notice",
+     "message": "Undefined index: qa_test_nickname",
+     "file": "qa-applicants-task.php",
+     "line": 94
+    },
+    {
+     "type": "Notice",
+     "message": "Undefined index: qa_test_web",
+     "file": "qa-applicants-task.php",
+     "line": 94
+    }
+   ],
+   "script_ran": false,
+   "status": "FAIL",
+   "reasons": [
+    "3 PHP message(s) on the page after save",
+    "after save the user was not returned to the settings page"
+   ],
+   "ms": 2163
+  },
+  {
+   "id": "TC-027",
+   "area": "Full Name",
+   "priority": "P2",
+   "title": "Name with @ ! # is rejected",
+   "why": "Message says letters and dots only.",
+   "input": {
+    "fullname": "J@hn! #Smith"
+   },
+   "expected": {
+    "error": true
+   },
+   "tampered_request": false,
+   "browser_would_block": false,
+   "before": {
+    "fullname": "Mary-Jane Watson",
+    "nickname": "",
+    "address": "Rua A 1, Braga",
+    "dob_d": "15",
+    "dob_m": "6",
+    "dob_y": "1990",
+    "email": "john@example.com",
+    "web": ""
+   },
+   "after_save": {
+    "url": "/wp-admin/options.php",
+    "back_on_settings": false,
+    "notices": [],
+    "php": [
+     {
+      "type": "Notice",
+      "message": "Undefined index: qa_test_web",
+      "file": "qa-applicants-task.php",
+      "line": 203
+     },
+     {
+      "type": "Warning",
+      "message": "Cannot modify header information - headers already sent by (output started at /wordpress/wp-content/plugins/qa-applicants-task/qa-applicants-task.php:203)",
+      "file": "pluggable.php",
+      "line": 1545
+     },
+     {
+      "type": "Warning",
+      "message": "Cannot modify header information - headers already sent by (output started at /wordpress/wp-content/plugins/qa-applicants-task/qa-applicants-task.php:203)",
+      "file": "pluggable.php",
+      "line": 1548
+     }
+    ],
+    "title": ""
+   },
+   "stored_after_reload": {
+    "fullname": "J@hn! #Smith",
+    "nickname": "",
+    "address": "Rua A 1, Braga",
+    "dob_d": "15",
+    "dob_m": "6",
+    "dob_y": "1990",
+    "email": "john@example.com",
+    "web": ""
+   },
+   "php_on_reload": [
+    {
+     "type": "Notice",
+     "message": "Undefined index: qa_test_nickname",
+     "file": "qa-applicants-task.php",
+     "line": 94
+    },
+    {
+     "type": "Notice",
+     "message": "Undefined index: qa_test_web",
+     "file": "qa-applicants-task.php",
+     "line": 94
+    }
+   ],
+   "script_ran": false,
+   "status": "FAIL",
+   "reasons": [
+    "expected a validation error, none shown",
+    "3 PHP message(s) on the page after save",
+    "after save the user was not returned to the settings page"
+   ],
+   "ms": 2069
+  },
+  {
+   "id": "TC-028",
+   "area": "Full Name",
+   "priority": "P3",
+   "title": "Initials with dots are accepted",
+   "why": "Dots are allowed.",
+   "input": {
+    "fullname": "J. R. R. Tolkien"
+   },
+   "expected": {
+    "error": false
+   },
+   "tampered_request": false,
+   "browser_would_block": false,
+   "before": {
+    "fullname": "J@hn! #Smith",
+    "nickname": "",
+    "address": "Rua A 1, Braga",
+    "dob_d": "15",
+    "dob_m": "6",
+    "dob_y": "1990",
+    "email": "john@example.com",
+    "web": ""
+   },
+   "after_save": {
+    "url": "/wp-admin/options.php",
+    "back_on_settings": false,
+    "notices": [],
+    "php": [
+     {
+      "type": "Notice",
+      "message": "Undefined index: qa_test_web",
+      "file": "qa-applicants-task.php",
+      "line": 203
+     },
+     {
+      "type": "Warning",
+      "message": "Cannot modify header information - headers already sent by (output started at /wordpress/wp-content/plugins/qa-applicants-task/qa-applicants-task.php:203)",
+      "file": "pluggable.php",
+      "line": 1545
+     },
+     {
+      "type": "Warning",
+      "message": "Cannot modify header information - headers already sent by (output started at /wordpress/wp-content/plugins/qa-applicants-task/qa-applicants-task.php:203)",
+      "file": "pluggable.php",
+      "line": 1548
+     }
+    ],
+    "title": ""
+   },
+   "stored_after_reload": {
+    "fullname": "J. R. R. Tolkien",
+    "nickname": "",
+    "address": "Rua A 1, Braga",
+    "dob_d": "15",
+    "dob_m": "6",
+    "dob_y": "1990",
+    "email": "john@example.com",
+    "web": ""
+   },
+   "php_on_reload": [
+    {
+     "type": "Notice",
+     "message": "Undefined index: qa_test_nickname",
+     "file": "qa-applicants-task.php",
+     "line": 94
+    },
+    {
+     "type": "Notice",
+     "message": "Undefined index: qa_test_web",
+     "file": "qa-applicants-task.php",
+     "line": 94
+    }
+   ],
+   "script_ran": false,
+   "status": "FAIL",
+   "reasons": [
+    "3 PHP message(s) on the page after save",
+    "after save the user was not returned to the settings page"
+   ],
+   "ms": 2357
+  },
+  {
+   "id": "TC-029",
+   "area": "Full Name",
+   "priority": "P3",
+   "title": "Punctuation-only name is rejected",
+   "why": "A name needs letters.",
+   "input": {
+    "fullname": "..."
+   },
+   "expected": {
+    "error": true
+   },
+   "tampered_request": false,
+   "browser_would_block": false,
+   "before": {
+    "fullname": "J. R. R. Tolkien",
+    "nickname": "",
+    "address": "Rua A 1, Braga",
+    "dob_d": "15",
+    "dob_m": "6",
+    "dob_y": "1990",
+    "email": "john@example.com",
+    "web": ""
+   },
+   "after_save": {
+    "url": "/wp-admin/options.php",
+    "back_on_settings": false,
+    "notices": [],
+    "php": [
+     {
+      "type": "Notice",
+      "message": "Undefined index: qa_test_web",
+      "file": "qa-applicants-task.php",
+      "line": 203
+     },
+     {
+      "type": "Warning",
+      "message": "Cannot modify header information - headers already sent by (output started at /wordpress/wp-content/plugins/qa-applicants-task/qa-applicants-task.php:203)",
+      "file": "pluggable.php",
+      "line": 1545
+     },
+     {
+      "type": "Warning",
+      "message": "Cannot modify header information - headers already sent by (output started at /wordpress/wp-content/plugins/qa-applicants-task/qa-applicants-task.php:203)",
+      "file": "pluggable.php",
+      "line": 1548
+     }
+    ],
+    "title": ""
+   },
+   "stored_after_reload": {
+    "fullname": "...",
+    "nickname": "",
+    "address": "Rua A 1, Braga",
+    "dob_d": "15",
+    "dob_m": "6",
+    "dob_y": "1990",
+    "email": "john@example.com",
+    "web": ""
+   },
+   "php_on_reload": [
+    {
+     "type": "Notice",
+     "message": "Undefined index: qa_test_nickname",
+     "file": "qa-applicants-task.php",
+     "line": 94
+    },
+    {
+     "type": "Notice",
+     "message": "Undefined index: qa_test_web",
+     "file": "qa-applicants-task.php",
+     "line": 94
+    }
+   ],
+   "script_ran": false,
+   "status": "FAIL",
+   "reasons": [
+    "expected a validation error, none shown",
+    "3 PHP message(s) on the page after save",
+    "after save the user was not returned to the settings page"
+   ],
+   "ms": 2062
+  },
+  {
+   "id": "TC-030",
+   "area": "Full Name",
+   "priority": "P3",
+   "title": "Name with HTML tags is rejected",
+   "why": "Letters and dots only.",
+   "input": {
+    "fullname": "<b>Bold</b>"
+   },
+   "expected": {
+    "error": true
+   },
+   "tampered_request": false,
+   "browser_would_block": false,
+   "before": {
+    "fullname": "...",
+    "nickname": "",
+    "address": "Rua A 1, Braga",
+    "dob_d": "15",
+    "dob_m": "6",
+    "dob_y": "1990",
+    "email": "john@example.com",
+    "web": ""
+   },
+   "after_save": {
+    "url": "/wp-admin/options.php",
+    "back_on_settings": false,
+    "notices": [],
+    "php": [
+     {
+      "type": "Notice",
+      "message": "Undefined index: qa_test_web",
+      "file": "qa-applicants-task.php",
+      "line": 203
+     },
+     {
+      "type": "Warning",
+      "message": "Cannot modify header information - headers already sent by (output started at /wordpress/wp-content/plugins/qa-applicants-task/qa-applicants-task.php:203)",
+      "file": "pluggable.php",
+      "line": 1545
+     },
+     {
+      "type": "Warning",
+      "message": "Cannot modify header information - headers already sent by (output started at /wordpress/wp-content/plugins/qa-applicants-task/qa-applicants-task.php:203)",
+      "file": "pluggable.php",
+      "line": 1548
+     }
+    ],
+    "title": ""
+   },
+   "stored_after_reload": {
+    "fullname": "<b>Bold</b>",
+    "nickname": "",
+    "address": "Rua A 1, Braga",
+    "dob_d": "15",
+    "dob_m": "6",
+    "dob_y": "1990",
+    "email": "john@example.com",
+    "web": ""
+   },
+   "php_on_reload": [
+    {
+     "type": "Notice",
+     "message": "Undefined index: qa_test_nickname",
+     "file": "qa-applicants-task.php",
+     "line": 94
+    },
+    {
+     "type": "Notice",
+     "message": "Undefined index: qa_test_web",
+     "file": "qa-applicants-task.php",
+     "line": 94
+    }
+   ],
+   "script_ran": false,
+   "status": "FAIL",
+   "reasons": [
+    "expected a validation error, none shown",
+    "3 PHP message(s) on the page after save",
+    "after save the user was not returned to the settings page"
+   ],
+   "ms": 2058
+  },
+  {
+   "id": "TC-031",
+   "area": "Full Name",
+   "priority": "P3",
+   "title": "Name with Arabic-Indic digits is rejected",
+   "why": "Digits in any script.",
+   "input": {
+    "fullname": "John١٢٣"
+   },
+   "expected": {
+    "error": true
+   },
+   "tampered_request": false,
+   "browser_would_block": false,
+   "before": {
+    "fullname": "<b>Bold</b>",
+    "nickname": "",
+    "address": "Rua A 1, Braga",
+    "dob_d": "15",
+    "dob_m": "6",
+    "dob_y": "1990",
+    "email": "john@example.com",
+    "web": ""
+   },
+   "after_save": {
+    "url": "/wp-admin/options.php",
+    "back_on_settings": false,
+    "notices": [],
+    "php": [
+     {
+      "type": "Notice",
+      "message": "Undefined index: qa_test_web",
+      "file": "qa-applicants-task.php",
+      "line": 203
+     },
+     {
+      "type": "Warning",
+      "message": "Cannot modify header information - headers already sent by (output started at /wordpress/wp-content/plugins/qa-applicants-task/qa-applicants-task.php:203)",
+      "file": "pluggable.php",
+      "line": 1545
+     },
+     {
+      "type": "Warning",
+      "message": "Cannot modify header information - headers already sent by (output started at /wordpress/wp-content/plugins/qa-applicants-task/qa-applicants-task.php:203)",
+      "file": "pluggable.php",
+      "line": 1548
+     }
+    ],
+    "title": ""
+   },
+   "stored_after_reload": {
+    "fullname": "John١٢٣",
+    "nickname": "",
+    "address": "Rua A 1, Braga",
+    "dob_d": "15",
+    "dob_m": "6",
+    "dob_y": "1990",
+    "email": "john@example.com",
+    "web": ""
+   },
+   "php_on_reload": [
+    {
+     "type": "Notice",
+     "message": "Undefined index: qa_test_nickname",
+     "file": "qa-applicants-task.php",
+     "line": 94
+    },
+    {
+     "type": "Notice",
+     "message": "Undefined index: qa_test_web",
+     "file": "qa-applicants-task.php",
+     "line": 94
+    }
+   ],
+   "script_ran": false,
+   "status": "FAIL",
+   "reasons": [
+    "expected a validation error, none shown",
+    "3 PHP message(s) on the page after save",
+    "after save the user was not returned to the settings page"
+   ],
+   "ms": 2355
+  },
+  {
+   "id": "TC-032",
+   "area": "Full Name",
+   "priority": "P4",
+   "title": "Name with emoji is rejected",
+   "why": "Letters and dots only.",
+   "input": {
+    "fullname": "John 😀"
+   },
+   "expected": {
+    "error": true
+   },
+   "tampered_request": false,
+   "browser_would_block": false,
+   "before": {
+    "fullname": "John١٢٣",
+    "nickname": "",
+    "address": "Rua A 1, Braga",
+    "dob_d": "15",
+    "dob_m": "6",
+    "dob_y": "1990",
+    "email": "john@example.com",
+    "web": ""
+   },
+   "after_save": {
+    "url": "/wp-admin/options.php",
+    "back_on_settings": false,
+    "notices": [],
+    "php": [
+     {
+      "type": "Notice",
+      "message": "Undefined index: qa_test_web",
+      "file": "qa-applicants-task.php",
+      "line": 203
+     },
+     {
+      "type": "Warning",
+      "message": "Cannot modify header information - headers already sent by (output started at /wordpress/wp-content/plugins/qa-applicants-task/qa-applicants-task.php:203)",
+      "file": "pluggable.php",
+      "line": 1545
+     },
+     {
+      "type": "Warning",
+      "message": "Cannot modify header information - headers already sent by (output started at /wordpress/wp-content/plugins/qa-applicants-task/qa-applicants-task.php:203)",
+      "file": "pluggable.php",
+      "line": 1548
+     }
+    ],
+    "title": ""
+   },
+   "stored_after_reload": {
+    "fullname": "John 😀",
+    "nickname": "",
+    "address": "Rua A 1, Braga",
+    "dob_d": "15",
+    "dob_m": "6",
+    "dob_y": "1990",
+    "email": "john@example.com",
+    "web": ""
+   },
+   "php_on_reload": [
+    {
+     "type": "Notice",
+     "message": "Undefined index: qa_test_nickname",
+     "file": "qa-applicants-task.php",
+     "line": 94
+    },
+    {
+     "type": "Notice",
+     "message": "Undefined index: qa_test_web",
+     "file": "qa-applicants-task.php",
+     "line": 94
+    }
+   ],
+   "script_ran": false,
+   "status": "FAIL",
+   "reasons": [
+    "expected a validation error, none shown",
+    "3 PHP message(s) on the page after save",
+    "after save the user was not returned to the settings page"
+   ],
+   "ms": 2032
+  },
+  {
+   "id": "TC-033",
+   "area": "Full Name",
+   "priority": "P3",
+   "title": "Accented and non-Latin names are accepted",
+   "why": "International names.",
+   "input": {
+    "fullname": "José Álvarez محمود"
+   },
+   "expected": {
+    "error": false
+   },
+   "tampered_request": false,
+   "browser_would_block": false,
+   "before": {
+    "fullname": "John 😀",
+    "nickname": "",
+    "address": "Rua A 1, Braga",
+    "dob_d": "15",
+    "dob_m": "6",
+    "dob_y": "1990",
+    "email": "john@example.com",
+    "web": ""
+   },
+   "after_save": {
+    "url": "/wp-admin/options.php",
+    "back_on_settings": false,
+    "notices": [],
+    "php": [
+     {
+      "type": "Notice",
+      "message": "Undefined index: qa_test_web",
+      "file": "qa-applicants-task.php",
+      "line": 203
+     },
+     {
+      "type": "Warning",
+      "message": "Cannot modify header information - headers already sent by (output started at /wordpress/wp-content/plugins/qa-applicants-task/qa-applicants-task.php:203)",
+      "file": "pluggable.php",
+      "line": 1545
+     },
+     {
+      "type": "Warning",
+      "message": "Cannot modify header information - headers already sent by (output started at /wordpress/wp-content/plugins/qa-applicants-task/qa-applicants-task.php:203)",
+      "file": "pluggable.php",
+      "line": 1548
+     }
+    ],
+    "title": ""
+   },
+   "stored_after_reload": {
+    "fullname": "José Álvarez محمود",
+    "nickname": "",
+    "address": "Rua A 1, Braga",
+    "dob_d": "15",
+    "dob_m": "6",
+    "dob_y": "1990",
+    "email": "john@example.com",
+    "web": ""
+   },
+   "php_on_reload": [
+    {
+     "type": "Notice",
+     "message": "Undefined index: qa_test_nickname",
+     "file": "qa-applicants-task.php",
+     "line": 94
+    },
+    {
+     "type": "Notice",
+     "message": "Undefined index: qa_test_web",
+     "file": "qa-applicants-task.php",
+     "line": 94
+    }
+   ],
+   "script_ran": false,
+   "status": "FAIL",
+   "reasons": [
+    "3 PHP message(s) on the page after save",
+    "after save the user was not returned to the settings page"
+   ],
+   "ms": 2290
+  },
+  {
+   "id": "TC-034",
+   "area": "Full Name",
+   "priority": "P3",
+   "title": "Non-breaking-space-only name is rejected",
+   "why": "Visually empty value.",
+   "input": {
+    "fullname": " "
+   },
+   "expected": {
+    "error": true
+   },
+   "tampered_request": false,
+   "browser_would_block": false,
+   "before": {
+    "fullname": "José Álvarez محمود",
+    "nickname": "",
+    "address": "Rua A 1, Braga",
+    "dob_d": "15",
+    "dob_m": "6",
+    "dob_y": "1990",
+    "email": "john@example.com",
+    "web": ""
+   },
+   "after_save": {
+    "url": "/wp-admin/options.php",
+    "back_on_settings": false,
+    "notices": [],
+    "php": [
+     {
+      "type": "Notice",
+      "message": "Undefined index: qa_test_web",
+      "file": "qa-applicants-task.php",
+      "line": 203
+     },
+     {
+      "type": "Warning",
+      "message": "Cannot modify header information - headers already sent by (output started at /wordpress/wp-content/plugins/qa-applicants-task/qa-applicants-task.php:203)",
+      "file": "pluggable.php",
+      "line": 1545
+     },
+     {
+      "type": "Warning",
+      "message": "Cannot modify header information - headers already sent by (output started at /wordpress/wp-content/plugins/qa-applicants-task/qa-applicants-task.php:203)",
+      "file": "pluggable.php",
+      "line": 1548
+     }
+    ],
+    "title": ""
+   },
+   "stored_after_reload": {
+    "fullname": " ",
+    "nickname": "",
+    "address": "Rua A 1, Braga",
+    "dob_d": "15",
+    "dob_m": "6",
+    "dob_y": "1990",
+    "email": "john@example.com",
+    "web": ""
+   },
+   "php_on_reload": [
+    {
+     "type": "Notice",
+     "message": "Undefined index: qa_test_nickname",
+     "file": "qa-applicants-task.php",
+     "line": 94
+    },
+    {
+     "type": "Notice",
+     "message": "Undefined index: qa_test_web",
+     "file": "qa-applicants-task.php",
+     "line": 94
+    }
+   ],
+   "script_ran": false,
+   "status": "FAIL",
+   "reasons": [
+    "expected a validation error, none shown",
+    "3 PHP message(s) on the page after save",
+    "after save the user was not returned to the settings page"
+   ],
+   "ms": 2189
+  },
+  {
+   "id": "TC-035",
+   "area": "Date of birth",
+   "priority": "P1",
+   "title": "October can be selected",
+   "why": "All 12 months must exist.",
+   "input": {
+    "dob_m": "10"
+   },
+   "expected": {
+    "stored": {
+     "dob_m": "10"
+    }
+   },
+   "tampered_request": true,
+   "browser_would_block": false,
+   "before": {
+    "fullname": " ",
+    "nickname": "",
+    "address": "Rua A 1, Braga",
+    "dob_d": "15",
+    "dob_m": "6",
+    "dob_y": "1990",
+    "email": "john@example.com",
+    "web": ""
+   },
+   "after_save": {
+    "url": "/wp-admin/options.php",
+    "back_on_settings": false,
+    "notices": [],
+    "php": [
+     {
+      "type": "Notice",
+      "message": "Undefined index: qa_test_web",
+      "file": "qa-applicants-task.php",
+      "line": 203
+     },
+     {
+      "type": "Warning",
+      "message": "Cannot modify header information - headers already sent by (output started at /wordpress/wp-content/plugins/qa-applicants-task/qa-applicants-task.php:203)",
+      "file": "pluggable.php",
+      "line": 1545
+     },
+     {
+      "type": "Warning",
+      "message": "Cannot modify header information - headers already sent by (output started at /wordpress/wp-content/plugins/qa-applicants-task/qa-applicants-task.php:203)",
+      "file": "pluggable.php",
+      "line": 1548
+     }
+    ],
+    "title": ""
+   },
+   "stored_after_reload": {
+    "fullname": "John Smith",
+    "nickname": "",
+    "address": "Rua A 1, Braga",
+    "dob_d": "15",
+    "dob_m": "",
+    "dob_y": "1990",
+    "email": "john@example.com",
+    "web": ""
+   },
+   "php_on_reload": [
+    {
+     "type": "Notice",
+     "message": "Undefined index: qa_test_nickname",
+     "file": "qa-applicants-task.php",
+     "line": 94
+    },
+    {
+     "type": "Notice",
+     "message": "Undefined index: qa_test_web",
+     "file": "qa-applicants-task.php",
+     "line": 94
+    }
+   ],
+   "script_ran": false,
+   "status": "FAIL",
+   "reasons": [
+    "dob_m: expected stored \"10\", got \"\"",
+    "3 PHP message(s) on the page after save",
+    "after save the user was not returned to the settings page"
+   ],
+   "ms": 2501
+  },
+  {
+   "id": "TC-036",
+   "area": "Date of birth",
+   "priority": "P3",
+   "title": "Month 13 (tampered request) is rejected",
+   "why": "Server must validate the month.",
+   "input": {
+    "dob_m": "13"
+   },
+   "expected": {
+    "error": true
+   },
+   "tampered_request": true,
+   "browser_would_block": false,
+   "before": {
+    "fullname": "John Smith",
+    "nickname": "",
+    "address": "Rua A 1, Braga",
+    "dob_d": "15",
+    "dob_m": "",
+    "dob_y": "1990",
+    "email": "john@example.com",
+    "web": ""
+   },
+   "after_save": {
+    "url": "/wp-admin/options.php",
+    "back_on_settings": false,
+    "notices": [],
+    "php": [
+     {
+      "type": "Notice",
+      "message": "Undefined index: qa_test_web",
+      "file": "qa-applicants-task.php",
+      "line": 203
+     },
+     {
+      "type": "Warning",
+      "message": "Cannot modify header information - headers already sent by (output started at /wordpress/wp-content/plugins/qa-applicants-task/qa-applicants-task.php:203)",
+      "file": "pluggable.php",
+      "line": 1545
+     },
+     {
+      "type": "Warning",
+      "message": "Cannot modify header information - headers already sent by (output started at /wordpress/wp-content/plugins/qa-applicants-task/qa-applicants-task.php:203)",
+      "file": "pluggable.php",
+      "line": 1548
+     }
+    ],
+    "title": ""
+   },
+   "stored_after_reload": {
+    "fullname": "John Smith",
+    "nickname": "",
+    "address": "Rua A 1, Braga",
+    "dob_d": "15",
+    "dob_m": "",
+    "dob_y": "1990",
+    "email": "john@example.com",
+    "web": ""
+   },
+   "php_on_reload": [
+    {
+     "type": "Notice",
+     "message": "Undefined index: qa_test_nickname",
+     "file": "qa-applicants-task.php",
+     "line": 94
+    },
+    {
+     "type": "Notice",
+     "message": "Undefined index: qa_test_web",
+     "file": "qa-applicants-task.php",
+     "line": 94
+    }
+   ],
+   "script_ran": false,
+   "status": "FAIL",
+   "reasons": [
+    "expected a validation error, none shown",
+    "3 PHP message(s) on the page after save",
+    "after save the user was not returned to the settings page"
+   ],
+   "ms": 2240
+  },
+  {
+   "id": "TC-037",
+   "area": "Date of birth",
+   "priority": "P2",
+   "title": "Year 1950 is accepted (message says 1900-2017)",
+   "why": "Inside the stated range.",
+   "input": {
+    "dob_y": "1950"
+   },
+   "expected": {
+    "error": false
+   },
+   "tampered_request": false,
+   "browser_would_block": false,
+   "before": {
+    "fullname": "John Smith",
+    "nickname": "",
+    "address": "Rua A 1, Braga",
+    "dob_d": "15",
+    "dob_m": "",
+    "dob_y": "1990",
+    "email": "john@example.com",
+    "web": ""
+   },
+   "after_save": {
+    "url": "/wp-admin/options.php",
+    "back_on_settings": false,
+    "notices": [],
+    "php": [
+     {
+      "type": "Notice",
+      "message": "Undefined index: qa_test_web",
+      "file": "qa-applicants-task.php",
+      "line": 203
+     },
+     {
+      "type": "Warning",
+      "message": "Cannot modify header information - headers already sent by (output started at /wordpress/wp-content/plugins/qa-applicants-task/qa-applicants-task.php:203)",
+      "file": "pluggable.php",
+      "line": 1545
+     },
+     {
+      "type": "Warning",
+      "message": "Cannot modify header information - headers already sent by (output started at /wordpress/wp-content/plugins/qa-applicants-task/qa-applicants-task.php:203)",
+      "file": "pluggable.php",
+      "line": 1548
+     }
+    ],
+    "title": ""
+   },
+   "stored_after_reload": {
+    "fullname": "John Smith",
+    "nickname": "",
+    "address": "Rua A 1, Braga",
+    "dob_d": "15",
+    "dob_m": "6",
+    "dob_y": "1950",
+    "email": "john@example.com",
+    "web": ""
+   },
+   "php_on_reload": [
+    {
+     "type": "Notice",
+     "message": "Undefined index: qa_test_nickname",
+     "file": "qa-applicants-task.php",
+     "line": 94
+    },
+    {
+     "type": "Notice",
+     "message": "Undefined index: qa_test_web",
+     "file": "qa-applicants-task.php",
+     "line": 94
+    }
+   ],
+   "script_ran": false,
+   "status": "FAIL",
+   "reasons": [
+    "3 PHP message(s) on the page after save",
+    "after save the user was not returned to the settings page"
+   ],
+   "ms": 2163
+  },
+  {
+   "id": "TC-038",
+   "area": "Date of birth",
+   "priority": "P2",
+   "title": "Year 1900 is accepted (lower bound in the message)",
+   "why": "Boundary value.",
+   "input": {
+    "dob_y": "1900"
+   },
+   "expected": {
+    "error": false
+   },
+   "tampered_request": false,
+   "browser_would_block": false,
+   "before": {
+    "fullname": "John Smith",
+    "nickname": "",
+    "address": "Rua A 1, Braga",
+    "dob_d": "15",
+    "dob_m": "6",
+    "dob_y": "1950",
+    "email": "john@example.com",
+    "web": ""
+   },
+   "after_save": {
+    "url": "/wp-admin/options.php",
+    "back_on_settings": false,
+    "notices": [],
+    "php": [
+     {
+      "type": "Notice",
+      "message": "Undefined index: qa_test_web",
+      "file": "qa-applicants-task.php",
+      "line": 203
+     },
+     {
+      "type": "Warning",
+      "message": "Cannot modify header information - headers already sent by (output started at /wordpress/wp-content/plugins/qa-applicants-task/qa-applicants-task.php:203)",
+      "file": "pluggable.php",
+      "line": 1545
+     },
+     {
+      "type": "Warning",
+      "message": "Cannot modify header information - headers already sent by (output started at /wordpress/wp-content/plugins/qa-applicants-task/qa-applicants-task.php:203)",
+      "file": "pluggable.php",
+      "line": 1548
+     }
+    ],
+    "title": ""
+   },
+   "stored_after_reload": {
+    "fullname": "John Smith",
+    "nickname": "",
+    "address": "Rua A 1, Braga",
+    "dob_d": "15",
+    "dob_m": "6",
+    "dob_y": "1900",
+    "email": "john@example.com",
+    "web": ""
+   },
+   "php_on_reload": [
+    {
+     "type": "Notice",
+     "message": "Undefined index: qa_test_nickname",
+     "file": "qa-applicants-task.php",
+     "line": 94
+    },
+    {
+     "type": "Notice",
+     "message": "Undefined index: qa_test_web",
+     "file": "qa-applicants-task.php",
+     "line": 94
+    }
+   ],
+   "script_ran": false,
+   "status": "FAIL",
+   "reasons": [
+    "3 PHP message(s) on the page after save",
+    "after save the user was not returned to the settings page"
+   ],
+   "ms": 2382
+  },
+  {
+   "id": "TC-039",
+   "area": "Date of birth",
+   "priority": "P2",
+   "title": "Year 2017 is accepted (upper bound)",
+   "why": "Boundary value.",
+   "input": {
+    "dob_y": "2017"
+   },
+   "expected": {
+    "error": false
+   },
+   "tampered_request": false,
+   "browser_would_block": false,
+   "before": {
+    "fullname": "John Smith",
+    "nickname": "",
+    "address": "Rua A 1, Braga",
+    "dob_d": "15",
+    "dob_m": "6",
+    "dob_y": "1900",
+    "email": "john@example.com",
+    "web": ""
+   },
+   "after_save": {
+    "url": "/wp-admin/options.php",
+    "back_on_settings": false,
+    "notices": [],
+    "php": [
+     {
+      "type": "Notice",
+      "message": "Undefined index: qa_test_web",
+      "file": "qa-applicants-task.php",
+      "line": 203
+     },
+     {
+      "type": "Warning",
+      "message": "Cannot modify header information - headers already sent by (output started at /wordpress/wp-content/plugins/qa-applicants-task/qa-applicants-task.php:203)",
+      "file": "pluggable.php",
+      "line": 1545
+     },
+     {
+      "type": "Warning",
+      "message": "Cannot modify header information - headers already sent by (output started at /wordpress/wp-content/plugins/qa-applicants-task/qa-applicants-task.php:203)",
+      "file": "pluggable.php",
+      "line": 1548
+     }
+    ],
+    "title": ""
+   },
+   "stored_after_reload": {
+    "fullname": "John Smith",
+    "nickname": "",
+    "address": "Rua A 1, Braga",
+    "dob_d": "15",
+    "dob_m": "6",
+    "dob_y": "2017",
+    "email": "john@example.com",
+    "web": ""
+   },
+   "php_on_reload": [
+    {
+     "type": "Notice",
+     "message": "Undefined index: qa_test_nickname",
+     "file": "qa-applicants-task.php",
+     "line": 94
+    },
+    {
+     "type": "Notice",
+     "message": "Undefined index: qa_test_web",
+     "file": "qa-applicants-task.php",
+     "line": 94
+    }
+   ],
+   "script_ran": false,
+   "status": "FAIL",
+   "reasons": [
+    "3 PHP message(s) on the page after save",
+    "after save the user was not returned to the settings page"
+   ],
+   "ms": 3041
+  },
+  {
+   "id": "TC-040",
+   "area": "Date of birth",
+   "priority": "P2",
+   "title": "Year 2018 is rejected",
+   "why": "Boundary value.",
+   "input": {
+    "dob_y": "2018"
+   },
+   "expected": {
+    "error": true
+   },
+   "tampered_request": false,
+   "browser_would_block": false,
+   "before": {
+    "fullname": "John Smith",
+    "nickname": "",
+    "address": "Rua A 1, Braga",
+    "dob_d": "15",
+    "dob_m": "6",
+    "dob_y": "2017",
+    "email": "john@example.com",
+    "web": ""
+   },
+   "after_save": {
+    "url": "/wp-admin/options.php",
+    "back_on_settings": false,
+    "notices": [],
+    "php": [
+     {
+      "type": "Notice",
+      "message": "Undefined index: qa_test_web",
+      "file": "qa-applicants-task.php",
+      "line": 203
+     },
+     {
+      "type": "Warning",
+      "message": "Cannot modify header information - headers already sent by (output started at /wordpress/wp-content/plugins/qa-applicants-task/qa-applicants-task.php:203)",
+      "file": "pluggable.php",
+      "line": 1545
+     },
+     {
+      "type": "Warning",
+      "message": "Cannot modify header information - headers already sent by (output started at /wordpress/wp-content/plugins/qa-applicants-task/qa-applicants-task.php:203)",
+      "file": "pluggable.php",
+      "line": 1548
+     }
+    ],
+    "title": ""
+   },
+   "stored_after_reload": {
+    "fullname": "John Smith",
+    "nickname": "",
+    "address": "Rua A 1, Braga",
+    "dob_d": "15",
+    "dob_m": "6",
+    "dob_y": "2018",
+    "email": "john@example.com",
+    "web": ""
+   },
+   "php_on_reload": [
+    {
+     "type": "Notice",
+     "message": "Undefined index: qa_test_nickname",
+     "file": "qa-applicants-task.php",
+     "line": 94
+    },
+    {
+     "type": "Notice",
+     "message": "Undefined index: qa_test_web",
+     "file": "qa-applicants-task.php",
+     "line": 94
+    }
+   ],
+   "script_ran": false,
+   "status": "FAIL",
+   "reasons": [
+    "expected a validation error, none shown",
+    "3 PHP message(s) on the page after save",
+    "after save the user was not returned to the settings page"
+   ],
+   "ms": 2196
+  },
+  {
+   "id": "TC-041",
+   "area": "Date of birth",
+   "priority": "P2",
+   "title": "Year 'abc' is rejected and not stored",
+   "why": "Non-numeric year.",
+   "input": {
+    "dob_y": "abc"
+   },
+   "expected": {
+    "error": true,
+    "stored_not": {
+     "dob_y": "abc"
+    }
+   },
+   "tampered_request": false,
+   "browser_would_block": false,
+   "before": {
+    "fullname": "John Smith",
+    "nickname": "",
+    "address": "Rua A 1, Braga",
+    "dob_d": "15",
+    "dob_m": "6",
+    "dob_y": "2018",
+    "email": "john@example.com",
+    "web": ""
+   },
+   "after_save": {
+    "url": "/wp-admin/options.php",
+    "back_on_settings": false,
+    "notices": [],
+    "php": [
+     {
+      "type": "Notice",
+      "message": "Undefined index: qa_test_web",
+      "file": "qa-applicants-task.php",
+      "line": 203
+     },
+     {
+      "type": "Warning",
+      "message": "Cannot modify header information - headers already sent by (output started at /wordpress/wp-content/plugins/qa-applicants-task/qa-applicants-task.php:203)",
+      "file": "pluggable.php",
+      "line": 1545
+     },
+     {
+      "type": "Warning",
+      "message": "Cannot modify header information - headers already sent by (output started at /wordpress/wp-content/plugins/qa-applicants-task/qa-applicants-task.php:203)",
+      "file": "pluggable.php",
+      "line": 1548
+     }
+    ],
+    "title": ""
+   },
+   "stored_after_reload": {
+    "fullname": "John Smith",
+    "nickname": "",
+    "address": "Rua A 1, Braga",
+    "dob_d": "15",
+    "dob_m": "6",
+    "dob_y": "abc",
+    "email": "john@example.com",
+    "web": ""
+   },
+   "php_on_reload": [
+    {
+     "type": "Notice",
+     "message": "Undefined index: qa_test_nickname",
+     "file": "qa-applicants-task.php",
+     "line": 94
+    },
+    {
+     "type": "Notice",
+     "message": "Undefined index: qa_test_web",
+     "file": "qa-applicants-task.php",
+     "line": 94
+    }
+   ],
+   "script_ran": false,
+   "status": "FAIL",
+   "reasons": [
+    "expected a validation error, none shown",
+    "dob_y: invalid value \"abc\" was stored",
+    "3 PHP message(s) on the page after save",
+    "after save the user was not returned to the settings page"
+   ],
+   "ms": 2081
+  },
+  {
+   "id": "TC-042",
+   "area": "Date of birth",
+   "priority": "P2",
+   "title": "Year '1990abc' is rejected",
+   "why": "Non-numeric year.",
+   "input": {
+    "dob_y": "1990abc"
+   },
+   "expected": {
+    "error": true
+   },
+   "tampered_request": false,
+   "browser_would_block": false,
+   "before": {
+    "fullname": "John Smith",
+    "nickname": "",
+    "address": "Rua A 1, Braga",
+    "dob_d": "15",
+    "dob_m": "6",
+    "dob_y": "abc",
+    "email": "john@example.com",
+    "web": ""
+   },
+   "after_save": {
+    "url": "/wp-admin/options.php",
+    "back_on_settings": false,
+    "notices": [],
+    "php": [
+     {
+      "type": "Notice",
+      "message": "Undefined index: qa_test_web",
+      "file": "qa-applicants-task.php",
+      "line": 203
+     },
+     {
+      "type": "Warning",
+      "message": "Cannot modify header information - headers already sent by (output started at /wordpress/wp-content/plugins/qa-applicants-task/qa-applicants-task.php:203)",
+      "file": "pluggable.php",
+      "line": 1545
+     },
+     {
+      "type": "Warning",
+      "message": "Cannot modify header information - headers already sent by (output started at /wordpress/wp-content/plugins/qa-applicants-task/qa-applicants-task.php:203)",
+      "file": "pluggable.php",
+      "line": 1548
+     }
+    ],
+    "title": ""
+   },
+   "stored_after_reload": {
+    "fullname": "John Smith",
+    "nickname": "",
+    "address": "Rua A 1, Braga",
+    "dob_d": "15",
+    "dob_m": "6",
+    "dob_y": "1990abc",
+    "email": "john@example.com",
+    "web": ""
+   },
+   "php_on_reload": [
+    {
+     "type": "Notice",
+     "message": "Undefined index: qa_test_nickname",
+     "file": "qa-applicants-task.php",
+     "line": 94
+    },
+    {
+     "type": "Notice",
+     "message": "Undefined index: qa_test_web",
+     "file": "qa-applicants-task.php",
+     "line": 94
+    }
+   ],
+   "script_ran": false,
+   "status": "FAIL",
+   "reasons": [
+    "expected a validation error, none shown",
+    "3 PHP message(s) on the page after save",
+    "after save the user was not returned to the settings page"
+   ],
+   "ms": 2132
+  },
+  {
+   "id": "TC-043",
+   "area": "Date of birth",
+   "priority": "P3",
+   "title": "Year '2000.5' is rejected",
+   "why": "Years are integers.",
+   "input": {
+    "dob_y": "2000.5"
+   },
+   "expected": {
+    "error": true
+   },
+   "tampered_request": false,
+   "browser_would_block": false,
+   "before": {
+    "fullname": "John Smith",
+    "nickname": "",
+    "address": "Rua A 1, Braga",
+    "dob_d": "15",
+    "dob_m": "6",
+    "dob_y": "1990abc",
+    "email": "john@example.com",
+    "web": ""
+   },
+   "after_save": {
+    "url": "/wp-admin/options.php",
+    "back_on_settings": false,
+    "notices": [],
+    "php": [
+     {
+      "type": "Notice",
+      "message": "Undefined index: qa_test_web",
+      "file": "qa-applicants-task.php",
+      "line": 203
+     },
+     {
+      "type": "Warning",
+      "message": "Cannot modify header information - headers already sent by (output started at /wordpress/wp-content/plugins/qa-applicants-task/qa-applicants-task.php:203)",
+      "file": "pluggable.php",
+      "line": 1545
+     },
+     {
+      "type": "Warning",
+      "message": "Cannot modify header information - headers already sent by (output started at /wordpress/wp-content/plugins/qa-applicants-task/qa-applicants-task.php:203)",
+      "file": "pluggable.php",
+      "line": 1548
+     }
+    ],
+    "title": ""
+   },
+   "stored_after_reload": {
+    "fullname": "John Smith",
+    "nickname": "",
+    "address": "Rua A 1, Braga",
+    "dob_d": "15",
+    "dob_m": "6",
+    "dob_y": "2000.5",
+    "email": "john@example.com",
+    "web": ""
+   },
+   "php_on_reload": [
+    {
+     "type": "Notice",
+     "message": "Undefined index: qa_test_nickname",
+     "file": "qa-applicants-task.php",
+     "line": 94
+    },
+    {
+     "type": "Notice",
+     "message": "Undefined index: qa_test_web",
+     "file": "qa-applicants-task.php",
+     "line": 94
+    }
+   ],
+   "script_ran": false,
+   "status": "FAIL",
+   "reasons": [
+    "expected a validation error, none shown",
+    "3 PHP message(s) on the page after save",
+    "after save the user was not returned to the settings page"
+   ],
+   "ms": 2344
+  },
+  {
+   "id": "TC-044",
+   "area": "Date of birth",
+   "priority": "P3",
+   "title": "Year '2e3' is rejected",
+   "why": "Four-digit year only.",
+   "input": {
+    "dob_y": "2e3"
+   },
+   "expected": {
+    "error": true
+   },
+   "tampered_request": false,
+   "browser_would_block": false,
+   "before": {
+    "fullname": "John Smith",
+    "nickname": "",
+    "address": "Rua A 1, Braga",
+    "dob_d": "15",
+    "dob_m": "6",
+    "dob_y": "2000.5",
+    "email": "john@example.com",
+    "web": ""
+   },
+   "after_save": {
+    "url": "/wp-admin/options.php",
+    "back_on_settings": false,
+    "notices": [],
+    "php": [
+     {
+      "type": "Notice",
+      "message": "Undefined index: qa_test_web",
+      "file": "qa-applicants-task.php",
+      "line": 203
+     },
+     {
+      "type": "Warning",
+      "message": "Cannot modify header information - headers already sent by (output started at /wordpress/wp-content/plugins/qa-applicants-task/qa-applicants-task.php:203)",
+      "file": "pluggable.php",
+      "line": 1545
+     },
+     {
+      "type": "Warning",
+      "message": "Cannot modify header information - headers already sent by (output started at /wordpress/wp-content/plugins/qa-applicants-task/qa-applicants-task.php:203)",
+      "file": "pluggable.php",
+      "line": 1548
+     }
+    ],
+    "title": ""
+   },
+   "stored_after_reload": {
+    "fullname": "John Smith",
+    "nickname": "",
+    "address": "Rua A 1, Braga",
+    "dob_d": "15",
+    "dob_m": "6",
+    "dob_y": "2e3",
+    "email": "john@example.com",
+    "web": ""
+   },
+   "php_on_reload": [
+    {
+     "type": "Notice",
+     "message": "Undefined index: qa_test_nickname",
+     "file": "qa-applicants-task.php",
+     "line": 94
+    },
+    {
+     "type": "Notice",
+     "message": "Undefined index: qa_test_web",
+     "file": "qa-applicants-task.php",
+     "line": 94
+    }
+   ],
+   "script_ran": false,
+   "status": "FAIL",
+   "reasons": [
+    "expected a validation error, none shown",
+    "3 PHP message(s) on the page after save",
+    "after save the user was not returned to the settings page"
+   ],
+   "ms": 2062
+  },
+  {
+   "id": "TC-045",
+   "area": "Date of birth",
+   "priority": "P3",
+   "title": "Year of spaces is treated as empty (optional field)",
+   "why": "Optional field.",
+   "input": {
+    "dob_y": "   "
+   },
+   "expected": {
+    "error": false
+   },
+   "tampered_request": false,
+   "browser_would_block": false,
+   "before": {
+    "fullname": "John Smith",
+    "nickname": "",
+    "address": "Rua A 1, Braga",
+    "dob_d": "15",
+    "dob_m": "6",
+    "dob_y": "2e3",
+    "email": "john@example.com",
+    "web": ""
+   },
+   "after_save": {
+    "url": "/wp-admin/options.php",
+    "back_on_settings": false,
+    "notices": [],
+    "php": [
+     {
+      "type": "Notice",
+      "message": "Undefined index: qa_test_web",
+      "file": "qa-applicants-task.php",
+      "line": 203
+     },
+     {
+      "type": "Warning",
+      "message": "Cannot modify header information - headers already sent by (output started at /wordpress/wp-content/plugins/qa-applicants-task/qa-applicants-task.php:203)",
+      "file": "pluggable.php",
+      "line": 1545
+     },
+     {
+      "type": "Warning",
+      "message": "Cannot modify header information - headers already sent by (output started at /wordpress/wp-content/plugins/qa-applicants-task/qa-applicants-task.php:203)",
+      "file": "pluggable.php",
+      "line": 1548
+     }
+    ],
+    "title": ""
+   },
+   "stored_after_reload": {
+    "fullname": "John Smith",
+    "nickname": "",
+    "address": "Rua A 1, Braga",
+    "dob_d": "15",
+    "dob_m": "6",
+    "dob_y": "   ",
+    "email": "john@example.com",
+    "web": ""
+   },
+   "php_on_reload": [
+    {
+     "type": "Notice",
+     "message": "Undefined index: qa_test_nickname",
+     "file": "qa-applicants-task.php",
+     "line": 94
+    },
+    {
+     "type": "Notice",
+     "message": "Undefined index: qa_test_web",
+     "file": "qa-applicants-task.php",
+     "line": 94
+    }
+   ],
+   "script_ran": false,
+   "status": "FAIL",
+   "reasons": [
+    "3 PHP message(s) on the page after save",
+    "after save the user was not returned to the settings page"
+   ],
+   "ms": 2034
+  },
+  {
+   "id": "TC-046",
+   "area": "Date of birth",
+   "priority": "P2",
+   "title": "Day 0 is rejected",
+   "why": "Days start at 1.",
+   "input": {
+    "dob_d": "0"
+   },
+   "expected": {
+    "error": true
+   },
+   "tampered_request": false,
+   "browser_would_block": false,
+   "before": {
+    "fullname": "John Smith",
+    "nickname": "",
+    "address": "Rua A 1, Braga",
+    "dob_d": "15",
+    "dob_m": "6",
+    "dob_y": "   ",
+    "email": "john@example.com",
+    "web": ""
+   },
+   "after_save": {
+    "url": "/wp-admin/options.php",
+    "back_on_settings": false,
+    "notices": [],
+    "php": [
+     {
+      "type": "Notice",
+      "message": "Undefined index: qa_test_web",
+      "file": "qa-applicants-task.php",
+      "line": 203
+     },
+     {
+      "type": "Warning",
+      "message": "Cannot modify header information - headers already sent by (output started at /wordpress/wp-content/plugins/qa-applicants-task/qa-applicants-task.php:203)",
+      "file": "pluggable.php",
+      "line": 1545
+     },
+     {
+      "type": "Warning",
+      "message": "Cannot modify header information - headers already sent by (output started at /wordpress/wp-content/plugins/qa-applicants-task/qa-applicants-task.php:203)",
+      "file": "pluggable.php",
+      "line": 1548
+     }
+    ],
+    "title": ""
+   },
+   "stored_after_reload": {
+    "fullname": "John Smith",
+    "nickname": "",
+    "address": "Rua A 1, Braga",
+    "dob_d": "0",
+    "dob_m": "6",
+    "dob_y": "1990",
+    "email": "john@example.com",
+    "web": ""
+   },
+   "php_on_reload": [
+    {
+     "type": "Notice",
+     "message": "Undefined index: qa_test_nickname",
+     "file": "qa-applicants-task.php",
+     "line": 94
+    },
+    {
+     "type": "Notice",
+     "message": "Undefined index: qa_test_web",
+     "file": "qa-applicants-task.php",
+     "line": 94
+    }
+   ],
+   "script_ran": false,
+   "status": "FAIL",
+   "reasons": [
+    "expected a validation error, none shown",
+    "3 PHP message(s) on the page after save",
+    "after save the user was not returned to the settings page"
+   ],
+   "ms": 2045
+  },
+  {
+   "id": "TC-047",
+   "area": "Date of birth",
+   "priority": "P2",
+   "title": "Day 32 is rejected",
+   "why": "Days end at 31.",
+   "input": {
+    "dob_d": "32"
+   },
+   "expected": {
+    "error": true
+   },
+   "tampered_request": false,
+   "browser_would_block": false,
+   "before": {
+    "fullname": "John Smith",
+    "nickname": "",
+    "address": "Rua A 1, Braga",
+    "dob_d": "0",
+    "dob_m": "6",
+    "dob_y": "1990",
+    "email": "john@example.com",
+    "web": ""
+   },
+   "after_save": {
+    "url": "/wp-admin/options.php",
+    "back_on_settings": false,
+    "notices": [],
+    "php": [
+     {
+      "type": "Notice",
+      "message": "Undefined index: qa_test_web",
+      "file": "qa-applicants-task.php",
+      "line": 203
+     },
+     {
+      "type": "Warning",
+      "message": "Cannot modify header information - headers already sent by (output started at /wordpress/wp-content/plugins/qa-applicants-task/qa-applicants-task.php:203)",
+      "file": "pluggable.php",
+      "line": 1545
+     },
+     {
+      "type": "Warning",
+      "message": "Cannot modify header information - headers already sent by (output started at /wordpress/wp-content/plugins/qa-applicants-task/qa-applicants-task.php:203)",
+      "file": "pluggable.php",
+      "line": 1548
+     }
+    ],
+    "title": ""
+   },
+   "stored_after_reload": {
+    "fullname": "John Smith",
+    "nickname": "",
+    "address": "Rua A 1, Braga",
+    "dob_d": "32",
+    "dob_m": "6",
+    "dob_y": "1990",
+    "email": "john@example.com",
+    "web": ""
+   },
+   "php_on_reload": [
+    {
+     "type": "Notice",
+     "message": "Undefined index: qa_test_nickname",
+     "file": "qa-applicants-task.php",
+     "line": 94
+    },
+    {
+     "type": "Notice",
+     "message": "Undefined index: qa_test_web",
+     "file": "qa-applicants-task.php",
+     "line": 94
+    }
+   ],
+   "script_ran": false,
+   "status": "FAIL",
+   "reasons": [
+    "expected a validation error, none shown",
+    "3 PHP message(s) on the page after save",
+    "after save the user was not returned to the settings page"
+   ],
+   "ms": 2244
+  },
+  {
+   "id": "TC-048",
+   "area": "Date of birth",
+   "priority": "P2",
+   "title": "Day -5 is rejected",
+   "why": "Negative day.",
+   "input": {
+    "dob_d": "-5"
+   },
+   "expected": {
+    "error": true
+   },
+   "tampered_request": false,
+   "browser_would_block": false,
+   "before": {
+    "fullname": "John Smith",
+    "nickname": "",
+    "address": "Rua A 1, Braga",
+    "dob_d": "32",
+    "dob_m": "6",
+    "dob_y": "1990",
+    "email": "john@example.com",
+    "web": ""
+   },
+   "after_save": {
+    "url": "/wp-admin/options.php",
+    "back_on_settings": false,
+    "notices": [],
+    "php": [
+     {
+      "type": "Notice",
+      "message": "Undefined index: qa_test_web",
+      "file": "qa-applicants-task.php",
+      "line": 203
+     },
+     {
+      "type": "Warning",
+      "message": "Cannot modify header information - headers already sent by (output started at /wordpress/wp-content/plugins/qa-applicants-task/qa-applicants-task.php:203)",
+      "file": "pluggable.php",
+      "line": 1545
+     },
+     {
+      "type": "Warning",
+      "message": "Cannot modify header information - headers already sent by (output started at /wordpress/wp-content/plugins/qa-applicants-task/qa-applicants-task.php:203)",
+      "file": "pluggable.php",
+      "line": 1548
+     }
+    ],
+    "title": ""
+   },
+   "stored_after_reload": {
+    "fullname": "John Smith",
+    "nickname": "",
+    "address": "Rua A 1, Braga",
+    "dob_d": "-5",
+    "dob_m": "6",
+    "dob_y": "1990",
+    "email": "john@example.com",
+    "web": ""
+   },
+   "php_on_reload": [
+    {
+     "type": "Notice",
+     "message": "Undefined index: qa_test_nickname",
+     "file": "qa-applicants-task.php",
+     "line": 94
+    },
+    {
+     "type": "Notice",
+     "message": "Undefined index: qa_test_web",
+     "file": "qa-applicants-task.php",
+     "line": 94
+    }
+   ],
+   "script_ran": false,
+   "status": "FAIL",
+   "reasons": [
+    "expected a validation error, none shown",
+    "3 PHP message(s) on the page after save",
+    "after save the user was not returned to the settings page"
+   ],
+   "ms": 1951
+  },
+  {
+   "id": "TC-049",
+   "area": "Date of birth",
+   "priority": "P2",
+   "title": "31 February is rejected",
+   "why": "Date does not exist.",
+   "input": {
+    "dob_d": "31",
+    "dob_m": "2"
+   },
+   "expected": {
+    "error": true
+   },
+   "tampered_request": false,
+   "browser_would_block": false,
+   "before": {
+    "fullname": "John Smith",
+    "nickname": "",
+    "address": "Rua A 1, Braga",
+    "dob_d": "-5",
+    "dob_m": "6",
+    "dob_y": "1990",
+    "email": "john@example.com",
+    "web": ""
+   },
+   "after_save": {
+    "url": "/wp-admin/options.php",
+    "back_on_settings": false,
+    "notices": [],
+    "php": [
+     {
+      "type": "Notice",
+      "message": "Undefined index: qa_test_web",
+      "file": "qa-applicants-task.php",
+      "line": 203
+     },
+     {
+      "type": "Warning",
+      "message": "Cannot modify header information - headers already sent by (output started at /wordpress/wp-content/plugins/qa-applicants-task/qa-applicants-task.php:203)",
+      "file": "pluggable.php",
+      "line": 1545
+     },
+     {
+      "type": "Warning",
+      "message": "Cannot modify header information - headers already sent by (output started at /wordpress/wp-content/plugins/qa-applicants-task/qa-applicants-task.php:203)",
+      "file": "pluggable.php",
+      "line": 1548
+     }
+    ],
+    "title": ""
+   },
+   "stored_after_reload": {
+    "fullname": "John Smith",
+    "nickname": "",
+    "address": "Rua A 1, Braga",
+    "dob_d": "31",
+    "dob_m": "2",
+    "dob_y": "1990",
+    "email": "john@example.com",
+    "web": ""
+   },
+   "php_on_reload": [
+    {
+     "type": "Notice",
+     "message": "Undefined index: qa_test_nickname",
+     "file": "qa-applicants-task.php",
+     "line": 94
+    },
+    {
+     "type": "Notice",
+     "message": "Undefined index: qa_test_web",
+     "file": "qa-applicants-task.php",
+     "line": 94
+    }
+   ],
+   "script_ran": false,
+   "status": "FAIL",
+   "reasons": [
+    "expected a validation error, none shown",
+    "3 PHP message(s) on the page after save",
+    "after save the user was not returned to the settings page"
+   ],
+   "ms": 2112
+  },
+  {
+   "id": "TC-050",
+   "area": "Date of birth",
+   "priority": "P3",
+   "title": "31 April is rejected",
+   "why": "Date does not exist.",
+   "input": {
+    "dob_d": "31",
+    "dob_m": "4",
+    "dob_y": "2000"
+   },
+   "expected": {
+    "error": true
+   },
+   "tampered_request": false,
+   "browser_would_block": false,
+   "before": {
+    "fullname": "John Smith",
+    "nickname": "",
+    "address": "Rua A 1, Braga",
+    "dob_d": "31",
+    "dob_m": "2",
+    "dob_y": "1990",
+    "email": "john@example.com",
+    "web": ""
+   },
+   "after_save": {
+    "url": "/wp-admin/options.php",
+    "back_on_settings": false,
+    "notices": [],
+    "php": [
+     {
+      "type": "Notice",
+      "message": "Undefined index: qa_test_web",
+      "file": "qa-applicants-task.php",
+      "line": 203
+     },
+     {
+      "type": "Warning",
+      "message": "Cannot modify header information - headers already sent by (output started at /wordpress/wp-content/plugins/qa-applicants-task/qa-applicants-task.php:203)",
+      "file": "pluggable.php",
+      "line": 1545
+     },
+     {
+      "type": "Warning",
+      "message": "Cannot modify header information - headers already sent by (output started at /wordpress/wp-content/plugins/qa-applicants-task/qa-applicants-task.php:203)",
+      "file": "pluggable.php",
+      "line": 1548
+     }
+    ],
+    "title": ""
+   },
+   "stored_after_reload": {
+    "fullname": "John Smith",
+    "nickname": "",
+    "address": "Rua A 1, Braga",
+    "dob_d": "31",
+    "dob_m": "4",
+    "dob_y": "2000",
+    "email": "john@example.com",
+    "web": ""
+   },
+   "php_on_reload": [
+    {
+     "type": "Notice",
+     "message": "Undefined index: qa_test_nickname",
+     "file": "qa-applicants-task.php",
+     "line": 94
+    },
+    {
+     "type": "Notice",
+     "message": "Undefined index: qa_test_web",
+     "file": "qa-applicants-task.php",
+     "line": 94
+    }
+   ],
+   "script_ran": false,
+   "status": "FAIL",
+   "reasons": [
+    "expected a validation error, none shown",
+    "3 PHP message(s) on the page after save",
+    "after save the user was not returned to the settings page"
+   ],
+   "ms": 2079
+  },
+  {
+   "id": "TC-051",
+   "area": "Date of birth",
+   "priority": "P3",
+   "title": "29 February 2001 is rejected (not a leap year)",
+   "why": "Leap-year rule.",
+   "input": {
+    "dob_d": "29",
+    "dob_m": "2",
+    "dob_y": "2001"
+   },
+   "expected": {
+    "error": true
+   },
+   "tampered_request": false,
+   "browser_would_block": false,
+   "before": {
+    "fullname": "John Smith",
+    "nickname": "",
+    "address": "Rua A 1, Braga",
+    "dob_d": "31",
+    "dob_m": "4",
+    "dob_y": "2000",
+    "email": "john@example.com",
+    "web": ""
+   },
+   "after_save": {
+    "url": "/wp-admin/options.php",
+    "back_on_settings": false,
+    "notices": [],
+    "php": [
+     {
+      "type": "Notice",
+      "message": "Undefined index: qa_test_web",
+      "file": "qa-applicants-task.php",
+      "line": 203
+     },
+     {
+      "type": "Warning",
+      "message": "Cannot modify header information - headers already sent by (output started at /wordpress/wp-content/plugins/qa-applicants-task/qa-applicants-task.php:203)",
+      "file": "pluggable.php",
+      "line": 1545
+     },
+     {
+      "type": "Warning",
+      "message": "Cannot modify header information - headers already sent by (output started at /wordpress/wp-content/plugins/qa-applicants-task/qa-applicants-task.php:203)",
+      "file": "pluggable.php",
+      "line": 1548
+     }
+    ],
+    "title": ""
+   },
+   "stored_after_reload": {
+    "fullname": "John Smith",
+    "nickname": "",
+    "address": "Rua A 1, Braga",
+    "dob_d": "29",
+    "dob_m": "2",
+    "dob_y": "2001",
+    "email": "john@example.com",
+    "web": ""
+   },
+   "php_on_reload": [
+    {
+     "type": "Notice",
+     "message": "Undefined index: qa_test_nickname",
+     "file": "qa-applicants-task.php",
+     "line": 94
+    },
+    {
+     "type": "Notice",
+     "message": "Undefined index: qa_test_web",
+     "file": "qa-applicants-task.php",
+     "line": 94
+    }
+   ],
+   "script_ran": false,
+   "status": "FAIL",
+   "reasons": [
+    "expected a validation error, none shown",
+    "3 PHP message(s) on the page after save",
+    "after save the user was not returned to the settings page"
+   ],
+   "ms": 2209
+  },
+  {
+   "id": "TC-052",
+   "area": "Date of birth",
+   "priority": "P3",
+   "title": "29 February 2000 is accepted (leap year)",
+   "why": "Positive control.",
+   "input": {
+    "dob_d": "29",
+    "dob_m": "2",
+    "dob_y": "2000"
+   },
+   "expected": {
+    "error": false
+   },
+   "tampered_request": false,
+   "browser_would_block": false,
+   "before": {
+    "fullname": "John Smith",
+    "nickname": "",
+    "address": "Rua A 1, Braga",
+    "dob_d": "29",
+    "dob_m": "2",
+    "dob_y": "2001",
+    "email": "john@example.com",
+    "web": ""
+   },
+   "after_save": {
+    "url": "/wp-admin/options.php",
+    "back_on_settings": false,
+    "notices": [],
+    "php": [
+     {
+      "type": "Notice",
+      "message": "Undefined index: qa_test_web",
+      "file": "qa-applicants-task.php",
+      "line": 203
+     },
+     {
+      "type": "Warning",
+      "message": "Cannot modify header information - headers already sent by (output started at /wordpress/wp-content/plugins/qa-applicants-task/qa-applicants-task.php:203)",
+      "file": "pluggable.php",
+      "line": 1545
+     },
+     {
+      "type": "Warning",
+      "message": "Cannot modify header information - headers already sent by (output started at /wordpress/wp-content/plugins/qa-applicants-task/qa-applicants-task.php:203)",
+      "file": "pluggable.php",
+      "line": 1548
+     }
+    ],
+    "title": ""
+   },
+   "stored_after_reload": {
+    "fullname": "John Smith",
+    "nickname": "",
+    "address": "Rua A 1, Braga",
+    "dob_d": "29",
+    "dob_m": "2",
+    "dob_y": "2000",
+    "email": "john@example.com",
+    "web": ""
+   },
+   "php_on_reload": [
+    {
+     "type": "Notice",
+     "message": "Undefined index: qa_test_nickname",
+     "file": "qa-applicants-task.php",
+     "line": 94
+    },
+    {
+     "type": "Notice",
+     "message": "Undefined index: qa_test_web",
+     "file": "qa-applicants-task.php",
+     "line": 94
+    }
+   ],
+   "script_ran": false,
+   "status": "FAIL",
+   "reasons": [
+    "3 PHP message(s) on the page after save",
+    "after save the user was not returned to the settings page"
+   ],
+   "ms": 2064
+  },
+  {
+   "id": "TC-053",
+   "area": "Validation",
+   "priority": "P1",
+   "title": "Invalid email does not overwrite the saved valid email",
+   "why": "Data protection: keep the last good value.",
+   "input": {
+    "email": "not-an-email"
+   },
+   "expected": {
+    "error": true,
+    "stored": {
+     "email": "john@example.com"
+    }
+   },
+   "tampered_request": false,
+   "browser_would_block": false,
+   "before": {
+    "fullname": "John Smith",
+    "nickname": "",
+    "address": "Rua A 1, Braga",
+    "dob_d": "29",
+    "dob_m": "2",
+    "dob_y": "2000",
+    "email": "john@example.com",
+    "web": ""
+   },
+   "after_save": {
+    "url": "/wp-admin/options.php",
+    "back_on_settings": false,
+    "notices": [],
+    "php": [
+     {
+      "type": "Notice",
+      "message": "Undefined index: qa_test_web",
+      "file": "qa-applicants-task.php",
+      "line": 203
+     },
+     {
+      "type": "Warning",
+      "message": "Cannot modify header information - headers already sent by (output started at /wordpress/wp-content/plugins/qa-applicants-task/qa-applicants-task.php:203)",
+      "file": "pluggable.php",
+      "line": 1545
+     },
+     {
+      "type": "Warning",
+      "message": "Cannot modify header information - headers already sent by (output started at /wordpress/wp-content/plugins/qa-applicants-task/qa-applicants-task.php:203)",
+      "file": "pluggable.php",
+      "line": 1548
+     }
+    ],
+    "title": ""
+   },
+   "stored_after_reload": {
+    "fullname": "John Smith",
+    "nickname": "",
+    "address": "Rua A 1, Braga",
+    "dob_d": "15",
+    "dob_m": "6",
+    "dob_y": "1990",
+    "email": "not-an-email",
+    "web": ""
+   },
+   "php_on_reload": [
+    {
+     "type": "Notice",
+     "message": "Undefined index: qa_test_nickname",
+     "file": "qa-applicants-task.php",
+     "line": 94
+    },
+    {
+     "type": "Notice",
+     "message": "Undefined index: qa_test_web",
+     "file": "qa-applicants-task.php",
+     "line": 94
+    }
+   ],
+   "script_ran": false,
+   "status": "FAIL",
+   "reasons": [
+    "expected a validation error, none shown",
+    "email: expected stored \"john@example.com\", got \"not-an-email\"",
+    "3 PHP message(s) on the page after save",
+    "after save the user was not returned to the settings page"
+   ],
+   "ms": 2678
+  },
+  {
+   "id": "TC-054",
+   "area": "Final state",
+   "priority": "P1",
+   "title": "Valid save after all tests restores every value",
+   "why": "Recovery after bad input.",
+   "input": {},
+   "expected": {
+    "error": false,
+    "stored": {
+     "fullname": "John Smith",
+     "nickname": "johnny",
+     "address": "Rua A 1, Braga",
+     "dob_d": "15",
+     "dob_m": "6",
+     "dob_y": "1990",
+     "email": "john@example.com",
+     "web": "https://example.com"
+    }
+   },
+   "tampered_request": false,
+   "browser_would_block": false,
+   "before": {
+    "fullname": "John Smith",
+    "nickname": "",
+    "address": "Rua A 1, Braga",
+    "dob_d": "15",
+    "dob_m": "6",
+    "dob_y": "1990",
+    "email": "not-an-email",
+    "web": ""
+   },
+   "after_save": {
+    "url": "/wp-admin/options.php",
+    "back_on_settings": false,
+    "notices": [],
+    "php": [
+     {
+      "type": "Notice",
+      "message": "Undefined index: qa_test_web",
+      "file": "qa-applicants-task.php",
+      "line": 203
+     },
+     {
+      "type": "Warning",
+      "message": "Cannot modify header information - headers already sent by (output started at /wordpress/wp-content/plugins/qa-applicants-task/qa-applicants-task.php:203)",
+      "file": "pluggable.php",
+      "line": 1545
+     },
+     {
+      "type": "Warning",
+      "message": "Cannot modify header information - headers already sent by (output started at /wordpress/wp-content/plugins/qa-applicants-task/qa-applicants-task.php:203)",
+      "file": "pluggable.php",
+      "line": 1548
+     }
+    ],
+    "title": ""
+   },
+   "stored_after_reload": {
+    "fullname": "John Smith",
+    "nickname": "",
+    "address": "Rua A 1, Braga",
+    "dob_d": "15",
+    "dob_m": "6",
+    "dob_y": "1990",
+    "email": "john@example.com",
+    "web": ""
+   },
+   "php_on_reload": [
+    {
+     "type": "Notice",
+     "message": "Undefined index: qa_test_nickname",
+     "file": "qa-applicants-task.php",
+     "line": 94
+    },
+    {
+     "type": "Notice",
+     "message": "Undefined index: qa_test_web",
+     "file": "qa-applicants-task.php",
+     "line": 94
+    }
+   ],
+   "script_ran": false,
+   "status": "FAIL",
+   "reasons": [
+    "nickname: expected stored \"johnny\", got \"\"",
+    "web: expected stored \"https://example.com\", got \"\"",
+    "3 PHP message(s) on the page after save",
+    "after save the user was not returned to the settings page"
+   ],
+   "ms": 2323
+  }
+ ]
+}

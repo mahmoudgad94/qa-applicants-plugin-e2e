@@ -1,0 +1,301 @@
+[
+ {
+  "id": "BUG-01",
+  "sev": "Critical",
+  "area": "Data loss",
+  "title": "Nickname is never saved",
+  "steps": [
+   "Open Settings > QA Test",
+   "Type a nickname, fill the other fields validly",
+   "Click Save Changes, reload"
+  ],
+  "expected": "The nickname is shown after reload.",
+  "actual": "\"Settings saved.\" appears, but the Nickname field is empty after reload.",
+  "cause": "plugin_options_validate() builds the returned array without the qa_test_nickname key (lines 199-209), so WordPress stores the option without it.",
+  "fix": "Copy the sanitised nickname into the returned options.",
+  "cases": [
+   "TC-002",
+   "TC-003",
+   "TC-054"
+  ],
+  "devices": [
+   "android16-pixel-first-save",
+   "ios18-iphone16pro-after-android-save"
+  ]
+ },
+ {
+  "id": "BUG-02",
+  "sev": "Critical",
+  "area": "Data loss",
+  "title": "Website can never be saved or changed",
+  "steps": [
+   "Type https://wpmudev.com in Website",
+   "Save, reload"
+  ],
+  "expected": "The URL is stored and can later be changed or cleared.",
+  "actual": "The field is empty after reload. On sites where a value already exists it can never be changed.",
+  "cause": "Line 203 copies the website only when the stored value is exactly ''. On a fresh install the key does not exist (null), so the condition is never true; once a value exists, it is never replaced.",
+  "fix": "Always validate the submitted website and store it (or '' when cleared).",
+  "cases": [
+   "TC-001",
+   "TC-005",
+   "TC-054"
+  ],
+  "devices": [
+   "ios18-iphone16pro-after-android-save"
+  ]
+ },
+ {
+  "id": "BUG-03",
+  "sev": "Major",
+  "area": "Validation",
+  "title": "First save on a fresh install says \"Website is not valid.\" for a valid URL",
+  "steps": [
+   "Fresh install, activate plugin",
+   "Fill every field validly, Website https://example.com",
+   "Save"
+  ],
+  "expected": "\"Settings saved.\"",
+  "actual": "Error \"Website is not valid.\" for a correct URL.",
+  "cause": "On the first save WordPress runs the sanitize callback twice (update_option, then add_option). The second pass receives the first pass's output, which has no qa_test_web key, so filter_var(null) fails.",
+  "fix": "Return every key with a default and read input with isset() checks.",
+  "cases": [
+   "TC-001"
+  ],
+  "devices": [
+   "android16-pixel-first-save"
+  ]
+ },
+ {
+  "id": "BUG-04",
+  "sev": "Major",
+  "area": "Validation",
+  "title": "Invalid values are stored even when an error is shown",
+  "steps": [
+   "Save a valid email",
+   "Change it to not-an-email, save, reload"
+  ],
+  "expected": "Error shown and the previous valid email kept.",
+  "actual": "Error shown, and not-an-email replaces the valid email. Same for John2, abc year, john@, a@b@example.com.",
+  "cause": "add_settings_error() only adds a notice; the callback still returns the raw input for every field.",
+  "fix": "For each field, keep the old value when validation fails.",
+  "cases": [
+   "TC-011",
+   "TC-013",
+   "TC-024",
+   "TC-041",
+   "TC-053"
+  ]
+ },
+ {
+  "id": "BUG-05",
+  "sev": "Major",
+  "area": "Required fields",
+  "title": "Required markers do not match the validation",
+  "steps": [
+   "Leave Nickname (*) empty, save",
+   "Leave Email (*) empty, save",
+   "Leave Address (no *) empty, save"
+  ],
+  "expected": "Nickname and Email rejected; Address accepted.",
+  "actual": "Nickname and Email empty are accepted; Address empty is rejected as required.",
+  "cause": "No check exists for nickname; email is checked only when not empty (line 181); address is checked as required (line 193).",
+  "fix": "Validate exactly the fields marked with *, and add required/aria-required to them.",
+  "cases": [
+   "TC-004",
+   "TC-010",
+   "TC-017"
+  ]
+ },
+ {
+  "id": "BUG-06",
+  "sev": "Major",
+  "area": "Date of birth",
+  "title": "October is missing from the month list",
+  "steps": [
+   "Open the Date of Birth Month dropdown"
+  ],
+  "expected": "All 12 months.",
+  "actual": "September is followed by November, on desktop, Android and the iPhone native picker. A stored month 10 shows as \"Choose...\" and is wiped by the next save.",
+  "cause": "The months array (lines 153-165) has no '10' entry.",
+  "fix": "Build the list from $wp_locale for 1-12.",
+  "cases": [
+   "TC-035"
+  ],
+  "devices": [
+   "ios18-month-picker"
+  ]
+ },
+ {
+  "id": "BUG-07",
+  "sev": "Major",
+  "area": "Date of birth",
+  "title": "Year range and its message disagree; non-numeric years pass",
+  "steps": [
+   "Enter 1950, save",
+   "Enter 1990abc, save",
+   "Enter three spaces, save"
+  ],
+  "expected": "1950 accepted (message says 1900-2017); 1990abc rejected; spaces treated as empty.",
+  "actual": "1950 and 1900 rejected; 1990abc, 2000.5 and 2e3 accepted and stored as typed; spaces rejected.",
+  "cause": "Line 196 checks < 1970, uses intval() (reads leading digits only) and wraps the whole condition in trim(), mixing && and || without brackets.",
+  "fix": "Trim, require exactly four digits, compare with 1900-2017.",
+  "cases": [
+   "TC-037",
+   "TC-038",
+   "TC-041",
+   "TC-042",
+   "TC-043",
+   "TC-044",
+   "TC-045"
+  ]
+ },
+ {
+  "id": "BUG-08",
+  "sev": "Major",
+  "area": "Date of birth",
+  "title": "Day and full date are not validated",
+  "steps": [
+   "Enter day 0, 32 or -5, save",
+   "Enter 31 February, 31 April, 29 February 2001, save"
+  ],
+  "expected": "Rejected.",
+  "actual": "All accepted and stored.",
+  "cause": "There is no validation for day or for the combined date.",
+  "fix": "Day 1-31 digits only, and checkdate() when day and month are given.",
+  "cases": [
+   "TC-046",
+   "TC-047",
+   "TC-048",
+   "TC-049",
+   "TC-050",
+   "TC-051"
+  ]
+ },
+ {
+  "id": "BUG-09",
+  "sev": "Major",
+  "area": "Full Name",
+  "title": "Full Name rules are wrong in both directions",
+  "steps": [
+   "Enter Mary-Jane Watson",
+   "Enter J@hn! #Smith, <b>Bold</b>, ..., John١٢٣ or an emoji",
+   "Enter John_2"
+  ],
+  "expected": "Real names (hyphen) accepted; symbols, digits in any script and punctuation-only rejected; one error per problem.",
+  "actual": "The hyphenated name is rejected; all the others are accepted; John_2 shows the same error twice.",
+  "cause": "Two partial blacklists (lines 178 and 187): [0-9] covers only ASCII digits, and the second list includes '-' but not @ ! # < >.",
+  "fix": "One allow-list: Unicode letters, spaces, dots, hyphens, apostrophes, at least one letter.",
+  "cases": [
+   "TC-025",
+   "TC-026",
+   "TC-027",
+   "TC-029",
+   "TC-030",
+   "TC-031",
+   "TC-032",
+   "TC-034"
+  ]
+ },
+ {
+  "id": "BUG-10",
+  "sev": "Minor",
+  "area": "Security",
+  "title": "javascript: and ftp: URLs are accepted as a website",
+  "steps": [
+   "Enter javascript://%0Aalert(1) in Website, save"
+  ],
+  "expected": "Only http/https accepted.",
+  "actual": "No error. (It is not stored only because of BUG-02, and output is escaped.)",
+  "cause": "FILTER_VALIDATE_URL accepts any scheme.",
+  "fix": "Check the scheme and store with esc_url_raw($url, ['http','https']).",
+  "cases": [
+   "TC-007",
+   "TC-008"
+  ]
+ },
+ {
+  "id": "BUG-11",
+  "sev": "Critical",
+  "area": "PHP / debug",
+  "title": "With WP_DEBUG on, every save breaks",
+  "steps": [
+   "Enable WP_DEBUG and WP_DEBUG_DISPLAY",
+   "Open the page, click Save Changes"
+  ],
+  "expected": "Redirect back to the settings page with a notice.",
+  "actual": "On load: 3 warnings (lines 94, 110). On save: the browser stays on a blank options.php page with \"Undefined array key qa_test_web\" (line 203) and \"headers already sent\". 54 of 54 saves broke.",
+  "cause": "Missing option keys are read without defaults; the warning is printed before WordPress sends the redirect header.",
+  "fix": "get_option() with defaults (wp_parse_args) and isset() for every read.",
+  "cases": [
+   "all (debug-on run)"
+  ]
+ },
+ {
+  "id": "BUG-12",
+  "sev": "Minor",
+  "area": "Visual",
+  "title": "On phones and portrait tablets the fields run into the screen edge",
+  "steps": [
+   "Open the page at 320-768 px wide in Chrome or Safari (iPhone, Pixel, iPad Mini) and look at the right edge of the fields",
+   "Open it at 375 px in Firefox"
+  ],
+  "expected": "Fields keep the same 10-12 px side margin as WordPress core settings screens.",
+  "actual": "On every profile up to 768 px (9 of 13, plus real Android and iOS) 7 fields end exactly at the screen edge with 0 px margin, and the page is 1 px wider than the screen, so it moves sideways when swiped. Desktop and large tablets are fine. Firefox is worse: at 375 px the fields are 465 px wide and run 101 px past the screen, so the page scrolls about 100 px sideways (at 768 px: 1 px past).",
+  "cause": "The form is printed outside <div class=\"wrap\"> (lines 51-52) and inputs use size=40 without the regular-text class.",
+  "fix": "Move the form into .wrap and use class=\"regular-text\".",
+  "cases": [],
+  "devices": [
+   "ios18-iphone16pro-after-android-save"
+  ]
+ },
+ {
+  "id": "BUG-13",
+  "sev": "Minor",
+  "area": "Accessibility",
+  "title": "No field has a label; Save button is 23 px tall",
+  "steps": [
+   "Inspect the fields with a screen reader or devtools"
+  ],
+  "expected": "Each input has a <label for>; required state is exposed; tap targets are at least 24 px (WCAG 2.2 AA 2.5.8).",
+  "actual": "0 of 8 fields have an accessible name; no required/aria-required; Save button is 23 px high; email and URL fields use type=text; helper text is 10 px.",
+  "cause": "add_settings_field() is called without label_for; the button has no button-primary class.",
+  "fix": "label_for, required, type=email/url, submit_button(), p.description.",
+  "cases": []
+ },
+ {
+  "id": "BUG-14",
+  "sev": "Minor",
+  "area": "Data",
+  "title": "Spaces and invisible characters are not handled",
+  "steps": [
+   "Enter \" john@example.com \" or \" https://example.com \"",
+   "Enter a single non-breaking space as name or address"
+  ],
+  "expected": "Surrounding spaces trimmed; visually empty values treated as empty.",
+  "actual": "Valid email/URL with spaces rejected; non-breaking-space name accepted; a literal &amp; typed in Address turns into & on the next save.",
+  "cause": "trim() is not applied before checks and does not remove U+00A0; esc_attr() does not double-encode entities.",
+  "fix": "Unicode-aware trim before validation; double-encode values in the input.",
+  "cases": [
+   "TC-009",
+   "TC-014",
+   "TC-018",
+   "TC-021",
+   "TC-034"
+  ]
+ },
+ {
+  "id": "BUG-15",
+  "sev": "Minor",
+  "area": "Code quality",
+  "title": "Markup, i18n and housekeeping",
+  "steps": [
+   "Read the source"
+  ],
+  "expected": "WordPress coding standards.",
+  "actual": "Stray </span> (line 55); invalid value attribute on <select> (line 107); selected check hard-coded to dob_m (line 110); no strings translatable although a text domain is declared; generic function names (plugin_options_validate); no uninstall cleanup.",
+  "cause": "The file was not checked against the WordPress coding standards (PHPCS) or the i18n tools.",
+  "fix": "Prefix every function (qa_test_), wrap all strings in __() with the 'qa-test' text domain, remove the stray </span>, use selected() for the month, and delete the option in an uninstall hook.",
+  "cases": []
+ }
+]

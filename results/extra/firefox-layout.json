@@ -1,0 +1,96 @@
+{
+ "group": "firefox-layout",
+ "engine": "firefox",
+ "results": [
+  {
+   "id": "E50-375",
+   "area": "Compatibility",
+   "title": "Firefox 375 px, original: fields keep a side margin",
+   "expected": "At least 8 px right margin; no sideways scroll.",
+   "actual": "Right margin -101 px; page 476 px on a 375 px screen; Save button 26 px tall.",
+   "status": "FAIL",
+   "img": "firefox-layout-original-375",
+   "data": {
+    "sw": 476,
+    "iw": 375,
+    "gap": -101,
+    "btn": 26
+   }
+  },
+  {
+   "id": "E50-768",
+   "area": "Compatibility",
+   "title": "Firefox 768 px, original: fields keep a side margin",
+   "expected": "At least 8 px right margin; no sideways scroll.",
+   "actual": "Right margin -1 px; page 769 px on a 768 px screen; Save button 26 px tall.",
+   "status": "FAIL",
+   "img": "firefox-layout-original-768",
+   "data": {
+    "sw": 769,
+    "iw": 768,
+    "gap": -1,
+    "btn": 26
+   }
+  },
+  {
+   "id": "E50-1366",
+   "area": "Compatibility",
+   "title": "Firefox 1366 px, original: fields keep a side margin",
+   "expected": "At least 8 px right margin; no sideways scroll.",
+   "actual": "Right margin 554 px; page 1366 px on a 1366 px screen; Save button 23 px tall.",
+   "status": "PASS",
+   "img": "firefox-layout-original-1366",
+   "data": {
+    "sw": 1366,
+    "iw": 1366,
+    "gap": 554,
+    "btn": 23
+   }
+  },
+  {
+   "id": "E51-375",
+   "area": "Compatibility",
+   "title": "Firefox 375 px, fixed: fields keep a side margin",
+   "expected": "At least 8 px right margin; no sideways scroll.",
+   "actual": "Right margin 11 px; page 375 px on a 375 px screen; Save button 40 px tall.",
+   "status": "PASS",
+   "img": "firefox-layout-fixed-375",
+   "data": {
+    "sw": 375,
+    "iw": 375,
+    "gap": 11,
+    "btn": 40
+   }
+  },
+  {
+   "id": "E51-768",
+   "area": "Compatibility",
+   "title": "Firefox 768 px, fixed: fields keep a side margin",
+   "expected": "At least 8 px right margin; no sideways scroll.",
+   "actual": "Right margin 11 px; page 768 px on a 768 px screen; Save button 40 px tall.",
+   "status": "PASS",
+   "img": "firefox-layout-fixed-768",
+   "data": {
+    "sw": 768,
+    "iw": 768,
+    "gap": 11,
+    "btn": 40
+   }
+  },
+  {
+   "id": "E51-1366",
+   "area": "Compatibility",
+   "title": "Firefox 1366 px, fixed: fields keep a side margin",
+   "expected": "At least 8 px right margin; no sideways scroll.",
+   "actual": "Right margin 613 px; page 1366 px on a 1366 px screen; Save button 40 px tall.",
+   "status": "PASS",
+   "img": "firefox-layout-fixed-1366",
+   "data": {
+    "sw": 1366,
+    "iw": 1366,
+    "gap": 613,
+    "btn": 40
+   }
+  }
+ ]
+}

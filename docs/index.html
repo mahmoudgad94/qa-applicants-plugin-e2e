@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QA Applicants Test plugin: test evidence</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#1d2327; --ink-2:#50575e; --line:#dcdcde; --bg:#f0f0f1; --paper:#fff;
+  --wp:#2271b1; --wp-dark:#135e96; --fail:#b32d2e; --fail-bg:#fcf0f1; --pass:#00804a; --pass-bg:#edfaef;
+  --warn:#996800; --warn-bg:#fcf9e8;
+  --sans:"IBM Plex Sans",system-ui,-apple-system,sans-serif; --mono:"IBM Plex Mono",ui-monospace,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--sans)}
+a{color:var(--wp)} a:hover{color:var(--wp-dark)}
+:focus-visible{outline:2px solid var(--wp);outline-offset:2px}
+code,.mono{font-family:var(--mono);font-size:.88em}
+header.bar{position:sticky;top:0;z-index:20;background:var(--ink);color:#fff}
+.bar-in{max-width:1180px;margin:0 auto;padding:0 20px;display:flex;align-items:center;gap:24px;min-height:56px;flex-wrap:wrap}
+.bar h1{font-size:15px;font-weight:600;margin:0;white-space:nowrap}
+nav.tabs{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+nav.tabs a{color:#c3c4c7;text-decoration:none;padding:17px 12px 15px;font-size:14px;border-bottom:3px solid transparent;white-space:nowrap}
+nav.tabs a:hover{color:#fff}
+nav.tabs a[aria-current=page]{color:#fff;border-bottom-color:#72aee6}
+main{max-width:1180px;margin:0 auto;padding:32px 20px 80px}
+section.view{display:none} section.view.on{display:block}
+h2{font-size:28px;line-height:1.2;margin:0 0 8px;font-weight:600;letter-spacing:-.01em}
+h3{font-size:19px;margin:0 0 6px;font-weight:600}
+.lede{color:var(--ink-2);max-width:68ch;margin:0 0 28px}
+.panel{background:var(--paper);border:1px solid var(--line);padding:24px}
+/* hero matrices */
+.matrices{display:grid;gap:18px}
+.mx{display:grid;grid-template-columns:240px 1fr;gap:24px;align-items:center;background:var(--paper);border:1px solid var(--line);padding:20px 24px}
+.mx .score{font-size:46px;font-weight:700;line-height:1;letter-spacing:-.02em}
+.mx .score small{font-size:20px;color:var(--ink-2);font-weight:500}
+.mx .what{font-weight:600;margin-top:8px} .mx .how{color:var(--ink-2);font-size:14px}
+.grid54{display:grid;grid-template-columns:repeat(27,1fr);gap:4px}
+.cell{aspect-ratio:1;border:0;padding:0;cursor:pointer;border-radius:2px;position:relative}
+.cell.p{background:var(--pass)} .cell.f{background:var(--fail)}
+.cell:hover,.cell:focus-visible{transform:scale(1.25);z-index:2;box-shadow:0 0 0 2px var(--paper),0 0 0 4px var(--ink)}
+.legend{display:flex;gap:18px;font-size:13px;color:var(--ink-2);margin:10px 0 0}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+@media (prefers-reduced-motion:no-preference){.cell{transition:transform .12s} .mx.reveal .cell{animation:pop .4s both}}
+@keyframes pop{from{opacity:0;transform:scale(.4)}to{opacity:1;transform:none}}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin:28px 0}
+.fact{border-top:3px solid var(--ink);padding-top:10px}
+.fact b{display:block;font-size:22px} .fact span{color:var(--ink-2);font-size:14px}
+.try{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.try a.site{display:block;background:var(--paper);border:1px solid var(--line);padding:14px 16px;text-decoration:none;color:var(--ink)}
+.try a.site:hover{border-color:var(--wp)}
+.try a.site b{display:block;color:var(--wp)} .try a.site span{font-size:14px;color:var(--ink-2)}
+.note{font-size:14px;color:var(--ink-2)}
+/* bugs */
+.filters{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 18px}
+.chip{border:1px solid var(--line);background:var(--paper);padding:6px 12px;font:inherit;font-size:14px;cursor:pointer;color:var(--ink)}
+.chip[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+input.search,select.sel{font:inherit;font-size:14px;padding:6px 10px;border:1px solid #8c8f94;background:#fff;min-height:34px}
+.bug{background:var(--paper);border:1px solid var(--line);border-left:5px solid var(--line);margin-bottom:10px}
+.bug.Critical{border-left-color:var(--fail)} .bug.Major{border-left-color:#d63638aa} .bug.Minor{border-left-color:var(--warn)}
+.bug summary{list-style:none;cursor:pointer;padding:16px 20px;display:grid;grid-template-columns:76px 1fr auto auto;gap:14px;align-items:baseline}
+.bug summary::-webkit-details-marker{display:none}
+.bug summary .id{font-family:var(--mono);font-size:13px;color:var(--ink-2)}
+.bug summary .t{font-weight:600}
+.sev{font-size:12px;font-weight:600;padding:2px 8px;border-radius:2px}
+.sev.Critical{background:var(--fail);color:#fff} .sev.Major{background:var(--fail-bg);color:var(--fail)} .sev.Minor{background:var(--warn-bg);color:var(--warn)}
+.fixed-tag{font-size:12px;color:var(--pass);font-weight:600}
+.bug .body{padding:0 20px 20px 110px;display:grid;grid-template-columns:1fr 1fr;gap:20px 28px}
+.bug .body h4{margin:0 0 4px;font-size:13px;color:var(--ink-2);font-weight:600}
+.bug .body ol{margin:0;padding-left:20px}
+.bug .body p{margin:0}
+.bug .full{grid-column:1/-1}
+.ev{display:flex;gap:10px;flex-wrap:wrap}
+.ev img{height:220px;border:1px solid var(--line);cursor:zoom-in;background:#fff}
+.case-link{font-family:var(--mono);font-size:13px;background:var(--bg);border:1px solid var(--line);padding:2px 7px;margin:0 4px 4px 0;display:inline-block;cursor:pointer;color:var(--ink)}
+.tags{display:flex;gap:6px;align-items:center}.type{font-size:12px;color:var(--ink-2);border:1px solid var(--line);padding:1px 7px}.pri{font-size:12px;font-weight:600;font-family:var(--mono)}
+.cls{background:#f6f7f7;padding:12px 14px;margin:0}
+.pairgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:18px;margin-bottom:18px;align-items:start}
+.mtx{background:#fff}.mtx td{font-family:var(--mono);font-size:12.5px;min-width:70px}.mtx th{background:#f6f7f7}
+.scales{display:grid;grid-template-columns:1fr 1fr;gap:12px 24px;margin-top:12px}.scales .full{grid-column:1/-1}
+@media (max-width:860px){.pairgrid,.scales{grid-template-columns:1fr}.tags .type{display:none}}
+.envgrp{margin-bottom:22px}.envgrp h3{font-size:17px}
+table.env td.st{white-space:nowrap} table.env img{width:120px;border:1px solid var(--line);cursor:zoom-in}
+.cy{display:grid;grid-template-columns:1fr 1fr;gap:18px}.cy video{width:100%;border:1px solid var(--line);background:#000}
+@media (max-width:860px){.cy{grid-template-columns:1fr}}
+/* cases table */
+table.cases{width:100%;border-collapse:collapse;background:var(--paper);border:1px solid var(--line);font-size:14px}
+table.cases th{text-align:left;font-weight:600;padding:10px 12px;border-bottom:1px solid var(--line);background:#f6f7f7;position:sticky;top:56px}
+table.cases td{padding:9px 12px;border-bottom:1px solid #f0f0f1;vertical-align:top}
+table.cases tr.row{cursor:pointer} table.cases tr.row:hover td{background:#f6f7f7}
+.st{font-weight:600;font-size:13px} .st.PASS{color:var(--pass)} .st.FAIL{color:var(--fail)}
+.inval{font-family:var(--mono);font-size:12.5px;color:var(--ink-2);word-break:break-all}
+/* drawer */
+.drawer{position:fixed;inset:0 0 0 auto;width:min(760px,100vw);background:var(--paper);z-index:50;box-shadow:-12px 0 40px rgba(29,35,39,.18);transform:translateX(100%);transition:transform .22s ease;overflow:auto}
+.drawer.open{transform:none}
+.scrim{position:fixed;inset:0;background:rgba(29,35,39,.35);z-index:40;display:none} .scrim.open{display:block}
+.dr-head{position:sticky;top:0;background:var(--paper);border-bottom:1px solid var(--line);padding:16px 24px;display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.dr-body{padding:20px 24px 40px}
+.runsw{display:flex;gap:6px;margin:0 0 16px;flex-wrap:wrap}
+dl.kv{display:grid;grid-template-columns:150px 1fr;gap:8px 16px;margin:0 0 18px;font-size:14px}
+dl.kv dt{color:var(--ink-2)} dl.kv dd{margin:0}
+.vals{width:100%;border-collapse:collapse;font-size:13px;margin-bottom:18px}
+.vals th,.vals td{border:1px solid var(--line);padding:5px 8px;text-align:left;vertical-align:top}
+.vals td.bad{background:var(--fail-bg)} .vals td.chg{background:var(--warn-bg)} .vals td.good{background:var(--pass-bg)}
+.php{background:#1d2327;color:#f0c33c;font-family:var(--mono);font-size:12px;padding:10px 12px;white-space:pre-wrap;margin:0 0 18px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pair figure{margin:0} .pair img{width:100%;border:1px solid var(--line);cursor:zoom-in}
+figcaption{font-size:12.5px;color:var(--ink-2);margin-top:4px}
+.close{font:inherit;border:1px solid var(--line);background:#fff;padding:4px 10px;cursor:pointer}
+/* devices */
+.devs{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.dev{background:var(--paper);border:1px solid var(--line)}
+.dev .shot{height:340px;overflow:hidden;background:#f6f7f7;border-bottom:1px solid var(--line);cursor:zoom-in}
+.dev .shot img{width:100%;display:block}
+.dev .meta{padding:12px 14px;font-size:13.5px}
+.dev .meta b{display:block;font-size:15px}
+.flag{display:inline-block;font-size:12px;font-weight:600;margin:6px 6px 0 0;padding:1px 7px}
+.flag.bad{background:var(--fail-bg);color:var(--fail)} .flag.ok{background:var(--pass-bg);color:var(--pass)}
+.real{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:14px}
+.real figure{margin:0;background:var(--paper);border:1px solid var(--line);padding:10px}
+.real img{width:100%;cursor:zoom-in}
+/* diff */
+.diff{background:#fff;border:1px solid var(--line);font-family:var(--mono);font-size:12.5px;line-height:1.5;overflow:auto;max-height:70vh}
+.diff div{padding:0 12px;white-space:pre}
+.diff .a{background:#edfaef;color:#005c35} .diff .d{background:#fcf0f1;color:#8a2424} .diff .h{background:#f0f6fc;color:var(--wp-dark)}
+.compare{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:0 0 24px}
+.compare .panel b{font-size:30px;display:block}
+/* method */
+.layers{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.layer h3{display:flex;gap:10px;align-items:baseline}
+.layer h3 span{font-family:var(--mono);font-size:13px;color:var(--ink-2);font-weight:400}
+.layer ul{margin:6px 0 0;padding-left:18px;font-size:14.5px}
+.limits li{margin-bottom:6px}
+/* arabic */
+.ar{direction:rtl;font-family:"IBM Plex Sans Arabic",var(--sans);line-height:1.8}
+.ar .panel{margin-bottom:16px}
+.ar h3{font-size:20px}
+.ar ul{padding-right:20px;padding-left:0}
+.private{background:var(--warn-bg);border:1px solid #f0c33c;padding:12px 16px;margin-bottom:20px}
+/* lightbox */
+.lb{position:fixed;inset:0;background:rgba(29,35,39,.9);z-index:80;display:none;align-items:center;justify-content:center;padding:24px;cursor:zoom-out}
+.lb.open{display:flex} .lb img{max-width:100%;max-height:100%;background:#fff}
+@media (max-width:860px){
+  .mx{grid-template-columns:1fr} .grid54{grid-template-columns:repeat(18,1fr)}
+  .facts{grid-template-columns:repeat(2,1fr)} .bug .body{grid-template-columns:1fr;padding:0 20px 20px}
+  .bug summary{grid-template-columns:1fr auto} .bug summary .id,.bug summary .fixed-tag{display:none}
+  .pair,.real,.compare,.layers{grid-template-columns:1fr} table.cases .hide-m{display:none}
+  .ev img{height:160px}
+}
+</style>
+</head>
+<body>
+<header class="bar"><div class="bar-in">
+  <h1>QA Applicants Test 1.0.0</h1>
+  <nav class="tabs" aria-label="Sections">
+    <a href="#overview">Overview</a><a href="#bugs">Bugs</a><a href="#cases">All test cases</a>
+    <a href="#devices">Devices</a><a href="#env">More environments</a><a href="#fixed">Fixed version</a><a href="#method">How it was tested</a>
+  </nav>
+</div></header>
+
+<main>
+<section class="view" id="v-overview">
+  <h2>54 test cases, run ten times</h2>
+  <p class="lede">Each square is one test case, run through the real settings form in a browser: type the values, click Save Changes, reload, and compare what was stored with what should have been stored. Select a square to see its evidence.</p>
+  <div class="matrices" id="matrices"></div>
+  <div class="legend"><span><i style="background:var(--pass)"></i>Pass</span><span><i style="background:var(--fail)"></i>Fail</span></div>
+  <div class="facts" id="facts"></div>
+  <h3>Try it yourself</h3>
+  <p class="note" style="margin:0 0 12px">Start a disposable WordPress with <code>env/start.sh original --port 9400</code> (add <code>--debug</code> for WP_DEBUG, or use <code>fixed</code> for 1.0.1), then open <code>http://127.0.0.1:9400/wp-admin/options-general.php?page=qa-test-settings</code>. Login: admin / password. See the repository README.</p>
+</section>
+
+<section class="view" id="v-bugs">
+  <h2>15 bugs, classified</h2>
+  <p class="lede">Each bug is classified by type, severity and priority, with reproducibility counted from the recorded runs, the environment, who is affected, a workaround, how it was found and the fix risk. Then steps, expected and actual result, the cause in the source, and the fix. Case IDs open the recorded run.</p>
+  <div class="pairgrid"><div id="bugmatrix"></div><details class="panel"><summary style="cursor:pointer;font-weight:600">How severity, priority and type are defined</summary><div class="scales" id="scales"></div></details></div>
+  <div class="filters" id="bugfilters"></div>
+  <div id="buglist"></div>
+</section>
+
+<section class="view" id="v-cases">
+  <h2>All 54 test cases</h2>
+  <p class="lede">Each case was run against the original plugin with debugging off and on, and against the fixed version. Select a row for the input, the stored values after reload, the notices, any PHP messages and the screenshots.</p>
+  <div class="filters">
+    <select class="sel" id="f-run" aria-label="Run">
+      <option value="debug-off">Original, debug off</option><option value="debug-on">Original, WP_DEBUG on</option><option value="fixed-debug-on">Fixed 1.0.1, WP_DEBUG on</option>
+    </select>
+    <select class="sel" id="f-area" aria-label="Field"></select>
+    <select class="sel" id="f-status" aria-label="Result"><option value="">Pass and fail</option><option>PASS</option><option>FAIL</option></select>
+    <select class="sel" id="f-pri" aria-label="Priority"><option value="">All priorities</option><option>P1</option><option>P2</option><option>P3</option><option>P4</option></select>
+    <input class="search" id="f-q" type="search" placeholder="Search cases" aria-label="Search cases">
+    <span class="note" id="f-count"></span>
+  </div>
+  <table class="cases"><thead><tr><th>Case</th><th>Field</th><th>What it checks</th><th class="hide-m">Input</th><th>Result</th></tr></thead><tbody id="caserows"></tbody></table>
+</section>
+
+<section class="view" id="v-devices">
+  <h2>13 screen sizes and 2 real mobile browsers</h2>
+  <p class="lede">The settings page opened on phone, tablet and desktop profiles in the Safari (WebKit) and Chrome engines, then measured: how much right margin the fields keep, does the page scroll sideways, are tap targets big enough, does every field have a name. The same story was then run by hand on an Android 16 emulator in Chrome and an iPhone 16 Pro simulator (iOS 18) in Safari.</p>
+  <div class="filters"><button class="chip" data-dv="original" aria-pressed="true">Original 1.0.0</button><button class="chip" data-dv="fixed" aria-pressed="false">Fixed 1.0.1</button></div>
+  <div class="devs" id="devs"></div>
+  <h3 style="margin-top:36px">Real mobile browsers: one user, two phones</h3>
+  <p class="note" style="max-width:70ch">A user saves her profile in Chrome on Android, then opens it in Safari on her iPhone. On a fresh site Android shows "Website is not valid." for a valid URL. On the iPhone, the nickname and website she saved are gone, and the native month picker jumps from September to November.</p>
+  <div class="real" id="real"></div>
+</section>
+
+<section class="view" id="v-env">
+  <h2>Roles, plugins, Multisite, Arabic, keyboard, Firefox, PHP versions</h2>
+  <p class="lede">Checks outside the form rules: who can reach the page, whether it works next to WPMU DEV's own plugins and on a network, in a right-to-left language, with a keyboard only, under an automated accessibility scan, in Firefox, and on every PHP version WordPress supports. Then the same bugs written as Cypress tests, and every suite run a second time to show the results repeat.</p>
+  <div id="envgroups"></div>
+  <h3 style="margin-top:32px">Unit tests on every PHP version</h3>
+  <p class="note">The validation function called directly, 27 checks. Same result on every version, so the bugs do not depend on PHP.</p>
+  <div id="unitmatrix"></div>
+  <h3 style="margin-top:32px">Cypress: one test per bug</h3>
+  <p class="note">Written as the correct behaviour. Red on 1.0.0 is the bug; green on 1.0.1 is the fix. Spec: <code>e2e/cypress/cypress/e2e/settings-bugs.cy.js</code>.</p>
+  <div id="cypress"></div>
+  <h3 style="margin-top:32px">Repeat runs</h3>
+  <p class="note">The same 54 cases run again on another day or in another browser. Results must match case by case.</p>
+  <div id="repeat"></div>
+</section>
+
+<section class="view" id="v-fixed">
+  <h2>Fixed version 1.0.1</h2>
+  <p class="lede">Every bug in this report was fixed in one file and the same 54 cases and 13 screen sizes were run again, with WP_DEBUG on. Where the original was silent, the fixed version follows the rules written at the top of the file, and those are open questions for the product owner.</p>
+  <div class="compare" id="compare"></div>
+  <h3>Change set</h3>
+  <p class="note">Unified diff of the original file against the fixed file. Also saved as <code>fix/1.0.0-to-1.0.1.diff</code>.</p>
+  <div class="diff" id="diff"></div>
+</section>
+
+<section class="view" id="v-method">
+  <h2>How it was tested</h2>
+  <p class="lede">Nine layers, each checking the others. A finding went into the report only after it was reproduced in a browser or a unit test, and every automated suite was run at least twice.</p>
+  <div class="layers">
+    <div class="panel layer"><h3>Manual exploratory testing <span>31 cases</span></h3><ul><li>Clean WordPress 7.2 in WordPress Playground, plugin uploaded and activated as admin.</li><li>Every save followed by a reload, so the report shows what was stored, not what the form displayed.</li><li>Screenshots of every failure.</li></ul></div>
+    <div class="panel layer"><h3>Automated browser suite (Playwright) <span>54 cases × 10 runs</span></h3><ul><li>Types, clicks Save Changes, reloads and reads values back; keeps notices, PHP messages and two screenshots per case.</li><li>Original: PHP 8.3 debug off and on, PHP 7.4, WordPress 6.5, Firefox, plus a second run of each. Fixed: PHP 8.3 and 7.4, twice.</li><li><code>e2e/playwright/run_cases.py</code></li></ul></div>
+    <div class="panel layer"><h3>Cypress <span>11 bug tests, with video</span></h3><ul><li>One test per bug, written as the correct behaviour.</li><li>Original 0 of 11 pass; fixed 11 of 11.</li><li><code>e2e/cypress/</code></li></ul></div>
+    <div class="panel layer"><h3>White-box unit tests <span>27 checks × 6 PHP versions</span></h3><ul><li>The validation function called directly with minimal WordPress stubs.</li><li>PHP 7.4, 8.0, 8.1, 8.2, 8.4 and 8.5: 4 pass, 23 fail on every version.</li></ul></div>
+    <div class="panel layer"><h3>Code review <span>211 lines</span></h3><ul><li>Line-by-line read, plus <code>php -l</code>; the plugin also loads on PHP 7.4 and 8.0–8.5.</li><li>Nothing reported without reproduction in a browser or a unit test.</li></ul></div>
+    <div class="panel layer"><h3>Devices and browsers <span>13 profiles + 3 browsers + 2 real mobile</span></h3><ul><li>Chrome and Safari engines from 320 px to 1920 px; Firefox at 375, 768 and 1366 px.</li><li>Android 16 emulator (Chrome) and iPhone 16 Pro simulator (iOS 18, Safari).</li></ul></div>
+    <div class="panel layer"><h3>Roles, plugins, Multisite <span>14 checks</span></h3><ul><li>Editor, Author and Subscriber blocked from the page and from a forged save.</li><li>Works next to Smush, Forminator and Hummingbird; their pages still work.</li><li>Network activation and separate settings per site.</li></ul></div>
+    <div class="panel layer"><h3>Accessibility and language <span>axe, keyboard, Arabic RTL</span></h3><ul><li>axe-core WCAG 2.2 AA scan, tab order and focus ring, Enter to save.</li><li>Arabic admin: right-to-left layout on desktop and phone, Arabic input saved, translation check.</li></ul></div>
+    <div class="panel layer"><h3>Debug mode <span>WP_DEBUG + display</span></h3><ul><li>Every warning recorded with file and line, and whether the save redirect still works.</li></ul></div>
+  </div>
+  <h3 style="margin-top:32px">Limits</h3>
+  <ul class="limits">
+    <li>Mobile results come from an Android emulator and an iOS simulator, not physical phones. Layout and input behave the same in both, but battery, network and hardware keyboards were not part of this.</li>
+    <li>Screen reader: checked with axe-core and the accessibility tree, not by listening with VoiceOver or NVDA.</li>
+    <li>The fixed version 1.0.1 is a proposal to show the causes are understood. Where the task was silent (which fields are required, the 1900–2017 year range, name rules), it follows the rules written at the top of its file. These are questions for the product owner.</li>
+  </ul>
+</section>
+
+
+</main>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="Case evidence" aria-hidden="true"></aside>
+<div class="lb" id="lb" role="dialog" aria-label="Screenshot"><img alt=""></div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

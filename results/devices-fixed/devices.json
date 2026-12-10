@@ -1,0 +1,769 @@
+[
+ {
+  "device": "Small phone 320",
+  "engine": "chromium",
+  "playwright_profile": null,
+  "viewport": 320,
+  "scrollWidth": 320,
+  "horizontal_overflow": false,
+  "fields_cut_at_edge": [],
+  "tap_targets_under_44px": [
+   {
+    "name": "fullname",
+    "h": 40
+   },
+   {
+    "name": "nickname",
+    "h": 40
+   },
+   {
+    "name": "address",
+    "h": 40
+   },
+   {
+    "name": "dob_d",
+    "h": 40
+   },
+   {
+    "name": "dob_m",
+    "h": 42
+   },
+   {
+    "name": "dob_y",
+    "h": 40
+   },
+   {
+    "name": "email",
+    "h": 40
+   },
+   {
+    "name": "web",
+    "h": 40
+   },
+   {
+    "name": "submit",
+    "h": 40
+   }
+  ],
+  "text_under_12px": [],
+  "unnamed_fields": 1,
+  "total_fields": 9,
+  "save_button": {
+   "w": 124,
+   "h": 40,
+   "wp_class": true
+  },
+  "form_inside_wrap": true,
+  "wrap_left": 10,
+  "form_left": 10,
+  "form_right_gap": 12
+ },
+ {
+  "device": "iPhone SE",
+  "engine": "webkit",
+  "playwright_profile": "iPhone SE",
+  "viewport": 320,
+  "scrollWidth": 320,
+  "horizontal_overflow": false,
+  "fields_cut_at_edge": [],
+  "tap_targets_under_44px": [
+   {
+    "name": "fullname",
+    "h": 40
+   },
+   {
+    "name": "nickname",
+    "h": 40
+   },
+   {
+    "name": "address",
+    "h": 40
+   },
+   {
+    "name": "dob_d",
+    "h": 40
+   },
+   {
+    "name": "dob_m",
+    "h": 42
+   },
+   {
+    "name": "dob_y",
+    "h": 40
+   },
+   {
+    "name": "email",
+    "h": 40
+   },
+   {
+    "name": "web",
+    "h": 40
+   },
+   {
+    "name": "submit",
+    "h": 40
+   }
+  ],
+  "text_under_12px": [],
+  "unnamed_fields": 1,
+  "total_fields": 9,
+  "save_button": {
+   "w": 124,
+   "h": 40,
+   "wp_class": true
+  },
+  "form_inside_wrap": true,
+  "wrap_left": 10,
+  "form_left": 10,
+  "form_right_gap": 12
+ },
+ {
+  "device": "iPhone 15 Pro",
+  "engine": "webkit",
+  "playwright_profile": "iPhone 15 Pro",
+  "viewport": 393,
+  "scrollWidth": 393,
+  "horizontal_overflow": false,
+  "fields_cut_at_edge": [],
+  "tap_targets_under_44px": [
+   {
+    "name": "fullname",
+    "h": 40
+   },
+   {
+    "name": "nickname",
+    "h": 40
+   },
+   {
+    "name": "address",
+    "h": 40
+   },
+   {
+    "name": "dob_d",
+    "h": 40
+   },
+   {
+    "name": "dob_m",
+    "h": 42
+   },
+   {
+    "name": "dob_y",
+    "h": 40
+   },
+   {
+    "name": "email",
+    "h": 40
+   },
+   {
+    "name": "web",
+    "h": 40
+   },
+   {
+    "name": "submit",
+    "h": 40
+   }
+  ],
+  "text_under_12px": [],
+  "unnamed_fields": 1,
+  "total_fields": 9,
+  "save_button": {
+   "w": 124,
+   "h": 40,
+   "wp_class": true
+  },
+  "form_inside_wrap": true,
+  "wrap_left": 10,
+  "form_left": 10,
+  "form_right_gap": 12
+ },
+ {
+  "device": "iPhone 15 Pro Max",
+  "engine": "webkit",
+  "playwright_profile": "iPhone 15 Pro Max",
+  "viewport": 430,
+  "scrollWidth": 430,
+  "horizontal_overflow": false,
+  "fields_cut_at_edge": [],
+  "tap_targets_under_44px": [
+   {
+    "name": "fullname",
+    "h": 40
+   },
+   {
+    "name": "nickname",
+    "h": 40
+   },
+   {
+    "name": "address",
+    "h": 40
+   },
+   {
+    "name": "dob_d",
+    "h": 40
+   },
+   {
+    "name": "dob_m",
+    "h": 42
+   },
+   {
+    "name": "dob_y",
+    "h": 40
+   },
+   {
+    "name": "email",
+    "h": 40
+   },
+   {
+    "name": "web",
+    "h": 40
+   },
+   {
+    "name": "submit",
+    "h": 40
+   }
+  ],
+  "text_under_12px": [],
+  "unnamed_fields": 1,
+  "total_fields": 9,
+  "save_button": {
+   "w": 124,
+   "h": 40,
+   "wp_class": true
+  },
+  "form_inside_wrap": true,
+  "wrap_left": 10,
+  "form_left": 10,
+  "form_right_gap": 12
+ },
+ {
+  "device": "Pixel 7",
+  "engine": "chromium",
+  "playwright_profile": "Pixel 7",
+  "viewport": 412,
+  "scrollWidth": 412,
+  "horizontal_overflow": false,
+  "fields_cut_at_edge": [],
+  "tap_targets_under_44px": [
+   {
+    "name": "fullname",
+    "h": 40
+   },
+   {
+    "name": "nickname",
+    "h": 40
+   },
+   {
+    "name": "address",
+    "h": 40
+   },
+   {
+    "name": "dob_d",
+    "h": 40
+   },
+   {
+    "name": "dob_m",
+    "h": 42
+   },
+   {
+    "name": "dob_y",
+    "h": 40
+   },
+   {
+    "name": "email",
+    "h": 40
+   },
+   {
+    "name": "web",
+    "h": 40
+   },
+   {
+    "name": "submit",
+    "h": 40
+   }
+  ],
+  "text_under_12px": [],
+  "unnamed_fields": 1,
+  "total_fields": 9,
+  "save_button": {
+   "w": 124,
+   "h": 40,
+   "wp_class": true
+  },
+  "form_inside_wrap": true,
+  "wrap_left": 10,
+  "form_left": 10,
+  "form_right_gap": 12
+ },
+ {
+  "device": "Galaxy S9+",
+  "engine": "chromium",
+  "playwright_profile": "Galaxy S9+",
+  "viewport": 320,
+  "scrollWidth": 320,
+  "horizontal_overflow": false,
+  "fields_cut_at_edge": [],
+  "tap_targets_under_44px": [
+   {
+    "name": "fullname",
+    "h": 40
+   },
+   {
+    "name": "nickname",
+    "h": 40
+   },
+   {
+    "name": "address",
+    "h": 40
+   },
+   {
+    "name": "dob_d",
+    "h": 40
+   },
+   {
+    "name": "dob_m",
+    "h": 42
+   },
+   {
+    "name": "dob_y",
+    "h": 40
+   },
+   {
+    "name": "email",
+    "h": 40
+   },
+   {
+    "name": "web",
+    "h": 40
+   },
+   {
+    "name": "submit",
+    "h": 40
+   }
+  ],
+  "text_under_12px": [],
+  "unnamed_fields": 1,
+  "total_fields": 9,
+  "save_button": {
+   "w": 124,
+   "h": 40,
+   "wp_class": true
+  },
+  "form_inside_wrap": true,
+  "wrap_left": 10,
+  "form_left": 10,
+  "form_right_gap": 12
+ },
+ {
+  "device": "iPhone 15 Pro landscape",
+  "engine": "webkit",
+  "playwright_profile": "iPhone 15 Pro landscape",
+  "viewport": 734,
+  "scrollWidth": 734,
+  "horizontal_overflow": false,
+  "fields_cut_at_edge": [],
+  "tap_targets_under_44px": [
+   {
+    "name": "fullname",
+    "h": 40
+   },
+   {
+    "name": "nickname",
+    "h": 40
+   },
+   {
+    "name": "address",
+    "h": 40
+   },
+   {
+    "name": "dob_d",
+    "h": 40
+   },
+   {
+    "name": "dob_m",
+    "h": 42
+   },
+   {
+    "name": "dob_y",
+    "h": 40
+   },
+   {
+    "name": "email",
+    "h": 40
+   },
+   {
+    "name": "web",
+    "h": 40
+   },
+   {
+    "name": "submit",
+    "h": 40
+   }
+  ],
+  "text_under_12px": [],
+  "unnamed_fields": 1,
+  "total_fields": 9,
+  "save_button": {
+   "w": 124,
+   "h": 40,
+   "wp_class": true
+  },
+  "form_inside_wrap": true,
+  "wrap_left": 10,
+  "form_left": 10,
+  "form_right_gap": 12
+ },
+ {
+  "device": "iPad Mini",
+  "engine": "webkit",
+  "playwright_profile": "iPad Mini",
+  "viewport": 768,
+  "scrollWidth": 768,
+  "horizontal_overflow": false,
+  "fields_cut_at_edge": [],
+  "tap_targets_under_44px": [
+   {
+    "name": "fullname",
+    "h": 40
+   },
+   {
+    "name": "nickname",
+    "h": 40
+   },
+   {
+    "name": "address",
+    "h": 40
+   },
+   {
+    "name": "dob_d",
+    "h": 40
+   },
+   {
+    "name": "dob_m",
+    "h": 42
+   },
+   {
+    "name": "dob_y",
+    "h": 40
+   },
+   {
+    "name": "email",
+    "h": 40
+   },
+   {
+    "name": "web",
+    "h": 40
+   },
+   {
+    "name": "submit",
+    "h": 40
+   }
+  ],
+  "text_under_12px": [],
+  "unnamed_fields": 1,
+  "total_fields": 9,
+  "save_button": {
+   "w": 124,
+   "h": 40,
+   "wp_class": true
+  },
+  "form_inside_wrap": true,
+  "wrap_left": 10,
+  "form_left": 10,
+  "form_right_gap": 12
+ },
+ {
+  "device": "iPad Pro 11 landscape",
+  "engine": "webkit",
+  "playwright_profile": "iPad Pro 11 landscape",
+  "viewport": 1194,
+  "scrollWidth": 1194,
+  "horizontal_overflow": false,
+  "fields_cut_at_edge": [],
+  "tap_targets_under_44px": [
+   {
+    "name": "fullname",
+    "h": 40
+   },
+   {
+    "name": "nickname",
+    "h": 40
+   },
+   {
+    "name": "address",
+    "h": 40
+   },
+   {
+    "name": "dob_d",
+    "h": 40
+   },
+   {
+    "name": "dob_m",
+    "h": 40
+   },
+   {
+    "name": "dob_y",
+    "h": 40
+   },
+   {
+    "name": "email",
+    "h": 40
+   },
+   {
+    "name": "web",
+    "h": 40
+   },
+   {
+    "name": "submit",
+    "h": 40
+   }
+  ],
+  "text_under_12px": [],
+  "unnamed_fields": 1,
+  "total_fields": 9,
+  "save_button": {
+   "w": 122,
+   "h": 40,
+   "wp_class": true
+  },
+  "form_inside_wrap": true,
+  "wrap_left": 182,
+  "form_left": 182,
+  "form_right_gap": 20
+ },
+ {
+  "device": "Galaxy Tab S4",
+  "engine": "chromium",
+  "playwright_profile": "Galaxy Tab S4",
+  "viewport": 712,
+  "scrollWidth": 712,
+  "horizontal_overflow": false,
+  "fields_cut_at_edge": [],
+  "tap_targets_under_44px": [
+   {
+    "name": "fullname",
+    "h": 40
+   },
+   {
+    "name": "nickname",
+    "h": 40
+   },
+   {
+    "name": "address",
+    "h": 40
+   },
+   {
+    "name": "dob_d",
+    "h": 40
+   },
+   {
+    "name": "dob_m",
+    "h": 42
+   },
+   {
+    "name": "dob_y",
+    "h": 40
+   },
+   {
+    "name": "email",
+    "h": 40
+   },
+   {
+    "name": "web",
+    "h": 40
+   },
+   {
+    "name": "submit",
+    "h": 40
+   }
+  ],
+  "text_under_12px": [],
+  "unnamed_fields": 1,
+  "total_fields": 9,
+  "save_button": {
+   "w": 124,
+   "h": 40,
+   "wp_class": true
+  },
+  "form_inside_wrap": true,
+  "wrap_left": 10,
+  "form_left": 10,
+  "form_right_gap": 12
+ },
+ {
+  "device": "Laptop 1280",
+  "engine": "chromium",
+  "playwright_profile": null,
+  "viewport": 1280,
+  "scrollWidth": 1280,
+  "horizontal_overflow": false,
+  "fields_cut_at_edge": [],
+  "tap_targets_under_44px": [
+   {
+    "name": "fullname",
+    "h": 40
+   },
+   {
+    "name": "nickname",
+    "h": 40
+   },
+   {
+    "name": "address",
+    "h": 40
+   },
+   {
+    "name": "dob_d",
+    "h": 40
+   },
+   {
+    "name": "dob_m",
+    "h": 40
+   },
+   {
+    "name": "dob_y",
+    "h": 40
+   },
+   {
+    "name": "email",
+    "h": 40
+   },
+   {
+    "name": "web",
+    "h": 40
+   },
+   {
+    "name": "submit",
+    "h": 40
+   }
+  ],
+  "text_under_12px": [],
+  "unnamed_fields": 1,
+  "total_fields": 9,
+  "save_button": {
+   "w": 122,
+   "h": 40,
+   "wp_class": true
+  },
+  "form_inside_wrap": true,
+  "wrap_left": 182,
+  "form_left": 182,
+  "form_right_gap": 20
+ },
+ {
+  "device": "Desktop 1920",
+  "engine": "chromium",
+  "playwright_profile": null,
+  "viewport": 1920,
+  "scrollWidth": 1920,
+  "horizontal_overflow": false,
+  "fields_cut_at_edge": [],
+  "tap_targets_under_44px": [
+   {
+    "name": "fullname",
+    "h": 40
+   },
+   {
+    "name": "nickname",
+    "h": 40
+   },
+   {
+    "name": "address",
+    "h": 40
+   },
+   {
+    "name": "dob_d",
+    "h": 40
+   },
+   {
+    "name": "dob_m",
+    "h": 40
+   },
+   {
+    "name": "dob_y",
+    "h": 40
+   },
+   {
+    "name": "email",
+    "h": 40
+   },
+   {
+    "name": "web",
+    "h": 40
+   },
+   {
+    "name": "submit",
+    "h": 40
+   }
+  ],
+  "text_under_12px": [],
+  "unnamed_fields": 1,
+  "total_fields": 9,
+  "save_button": {
+   "w": 122,
+   "h": 40,
+   "wp_class": true
+  },
+  "form_inside_wrap": true,
+  "wrap_left": 182,
+  "form_left": 182,
+  "form_right_gap": 20
+ },
+ {
+  "device": "Desktop 1366",
+  "engine": "chromium",
+  "playwright_profile": null,
+  "viewport": 1366,
+  "scrollWidth": 1366,
+  "horizontal_overflow": false,
+  "fields_cut_at_edge": [],
+  "tap_targets_under_44px": [
+   {
+    "name": "fullname",
+    "h": 40
+   },
+   {
+    "name": "nickname",
+    "h": 40
+   },
+   {
+    "name": "address",
+    "h": 40
+   },
+   {
+    "name": "dob_d",
+    "h": 40
+   },
+   {
+    "name": "dob_m",
+    "h": 40
+   },
+   {
+    "name": "dob_y",
+    "h": 40
+   },
+   {
+    "name": "email",
+    "h": 40
+   },
+   {
+    "name": "web",
+    "h": 40
+   },
+   {
+    "name": "submit",
+    "h": 40
+   }
+  ],
+  "text_under_12px": [],
+  "unnamed_fields": 1,
+  "total_fields": 9,
+  "save_button": {
+   "w": 122,
+   "h": 40,
+   "wp_class": true
+  },
+  "form_inside_wrap": true,
+  "wrap_left": 182,
+  "form_left": 182,
+  "form_right_gap": 20
+ }
+]

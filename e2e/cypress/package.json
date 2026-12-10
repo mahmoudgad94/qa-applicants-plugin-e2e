@@ -1,0 +1,17 @@
+{
+  "name": "qa-applicants-plugin-e2e-cypress",
+  "version": "1.0.0",
+  "description": "Cypress E2E tests, one per confirmed bug",
+  "scripts": {
+    "test": "cypress run",
+    "test:json": "cypress run --reporter json",
+    "open": "cypress open"
+  },
+  "license": "UNLICENSED",
+  "type": "commonjs",
+  "devDependencies": {
+    "axe-core": "^4.14.1",
+    "cypress": "^16.5.1"
+  },
+  "private": true
+}

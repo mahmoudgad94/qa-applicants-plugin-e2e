@@ -1,0 +1,98 @@
+name: QA
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  unit:
+    name: Unit · PHP ${{ matrix.php }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        php: ['7.4', '8.0', '8.1', '8.2', '8.3', '8.4', '8.5']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          coverage: none
+          tools: none
+      - name: Lint both versions
+        run: |
+          php -l plugin/qa-applicants-task/qa-applicants-task.php
+          php -l fix/qa-applicants-task/qa-applicants-task.php
+      - name: White-box tests of plugin_options_validate() on 1.0.0
+        run: php -n unit/validate_test.php plugin/qa-applicants-task/qa-applicants-task.php | tee unit.txt
+      - name: Compare with the baseline (23 confirmed failures)
+        run: python3 scripts/check_baseline.py unit unit.txt original
+
+  e2e:
+    name: E2E · ${{ matrix.name }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: 1.0.0, debug off
+            target: original
+            debug: ''
+            playwright: original-debug-off
+            cypress: original
+          - name: 1.0.0, WP_DEBUG on
+            target: original
+            debug: --debug
+            playwright: original-debug-on
+            cypress: ''
+          - name: 1.0.1 fix, WP_DEBUG on
+            target: fixed
+            debug: --debug
+            playwright: fixed
+            cypress: fixed
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install Playwright
+        run: |
+          pip install -r e2e/playwright/requirements.txt
+          python -m playwright install --with-deps chromium
+      - name: Start WordPress Playground with the plugin
+        run: |
+          mkdir -p out
+          nohup env/start.sh ${{ matrix.target }} --port 9400 ${{ matrix.debug }} > out/server.log 2>&1 &
+          env/wait.sh http://127.0.0.1:9400 600
+      - name: Playwright, 54 cases
+        run: python e2e/playwright/run_cases.py http://127.0.0.1:9400 out/playwright
+      - name: Compare Playwright with the baseline
+        run: python scripts/check_baseline.py playwright out/playwright/results.json ${{ matrix.playwright }}
+      - name: Cypress, one test per bug
+        if: matrix.cypress != ''
+        working-directory: e2e/cypress
+        env:
+          QA_BASE_URL: http://127.0.0.1:9400
+        run: |
+          npm ci
+          npx cypress run --reporter json > ../../out/cypress.txt || true
+      - name: Compare Cypress with the baseline
+        if: matrix.cypress != ''
+        run: python scripts/check_baseline.py cypress out/cypress.txt ${{ matrix.cypress }}
+      - name: Keep the evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: evidence-${{ matrix.target }}${{ matrix.debug }}
+          path: |
+            out/
+            e2e/cypress/cypress/videos/
+          retention-days: 30

@@ -1,0 +1,29 @@
+FAIL  U01 nickname is returned for saving  -> keys: qa_test_fullname,qa_test_address,qa_test_email,qa_test_dob_m,qa_test_dob_d,qa_test_dob_y
+FAIL  U02 website saved on fresh install  -> NULL
+FAIL  U03 website can be changed  -> 'https://old.org'
+FAIL  U04 re-validating its own output raises no error  -> Website is not valid.
+FAIL  U05 no PHP warnings on fresh install  -> qa-applicants-task.php:199 Automatic conversion of false to array is deprecated | qa-applicants-task.php:203 Undefined array key "qa_test_web"
+FAIL  U06 invalid full name not stored  -> stored John2 with error: Full Name consist of only letters and dots.
+FAIL  U07 empty required email rejected
+FAIL  U08 empty required nickname rejected
+FAIL  U09 empty optional address accepted  -> Address is a required field
+FAIL  U10 year 1900 accepted  -> Date of Birth Year must be between 1900 and 2017
+FAIL  U10 year 1969 accepted  -> Date of Birth Year must be between 1900 and 2017
+PASS  U10 year 2017 accepted
+PASS  U10 year 2018 rejected  -> Date of Birth Year must be between 1900 and 2017
+PASS  U10 year 1899 rejected  -> Date of Birth Year must be between 1900 and 2017
+FAIL  U14 year "1990abc" rejected
+PASS  U15 empty optional year accepted
+FAIL  U16 day 0 rejected
+FAIL  U16 day 32 rejected
+FAIL  U16 day -5 rejected
+FAIL  U17 31 February rejected
+FAIL  U18 month 13 rejected
+FAIL  U19 "John_2" gives one error, not two  -> 2 errors
+FAIL  U20 "Mary-Jane Watson" accepted  -> Full Name consist of only letters and dots.
+FAIL  U21 "J@hn! #Smith" rejected
+FAIL  U22 javascript: URL rejected
+FAIL  U23 partial input raises no PHP warnings  -> 15 warnings, e.g. qa-applicants-task.php:181 Undefined array key "qa_test_email"
+FAIL  U24 tags stripped before storage  -> <script>x</script>Rua
+
+PHP 8.5.4: 4 passed, 23 failed

@@ -1,0 +1,1158 @@
+[
+ {
+  "device": "Small phone 320",
+  "engine": "chromium",
+  "playwright_profile": null,
+  "viewport": 320,
+  "scrollWidth": 321,
+  "horizontal_overflow": true,
+  "fields_cut_at_edge": [
+   {
+    "name": "fullname",
+    "right": 321,
+    "vw": 320
+   },
+   {
+    "name": "nickname",
+    "right": 321,
+    "vw": 320
+   },
+   {
+    "name": "address",
+    "right": 321,
+    "vw": 320
+   },
+   {
+    "name": "dob_m",
+    "right": 321,
+    "vw": 320
+   },
+   {
+    "name": "dob_y",
+    "right": 321,
+    "vw": 320
+   },
+   {
+    "name": "email",
+    "right": 321,
+    "vw": 320
+   },
+   {
+    "name": "web",
+    "right": 321,
+    "vw": 320
+   }
+  ],
+  "tap_targets_under_44px": [
+   {
+    "name": "fullname",
+    "h": 40
+   },
+   {
+    "name": "nickname",
+    "h": 40
+   },
+   {
+    "name": "address",
+    "h": 40
+   },
+   {
+    "name": "dob_d",
+    "h": 40
+   },
+   {
+    "name": "dob_m",
+    "h": 42
+   },
+   {
+    "name": "dob_y",
+    "h": 40
+   },
+   {
+    "name": "email",
+    "h": 40
+   },
+   {
+    "name": "web",
+    "h": 40
+   },
+   {
+    "name": "Submit",
+    "h": 24
+   }
+  ],
+  "text_under_12px": [
+   {
+    "text": "Website address including protocol",
+    "px": 10
+   }
+  ],
+  "unnamed_fields": 9,
+  "total_fields": 9,
+  "save_button": {
+   "w": 119,
+   "h": 24,
+   "wp_class": false
+  },
+  "form_inside_wrap": false,
+  "wrap_left": 10,
+  "form_left": 10,
+  "form_right_gap": 0
+ },
+ {
+  "device": "iPhone SE",
+  "engine": "webkit",
+  "playwright_profile": "iPhone SE",
+  "viewport": 320,
+  "scrollWidth": 321,
+  "horizontal_overflow": true,
+  "fields_cut_at_edge": [
+   {
+    "name": "fullname",
+    "right": 321,
+    "vw": 320
+   },
+   {
+    "name": "nickname",
+    "right": 321,
+    "vw": 320
+   },
+   {
+    "name": "address",
+    "right": 321,
+    "vw": 320
+   },
+   {
+    "name": "dob_m",
+    "right": 321,
+    "vw": 320
+   },
+   {
+    "name": "dob_y",
+    "right": 321,
+    "vw": 320
+   },
+   {
+    "name": "email",
+    "right": 321,
+    "vw": 320
+   },
+   {
+    "name": "web",
+    "right": 321,
+    "vw": 320
+   }
+  ],
+  "tap_targets_under_44px": [
+   {
+    "name": "fullname",
+    "h": 40
+   },
+   {
+    "name": "nickname",
+    "h": 40
+   },
+   {
+    "name": "address",
+    "h": 40
+   },
+   {
+    "name": "dob_d",
+    "h": 40
+   },
+   {
+    "name": "dob_m",
+    "h": 42
+   },
+   {
+    "name": "dob_y",
+    "h": 40
+   },
+   {
+    "name": "email",
+    "h": 40
+   },
+   {
+    "name": "web",
+    "h": 40
+   },
+   {
+    "name": "Submit",
+    "h": 23
+   }
+  ],
+  "text_under_12px": [
+   {
+    "text": "Website address including protocol",
+    "px": 10
+   }
+  ],
+  "unnamed_fields": 9,
+  "total_fields": 9,
+  "save_button": {
+   "w": 119,
+   "h": 23,
+   "wp_class": false
+  },
+  "form_inside_wrap": false,
+  "wrap_left": 10,
+  "form_left": 10,
+  "form_right_gap": 0
+ },
+ {
+  "device": "iPhone 15 Pro",
+  "engine": "webkit",
+  "playwright_profile": "iPhone 15 Pro",
+  "viewport": 393,
+  "scrollWidth": 394,
+  "horizontal_overflow": true,
+  "fields_cut_at_edge": [
+   {
+    "name": "fullname",
+    "right": 394,
+    "vw": 393
+   },
+   {
+    "name": "nickname",
+    "right": 394,
+    "vw": 393
+   },
+   {
+    "name": "address",
+    "right": 394,
+    "vw": 393
+   },
+   {
+    "name": "dob_m",
+    "right": 394,
+    "vw": 393
+   },
+   {
+    "name": "dob_y",
+    "right": 394,
+    "vw": 393
+   },
+   {
+    "name": "email",
+    "right": 394,
+    "vw": 393
+   },
+   {
+    "name": "web",
+    "right": 394,
+    "vw": 393
+   }
+  ],
+  "tap_targets_under_44px": [
+   {
+    "name": "fullname",
+    "h": 40
+   },
+   {
+    "name": "nickname",
+    "h": 40
+   },
+   {
+    "name": "address",
+    "h": 40
+   },
+   {
+    "name": "dob_d",
+    "h": 40
+   },
+   {
+    "name": "dob_m",
+    "h": 42
+   },
+   {
+    "name": "dob_y",
+    "h": 40
+   },
+   {
+    "name": "email",
+    "h": 40
+   },
+   {
+    "name": "web",
+    "h": 40
+   },
+   {
+    "name": "Submit",
+    "h": 23
+   }
+  ],
+  "text_under_12px": [
+   {
+    "text": "Website address including protocol",
+    "px": 10
+   }
+  ],
+  "unnamed_fields": 9,
+  "total_fields": 9,
+  "save_button": {
+   "w": 119,
+   "h": 23,
+   "wp_class": false
+  },
+  "form_inside_wrap": false,
+  "wrap_left": 10,
+  "form_left": 10,
+  "form_right_gap": 0
+ },
+ {
+  "device": "iPhone 15 Pro Max",
+  "engine": "webkit",
+  "playwright_profile": "iPhone 15 Pro Max",
+  "viewport": 430,
+  "scrollWidth": 431,
+  "horizontal_overflow": true,
+  "fields_cut_at_edge": [
+   {
+    "name": "fullname",
+    "right": 431,
+    "vw": 430
+   },
+   {
+    "name": "nickname",
+    "right": 431,
+    "vw": 430
+   },
+   {
+    "name": "address",
+    "right": 431,
+    "vw": 430
+   },
+   {
+    "name": "dob_m",
+    "right": 431,
+    "vw": 430
+   },
+   {
+    "name": "dob_y",
+    "right": 431,
+    "vw": 430
+   },
+   {
+    "name": "email",
+    "right": 431,
+    "vw": 430
+   },
+   {
+    "name": "web",
+    "right": 431,
+    "vw": 430
+   }
+  ],
+  "tap_targets_under_44px": [
+   {
+    "name": "fullname",
+    "h": 40
+   },
+   {
+    "name": "nickname",
+    "h": 40
+   },
+   {
+    "name": "address",
+    "h": 40
+   },
+   {
+    "name": "dob_d",
+    "h": 40
+   },
+   {
+    "name": "dob_m",
+    "h": 42
+   },
+   {
+    "name": "dob_y",
+    "h": 40
+   },
+   {
+    "name": "email",
+    "h": 40
+   },
+   {
+    "name": "web",
+    "h": 40
+   },
+   {
+    "name": "Submit",
+    "h": 23
+   }
+  ],
+  "text_under_12px": [
+   {
+    "text": "Website address including protocol",
+    "px": 10
+   }
+  ],
+  "unnamed_fields": 9,
+  "total_fields": 9,
+  "save_button": {
+   "w": 119,
+   "h": 23,
+   "wp_class": false
+  },
+  "form_inside_wrap": false,
+  "wrap_left": 10,
+  "form_left": 10,
+  "form_right_gap": 0
+ },
+ {
+  "device": "Pixel 7",
+  "engine": "chromium",
+  "playwright_profile": "Pixel 7",
+  "viewport": 412,
+  "scrollWidth": 413,
+  "horizontal_overflow": true,
+  "fields_cut_at_edge": [
+   {
+    "name": "fullname",
+    "right": 413,
+    "vw": 412
+   },
+   {
+    "name": "nickname",
+    "right": 413,
+    "vw": 412
+   },
+   {
+    "name": "address",
+    "right": 413,
+    "vw": 412
+   },
+   {
+    "name": "dob_m",
+    "right": 413,
+    "vw": 412
+   },
+   {
+    "name": "dob_y",
+    "right": 413,
+    "vw": 412
+   },
+   {
+    "name": "email",
+    "right": 413,
+    "vw": 412
+   },
+   {
+    "name": "web",
+    "right": 413,
+    "vw": 412
+   }
+  ],
+  "tap_targets_under_44px": [
+   {
+    "name": "fullname",
+    "h": 40
+   },
+   {
+    "name": "nickname",
+    "h": 40
+   },
+   {
+    "name": "address",
+    "h": 40
+   },
+   {
+    "name": "dob_d",
+    "h": 40
+   },
+   {
+    "name": "dob_m",
+    "h": 42
+   },
+   {
+    "name": "dob_y",
+    "h": 40
+   },
+   {
+    "name": "email",
+    "h": 40
+   },
+   {
+    "name": "web",
+    "h": 40
+   },
+   {
+    "name": "Submit",
+    "h": 24
+   }
+  ],
+  "text_under_12px": [
+   {
+    "text": "Website address including protocol",
+    "px": 10
+   }
+  ],
+  "unnamed_fields": 9,
+  "total_fields": 9,
+  "save_button": {
+   "w": 119,
+   "h": 24,
+   "wp_class": false
+  },
+  "form_inside_wrap": false,
+  "wrap_left": 10,
+  "form_left": 10,
+  "form_right_gap": 0
+ },
+ {
+  "device": "Galaxy S9+",
+  "engine": "chromium",
+  "playwright_profile": "Galaxy S9+",
+  "viewport": 320,
+  "scrollWidth": 321,
+  "horizontal_overflow": true,
+  "fields_cut_at_edge": [
+   {
+    "name": "fullname",
+    "right": 321,
+    "vw": 320
+   },
+   {
+    "name": "nickname",
+    "right": 321,
+    "vw": 320
+   },
+   {
+    "name": "address",
+    "right": 321,
+    "vw": 320
+   },
+   {
+    "name": "dob_m",
+    "right": 321,
+    "vw": 320
+   },
+   {
+    "name": "dob_y",
+    "right": 321,
+    "vw": 320
+   },
+   {
+    "name": "email",
+    "right": 321,
+    "vw": 320
+   },
+   {
+    "name": "web",
+    "right": 321,
+    "vw": 320
+   }
+  ],
+  "tap_targets_under_44px": [
+   {
+    "name": "fullname",
+    "h": 40
+   },
+   {
+    "name": "nickname",
+    "h": 40
+   },
+   {
+    "name": "address",
+    "h": 40
+   },
+   {
+    "name": "dob_d",
+    "h": 40
+   },
+   {
+    "name": "dob_m",
+    "h": 42
+   },
+   {
+    "name": "dob_y",
+    "h": 40
+   },
+   {
+    "name": "email",
+    "h": 40
+   },
+   {
+    "name": "web",
+    "h": 40
+   },
+   {
+    "name": "Submit",
+    "h": 24
+   }
+  ],
+  "text_under_12px": [
+   {
+    "text": "Website address including protocol",
+    "px": 10
+   }
+  ],
+  "unnamed_fields": 9,
+  "total_fields": 9,
+  "save_button": {
+   "w": 119,
+   "h": 24,
+   "wp_class": false
+  },
+  "form_inside_wrap": false,
+  "wrap_left": 10,
+  "form_left": 10,
+  "form_right_gap": 0
+ },
+ {
+  "device": "iPhone 15 Pro landscape",
+  "engine": "webkit",
+  "playwright_profile": "iPhone 15 Pro landscape",
+  "viewport": 734,
+  "scrollWidth": 735,
+  "horizontal_overflow": true,
+  "fields_cut_at_edge": [
+   {
+    "name": "fullname",
+    "right": 735,
+    "vw": 734
+   },
+   {
+    "name": "nickname",
+    "right": 735,
+    "vw": 734
+   },
+   {
+    "name": "address",
+    "right": 735,
+    "vw": 734
+   },
+   {
+    "name": "dob_m",
+    "right": 735,
+    "vw": 734
+   },
+   {
+    "name": "dob_y",
+    "right": 735,
+    "vw": 734
+   },
+   {
+    "name": "email",
+    "right": 735,
+    "vw": 734
+   },
+   {
+    "name": "web",
+    "right": 735,
+    "vw": 734
+   }
+  ],
+  "tap_targets_under_44px": [
+   {
+    "name": "fullname",
+    "h": 40
+   },
+   {
+    "name": "nickname",
+    "h": 40
+   },
+   {
+    "name": "address",
+    "h": 40
+   },
+   {
+    "name": "dob_d",
+    "h": 40
+   },
+   {
+    "name": "dob_m",
+    "h": 42
+   },
+   {
+    "name": "dob_y",
+    "h": 40
+   },
+   {
+    "name": "email",
+    "h": 40
+   },
+   {
+    "name": "web",
+    "h": 40
+   },
+   {
+    "name": "Submit",
+    "h": 23
+   }
+  ],
+  "text_under_12px": [
+   {
+    "text": "Website address including protocol",
+    "px": 10
+   }
+  ],
+  "unnamed_fields": 9,
+  "total_fields": 9,
+  "save_button": {
+   "w": 119,
+   "h": 23,
+   "wp_class": false
+  },
+  "form_inside_wrap": false,
+  "wrap_left": 10,
+  "form_left": 10,
+  "form_right_gap": 0
+ },
+ {
+  "device": "iPad Mini",
+  "engine": "webkit",
+  "playwright_profile": "iPad Mini",
+  "viewport": 768,
+  "scrollWidth": 769,
+  "horizontal_overflow": true,
+  "fields_cut_at_edge": [
+   {
+    "name": "fullname",
+    "right": 769,
+    "vw": 768
+   },
+   {
+    "name": "nickname",
+    "right": 769,
+    "vw": 768
+   },
+   {
+    "name": "address",
+    "right": 769,
+    "vw": 768
+   },
+   {
+    "name": "dob_m",
+    "right": 769,
+    "vw": 768
+   },
+   {
+    "name": "dob_y",
+    "right": 769,
+    "vw": 768
+   },
+   {
+    "name": "email",
+    "right": 769,
+    "vw": 768
+   },
+   {
+    "name": "web",
+    "right": 769,
+    "vw": 768
+   }
+  ],
+  "tap_targets_under_44px": [
+   {
+    "name": "fullname",
+    "h": 40
+   },
+   {
+    "name": "nickname",
+    "h": 40
+   },
+   {
+    "name": "address",
+    "h": 40
+   },
+   {
+    "name": "dob_d",
+    "h": 40
+   },
+   {
+    "name": "dob_m",
+    "h": 42
+   },
+   {
+    "name": "dob_y",
+    "h": 40
+   },
+   {
+    "name": "email",
+    "h": 40
+   },
+   {
+    "name": "web",
+    "h": 40
+   },
+   {
+    "name": "Submit",
+    "h": 23
+   }
+  ],
+  "text_under_12px": [
+   {
+    "text": "Website address including protocol",
+    "px": 10
+   }
+  ],
+  "unnamed_fields": 9,
+  "total_fields": 9,
+  "save_button": {
+   "w": 119,
+   "h": 23,
+   "wp_class": false
+  },
+  "form_inside_wrap": false,
+  "wrap_left": 10,
+  "form_left": 10,
+  "form_right_gap": 0
+ },
+ {
+  "device": "iPad Pro 11 landscape",
+  "engine": "webkit",
+  "playwright_profile": "iPad Pro 11 landscape",
+  "viewport": 1194,
+  "scrollWidth": 1194,
+  "horizontal_overflow": false,
+  "fields_cut_at_edge": [],
+  "tap_targets_under_44px": [
+   {
+    "name": "fullname",
+    "h": 40
+   },
+   {
+    "name": "nickname",
+    "h": 40
+   },
+   {
+    "name": "address",
+    "h": 40
+   },
+   {
+    "name": "dob_d",
+    "h": 40
+   },
+   {
+    "name": "dob_m",
+    "h": 40
+   },
+   {
+    "name": "dob_y",
+    "h": 40
+   },
+   {
+    "name": "email",
+    "h": 40
+   },
+   {
+    "name": "web",
+    "h": 40
+   },
+   {
+    "name": "Submit",
+    "h": 22
+   }
+  ],
+  "text_under_12px": [
+   {
+    "text": "Website address including protocol",
+    "px": 10
+   }
+  ],
+  "unnamed_fields": 9,
+  "total_fields": 9,
+  "save_button": {
+   "w": 108,
+   "h": 22,
+   "wp_class": false
+  },
+  "form_inside_wrap": false,
+  "wrap_left": 182,
+  "form_left": 180,
+  "form_right_gap": 0
+ },
+ {
+  "device": "Galaxy Tab S4",
+  "engine": "chromium",
+  "playwright_profile": "Galaxy Tab S4",
+  "viewport": 712,
+  "scrollWidth": 713,
+  "horizontal_overflow": true,
+  "fields_cut_at_edge": [
+   {
+    "name": "fullname",
+    "right": 713,
+    "vw": 712
+   },
+   {
+    "name": "nickname",
+    "right": 713,
+    "vw": 712
+   },
+   {
+    "name": "address",
+    "right": 713,
+    "vw": 712
+   },
+   {
+    "name": "dob_m",
+    "right": 713,
+    "vw": 712
+   },
+   {
+    "name": "dob_y",
+    "right": 713,
+    "vw": 712
+   },
+   {
+    "name": "email",
+    "right": 713,
+    "vw": 712
+   },
+   {
+    "name": "web",
+    "right": 713,
+    "vw": 712
+   }
+  ],
+  "tap_targets_under_44px": [
+   {
+    "name": "fullname",
+    "h": 40
+   },
+   {
+    "name": "nickname",
+    "h": 40
+   },
+   {
+    "name": "address",
+    "h": 40
+   },
+   {
+    "name": "dob_d",
+    "h": 40
+   },
+   {
+    "name": "dob_m",
+    "h": 42
+   },
+   {
+    "name": "dob_y",
+    "h": 40
+   },
+   {
+    "name": "email",
+    "h": 40
+   },
+   {
+    "name": "web",
+    "h": 40
+   },
+   {
+    "name": "Submit",
+    "h": 24
+   }
+  ],
+  "text_under_12px": [
+   {
+    "text": "Website address including protocol",
+    "px": 10
+   }
+  ],
+  "unnamed_fields": 9,
+  "total_fields": 9,
+  "save_button": {
+   "w": 119,
+   "h": 24,
+   "wp_class": false
+  },
+  "form_inside_wrap": false,
+  "wrap_left": 10,
+  "form_left": 10,
+  "form_right_gap": 0
+ },
+ {
+  "device": "Laptop 1280",
+  "engine": "chromium",
+  "playwright_profile": null,
+  "viewport": 1280,
+  "scrollWidth": 1280,
+  "horizontal_overflow": false,
+  "fields_cut_at_edge": [],
+  "tap_targets_under_44px": [
+   {
+    "name": "fullname",
+    "h": 40
+   },
+   {
+    "name": "nickname",
+    "h": 40
+   },
+   {
+    "name": "address",
+    "h": 40
+   },
+   {
+    "name": "dob_d",
+    "h": 40
+   },
+   {
+    "name": "dob_m",
+    "h": 40
+   },
+   {
+    "name": "dob_y",
+    "h": 40
+   },
+   {
+    "name": "email",
+    "h": 40
+   },
+   {
+    "name": "web",
+    "h": 40
+   },
+   {
+    "name": "Submit",
+    "h": 23
+   }
+  ],
+  "text_under_12px": [
+   {
+    "text": "Website address including protocol",
+    "px": 10
+   }
+  ],
+  "unnamed_fields": 9,
+  "total_fields": 9,
+  "save_button": {
+   "w": 108,
+   "h": 23,
+   "wp_class": false
+  },
+  "form_inside_wrap": false,
+  "wrap_left": 182,
+  "form_left": 180,
+  "form_right_gap": 0
+ },
+ {
+  "device": "Desktop 1920",
+  "engine": "chromium",
+  "playwright_profile": null,
+  "viewport": 1920,
+  "scrollWidth": 1920,
+  "horizontal_overflow": false,
+  "fields_cut_at_edge": [],
+  "tap_targets_under_44px": [
+   {
+    "name": "fullname",
+    "h": 40
+   },
+   {
+    "name": "nickname",
+    "h": 40
+   },
+   {
+    "name": "address",
+    "h": 40
+   },
+   {
+    "name": "dob_d",
+    "h": 40
+   },
+   {
+    "name": "dob_m",
+    "h": 40
+   },
+   {
+    "name": "dob_y",
+    "h": 40
+   },
+   {
+    "name": "email",
+    "h": 40
+   },
+   {
+    "name": "web",
+    "h": 40
+   },
+   {
+    "name": "Submit",
+    "h": 23
+   }
+  ],
+  "text_under_12px": [
+   {
+    "text": "Website address including protocol",
+    "px": 10
+   }
+  ],
+  "unnamed_fields": 9,
+  "total_fields": 9,
+  "save_button": {
+   "w": 108,
+   "h": 23,
+   "wp_class": false
+  },
+  "form_inside_wrap": false,
+  "wrap_left": 182,
+  "form_left": 180,
+  "form_right_gap": 0
+ },
+ {
+  "device": "Desktop 1366",
+  "engine": "chromium",
+  "playwright_profile": null,
+  "viewport": 1366,
+  "scrollWidth": 1366,
+  "horizontal_overflow": false,
+  "fields_cut_at_edge": [],
+  "tap_targets_under_44px": [
+   {
+    "name": "fullname",
+    "h": 40
+   },
+   {
+    "name": "nickname",
+    "h": 40
+   },
+   {
+    "name": "address",
+    "h": 40
+   },
+   {
+    "name": "dob_d",
+    "h": 40
+   },
+   {
+    "name": "dob_m",
+    "h": 40
+   },
+   {
+    "name": "dob_y",
+    "h": 40
+   },
+   {
+    "name": "email",
+    "h": 40
+   },
+   {
+    "name": "web",
+    "h": 40
+   },
+   {
+    "name": "Submit",
+    "h": 23
+   }
+  ],
+  "text_under_12px": [
+   {
+    "text": "Website address including protocol",
+    "px": 10
+   }
+  ],
+  "unnamed_fields": 9,
+  "total_fields": 9,
+  "save_button": {
+   "w": 108,
+   "h": 23,
+   "wp_class": false
+  },
+  "form_inside_wrap": false,
+  "wrap_left": 182,
+  "form_left": 180,
+  "form_right_gap": 0
+ }
+]

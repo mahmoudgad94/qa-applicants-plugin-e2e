@@ -1,0 +1,6 @@
+node_modules/
+__pycache__/
+results/local/
+e2e/cypress/cypress/videos/
+e2e/cypress/cypress/screenshots/
+.DS_Store

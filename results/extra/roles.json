@@ -1,0 +1,137 @@
+{
+ "group": "roles",
+ "engine": "chromium",
+ "results": [
+  {
+   "id": "E01",
+   "area": "Roles and capabilities",
+   "title": "Editor cannot open the settings page",
+   "expected": "Access denied, no form, no menu item.",
+   "actual": "Denied; menu item hidden; PHP messages: 0.",
+   "status": "PASS",
+   "img": "roles-editor1-page",
+   "data": {}
+  },
+  {
+   "id": "E04",
+   "area": "Security",
+   "title": "Editor cannot change the settings with a forged request to options.php",
+   "expected": "Request rejected (no nonce, no capability); stored value unchanged.",
+   "actual": "HTTP 403; response rejected; stored full name \"John Smith\".",
+   "status": "PASS",
+   "img": null,
+   "data": {}
+  },
+  {
+   "id": "E02",
+   "area": "Roles and capabilities",
+   "title": "Author cannot open the settings page",
+   "expected": "Access denied, no form, no menu item.",
+   "actual": "Denied; menu item hidden; PHP messages: 0.",
+   "status": "PASS",
+   "img": "roles-author1-page",
+   "data": {}
+  },
+  {
+   "id": "E03",
+   "area": "Roles and capabilities",
+   "title": "Subscriber cannot open the settings page",
+   "expected": "Access denied, no form, no menu item.",
+   "actual": "Denied; menu item hidden; PHP messages: 0.",
+   "status": "PASS",
+   "img": "roles-subscriber1-page",
+   "data": {}
+  },
+  {
+   "id": "E05",
+   "area": "Compatibility",
+   "title": "Plugin activates next to Smush, Forminator and Hummingbird",
+   "expected": "All four plugins active, no PHP errors on the Plugins page.",
+   "actual": "Active: Forminator, Hummingbird, QA Applicants Test, Smush. PHP messages: 0.",
+   "status": "PASS",
+   "img": "roles-plugins",
+   "data": {
+    "active": [
+     "Forminator",
+     "Hummingbird",
+     "QA Applicants Test",
+     "Smush"
+    ]
+   }
+  },
+  {
+   "id": "E06",
+   "area": "Compatibility",
+   "title": "Settings page and save work with the three WPMU DEV plugins active",
+   "expected": "No new PHP message or console error from the other plugins; every message comes from this plugin (BUG-11).",
+   "actual": "PHP messages on load 2, after save 3; returned to page: False; console errors: 0. Notices: []",
+   "status": "PASS",
+   "img": "roles-with-wpmudev-plugins",
+   "data": {
+    "php": [
+     {
+      "type": "Warning",
+      "message": "Undefined array key \"qa_test_nickname\"",
+      "file": "qa-applicants-task.php",
+      "line": 94
+     },
+     {
+      "type": "Warning",
+      "message": "Undefined array key \"qa_test_web\"",
+      "file": "qa-applicants-task.php",
+      "line": 94
+     },
+     {
+      "type": "Warning",
+      "message": "Undefined array key \"qa_test_web\"",
+      "file": "qa-applicants-task.php",
+      "line": 203
+     },
+     {
+      "type": "Warning",
+      "message": "Cannot modify header information - headers already sent by (output started at /wordpress/wp-content/plugins/qa-applicants-task/qa-applicants-task.php:203)",
+      "file": "pluggable.php",
+      "line": 1545
+     },
+     {
+      "type": "Warning",
+      "message": "Cannot modify header information - headers already sent by (output started at /wordpress/wp-content/plugins/qa-applicants-task/qa-applicants-task.php:203)",
+      "file": "pluggable.php",
+      "line": 1548
+     }
+    ],
+    "console": []
+   }
+  },
+  {
+   "id": "E07-Smush",
+   "area": "Compatibility",
+   "title": "Smush admin page still works with this plugin active",
+   "expected": "No fatal error, no PHP message from this plugin.",
+   "actual": "Fatal: False; PHP messages from this plugin: 0; all PHP messages: 0.",
+   "status": "PASS",
+   "img": "roles-smush-page",
+   "data": {}
+  },
+  {
+   "id": "E07-Forminator",
+   "area": "Compatibility",
+   "title": "Forminator admin page still works with this plugin active",
+   "expected": "No fatal error, no PHP message from this plugin.",
+   "actual": "Fatal: False; PHP messages from this plugin: 0; all PHP messages: 0.",
+   "status": "PASS",
+   "img": "roles-forminator-page",
+   "data": {}
+  },
+  {
+   "id": "E07-Hummingbird",
+   "area": "Compatibility",
+   "title": "Hummingbird admin page still works with this plugin active",
+   "expected": "No fatal error, no PHP message from this plugin.",
+   "actual": "Fatal: False; PHP messages from this plugin: 0; all PHP messages: 0.",
+   "status": "PASS",
+   "img": "roles-wphb-page",
+   "data": {}
+  }
+ ]
+}

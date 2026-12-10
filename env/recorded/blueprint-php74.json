@@ -1,0 +1,1 @@
+{"preferredVersions":{"php":"7.4","wp":"latest"},"steps":[{"step":"activatePlugin","pluginPath":"qa-applicants-task/qa-applicants-task.php"}]}

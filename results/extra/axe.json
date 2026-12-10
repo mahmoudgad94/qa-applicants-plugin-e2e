@@ -1,0 +1,60 @@
+{
+ "group": "axe",
+ "engine": "chromium",
+ "results": [
+  {
+   "id": "E40",
+   "area": "Accessibility",
+   "title": "axe-core WCAG 2.2 AA scan, original",
+   "expected": "No serious or critical violations inside the plugin page content.",
+   "actual": "2 rule(s) violated, 2 serious/critical: label (critical, 7 el.); select-name (critical, 1 el.)",
+   "status": "FAIL",
+   "img": "axe-axe-original",
+   "data": {
+    "violations": [
+     {
+      "id": "label",
+      "impact": "critical",
+      "help": "Form elements must have labels",
+      "tags": [
+       "wcag2a",
+       "wcag412"
+      ],
+      "nodes": 7,
+      "targets": [
+       "#qa_test_fullname",
+       "#qa_test_nickname",
+       "#qa_test_address",
+       "#qa_test_dob_d"
+      ]
+     },
+     {
+      "id": "select-name",
+      "impact": "critical",
+      "help": "Select element must have an accessible name",
+      "tags": [
+       "wcag2a",
+       "wcag412"
+      ],
+      "nodes": 1,
+      "targets": [
+       "#qa_test_dob_m"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "E41",
+   "area": "Accessibility",
+   "title": "axe-core WCAG 2.2 AA scan, fixed",
+   "expected": "No serious or critical violations inside the plugin page content.",
+   "actual": "0 rule(s) violated, 0 serious/critical: ",
+   "status": "PASS",
+   "img": "axe-axe-fixed",
+   "data": {
+    "violations": []
+   }
+  }
+ ]
+}
