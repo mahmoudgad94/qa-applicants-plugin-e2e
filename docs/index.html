@@ -213,7 +213,7 @@ figcaption{font-size:12.5px;color:var(--ink-2);margin-top:4px}
   <h3 style="margin-top:32px">Unit tests on every PHP version</h3>
   <p class="note">The validation function called directly, 27 checks. Same result on every version, so the bugs do not depend on PHP.</p>
   <div id="unitmatrix"></div>
-  <h3 style="margin-top:32px">Cypress: one test per bug</h3>
+  <h3 style="margin-top:32px">Cypress: 11 bug tests</h3>
   <p class="note">Written as the correct behaviour. Red on 1.0.0 is the bug; green on 1.0.1 is the fix. Spec: <code>e2e/cypress/cypress/e2e/settings-bugs.cy.js</code>.</p>
   <div id="cypress"></div>
   <h3 style="margin-top:32px">Repeat runs</h3>
@@ -236,7 +236,7 @@ figcaption{font-size:12.5px;color:var(--ink-2);margin-top:4px}
   <div class="layers">
     <div class="panel layer"><h3>Manual exploratory testing <span>31 cases</span></h3><ul><li>Clean WordPress 7.2 in WordPress Playground, plugin uploaded and activated as admin.</li><li>Every save followed by a reload, so the report shows what was stored, not what the form displayed.</li><li>Screenshots of every failure.</li></ul></div>
     <div class="panel layer"><h3>Automated browser suite (Playwright) <span>54 cases × 10 runs</span></h3><ul><li>Types, clicks Save Changes, reloads and reads values back; keeps notices, PHP messages and two screenshots per case.</li><li>Original: PHP 8.3 debug off and on, PHP 7.4, WordPress 6.5, Firefox, plus a second run of each. Fixed: PHP 8.3 and 7.4, twice.</li><li><code>e2e/playwright/run_cases.py</code></li></ul></div>
-    <div class="panel layer"><h3>Cypress <span>11 bug tests, with video</span></h3><ul><li>One test per bug, written as the correct behaviour.</li><li>Original 0 of 11 pass; fixed 11 of 11.</li><li><code>e2e/cypress/</code></li></ul></div>
+    <div class="panel layer"><h3>Cypress <span>11 bug tests, with video</span></h3><ul><li>One test for 11 of the 15 bugs, written as the correct behaviour.</li><li>Original 0 of 11 pass; fixed 11 of 11.</li><li><code>e2e/cypress/</code></li></ul></div>
     <div class="panel layer"><h3>White-box unit tests <span>27 checks × 6 PHP versions</span></h3><ul><li>The validation function called directly with minimal WordPress stubs.</li><li>PHP 7.4, 8.0, 8.1, 8.2, 8.4 and 8.5: 4 pass, 23 fail on every version.</li></ul></div>
     <div class="panel layer"><h3>Code review <span>211 lines</span></h3><ul><li>Line-by-line read, plus <code>php -l</code>; the plugin also loads on PHP 7.4 and 8.0–8.5.</li><li>Nothing reported without reproduction in a browser or a unit test.</li></ul></div>
     <div class="panel layer"><h3>Devices and browsers <span>13 profiles + 3 browsers + 2 real mobile</span></h3><ul><li>Chrome and Safari engines from 320 px to 1920 px; Firefox at 375, 768 and 1366 px.</li><li>Android 16 emulator (Chrome) and iPhone 16 Pro simulator (iOS 18, Safari).</li></ul></div>

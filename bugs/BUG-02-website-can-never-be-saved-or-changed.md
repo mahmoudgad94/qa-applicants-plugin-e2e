@@ -12,7 +12,7 @@
 | How often | Every save. |
 | Workaround | None in the UI; only by editing the database. |
 | Component | `plugin_options_validate(), line 203 (copy only when stored value is '')` |
-| Found by | Manual, Automated browser suite, Unit tests U02-U03, Real Android and iOS |
+| Found by | Manual, Automated browser suite, Unit tests U02-U03, Android 16 emulator and iPhone 16 Pro simulator (iOS 18) |
 | Fix risk | Low. |
 | Related | [BUG-03](BUG-03-first-save-on-a-fresh-install-says-website-is-not-valid-for-.md), [BUG-10](BUG-10-javascript-and-ftp-urls-are-accepted-as-a-website.md), [BUG-11](BUG-11-with-wp-debug-on-every-save-breaks.md) |
 | Status in 1.0.1 | Fixed: 9 of 9 attempts pass on 1.0.1 |

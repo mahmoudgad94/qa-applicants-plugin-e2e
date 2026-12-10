@@ -12,7 +12,7 @@
 | How often | Every save. |
 | Workaround | None in the UI. |
 | Component | `plugin_options_validate(), lines 199-209 (returned array)` |
-| Found by | Manual, Automated browser suite, Unit test U01, Real Android and iOS |
+| Found by | Manual, Automated browser suite, Unit test U01, Android 16 emulator and iPhone 16 Pro simulator (iOS 18) |
 | Fix risk | Low: one key added to the returned array. |
 | Related | [BUG-05](BUG-05-required-markers-do-not-match-the-validation.md) |
 | Status in 1.0.1 | Fixed: 9 of 9 attempts pass on 1.0.1 |
@@ -112,9 +112,9 @@ Failure reasons recorded by the suite:
 
 _Android 16, Chrome: after the first save the Nickname field is empty again._
 
-<img src="../docs/img/real-ios18-iphone16pro-after-android-save.jpg" width="320" alt="Real device run: ios18 iphone16pro after android save">
+<img src="../docs/img/real-ios18-iphone16pro-after-android-save.jpg" width="320" alt="Device run (emulator or simulator): ios18 iphone16pro after android save">
 
-_Real device run: ios18 iphone16pro after android save_
+_Device run (emulator or simulator): ios18 iphone16pro after android save_
 
 <img src="../docs/img/debug-off-TC-002-after-save.jpg" width="640" alt="TC-002 on 1.0.0, right after Save Changes.">
 

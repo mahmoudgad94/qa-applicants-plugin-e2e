@@ -118,7 +118,7 @@
             <dt>Severity</dt><dd><b>${b.sev}</b>: ${esc(b.severity_why)}</dd>
             <dt>Priority</dt><dd><b>${b.priority}</b>: ${esc(b.priority_why)}</dd>
             <dt>Reproducibility</dt><dd>${esc(repro(b))}</dd>
-            <dt>Test environment</dt><dd>All runs: WordPress 7.2 and 6.5 (Playground), PHP 7.4 and 8.0-8.5, Chrome, Safari and Firefox engines, Android 16 and iOS 18; admin user</dd>
+            <dt>Test environment</dt><dd>All runs: WordPress 7.2 and 6.5 (Playground), PHP 7.4 and 8.0-8.5, Chrome, WebKit (Safari) and Firefox engines, an Android 16 emulator and an iOS 18 simulator; admin user</dd>
             <dt>Component</dt><dd class="mono">${esc(b.component)}</dd>
             <dt>Who is affected</dt><dd>${esc(b.who)} <span class="note">How often: ${esc(b.likelihood)}</span></dd>
             <dt>Workaround</dt><dd>${esc(b.workaround)}</dd>

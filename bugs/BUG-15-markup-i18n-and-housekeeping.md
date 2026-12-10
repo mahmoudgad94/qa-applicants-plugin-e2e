@@ -9,8 +9,8 @@
 | Type | Code quality (also Localization, Maintainability) |
 | Reproducibility | Always: seen on every page load, in every browser and screen size listed |
 | Who is affected | Developers and translators. |
-| How often | - |
-| Workaround | - |
+| How often | Not applicable: affects code and translation, not a user action. |
+| Workaround | Not applicable (code quality). |
 | Component | `Whole file` |
 | Found by | Code review, php -l on PHP 7.4 and 8.0-8.5 |
 | Fix risk | Low. |

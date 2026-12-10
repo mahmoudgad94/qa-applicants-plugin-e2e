@@ -152,7 +152,7 @@ def bug_page(b):
     shots = list(EVIDENCE.get(b['id'], []))
     for d in (b.get('devices') or []):
         if f'real-{d}' not in [n for n, _ in shots]:
-            shots.append((f'real-{d}', 'Real device run: ' + d.replace('-', ' ')))
+            shots.append((f'real-{d}', 'Device run (emulator or simulator): ' + d.replace('-', ' ')))
     for name, cap in shots:
         out += image(name, cap, 320 if name.startswith('real-') else 640)
     for i in ids[:2]:

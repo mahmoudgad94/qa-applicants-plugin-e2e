@@ -10,7 +10,7 @@
 | Reproducibility | Always: failed 14 of 14 recorded attempts (2 cases × 7 runs) |
 | Who is affected | Admins only (needs manage_options). |
 | How often | Needs a malicious or careless admin. |
-| Workaround | - |
+| Workaround | Only by not typing javascript: or ftp: URLs; the plugin itself offers no protection. |
 | Component | `FILTER_VALIDATE_URL accepts any scheme` |
 | Found by | Code review, Automated browser suite |
 | Fix risk | Low. |

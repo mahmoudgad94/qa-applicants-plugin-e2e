@@ -1,390 +1,390 @@
 {
- "scales": {
-  "severity": {
-   "Blocker": "The feature cannot be used at all and there is no workaround.",
-   "Critical": "User data is lost or the main action fails, silently or with no workaround.",
-   "Major": "A main rule is wrong; wrong data is accepted or right data is rejected; a workaround exists.",
-   "Minor": "Works, but looks wrong, is hard to use, or breaks a standard; low impact.",
-   "Trivial": "Cosmetic or code-style only; no effect on users."
+  "scales": {
+    "severity": {
+      "Blocker": "The feature cannot be used at all and there is no workaround.",
+      "Critical": "User data is lost or the main action fails, silently or with no workaround.",
+      "Major": "A main rule is wrong; wrong data is accepted or right data is rejected; a workaround exists.",
+      "Minor": "Works, but looks wrong, is hard to use, or breaks a standard; low impact.",
+      "Trivial": "Cosmetic or code-style only; no effect on users."
+    },
+    "priority": {
+      "P1": "Fix before release.",
+      "P2": "Fix in this release.",
+      "P3": "Fix in the next release.",
+      "P4": "Fix when convenient."
+    },
+    "types": {
+      "Functional": "A feature does not do what it should.",
+      "Data integrity": "Stored data is lost, wrong or overwritten.",
+      "Validation": "Input rules accept bad input or reject good input.",
+      "Visual / UI": "Layout, spacing or rendering is wrong.",
+      "Usability": "Works, but confuses or slows the user.",
+      "Accessibility": "Fails WCAG 2.2 or assistive-technology use.",
+      "Security": "Can be abused or weakens protection.",
+      "Compatibility": "Differs across PHP versions, browsers, devices or WordPress settings.",
+      "Error handling": "Errors, warnings or messages are wrong, missing or break the flow.",
+      "Localization": "Text cannot be translated or breaks for non-English input.",
+      "Code quality": "Standards, markup or maintainability; no direct user effect."
+    }
   },
-  "priority": {
-   "P1": "Fix before release.",
-   "P2": "Fix in this release.",
-   "P3": "Fix in the next release.",
-   "P4": "Fix when convenient."
-  },
-  "types": {
-   "Functional": "A feature does not do what it should.",
-   "Data integrity": "Stored data is lost, wrong or overwritten.",
-   "Validation": "Input rules accept bad input or reject good input.",
-   "Visual / UI": "Layout, spacing or rendering is wrong.",
-   "Usability": "Works, but confuses or slows the user.",
-   "Accessibility": "Fails WCAG 2.2 or assistive-technology use.",
-   "Security": "Can be abused or weakens protection.",
-   "Compatibility": "Differs across PHP versions, browsers, devices or WordPress settings.",
-   "Error handling": "Errors, warnings or messages are wrong, missing or break the flow.",
-   "Localization": "Text cannot be translated or breaks for non-English input.",
-   "Code quality": "Standards, markup or maintainability; no direct user effect."
+  "bugs": {
+    "BUG-01": {
+      "type": "Data integrity",
+      "subtypes": [
+        "Functional"
+      ],
+      "severity": "Critical",
+      "priority": "P1",
+      "severity_why": "Every nickname the user types is thrown away while the page says \"Settings saved.\" Silent data loss on a required field.",
+      "priority_why": "Affects every save on every site; the field is marked required, so users will notice and lose trust.",
+      "component": "plugin_options_validate(), lines 199-209 (returned array)",
+      "who": "Every admin who saves the form.",
+      "likelihood": "Every save.",
+      "workaround": "None in the UI.",
+      "found_by": [
+        "Manual",
+        "Automated browser suite",
+        "Unit test U01",
+        "Android 16 emulator and iPhone 16 Pro simulator (iOS 18)"
+      ],
+      "fix_risk": "Low: one key added to the returned array.",
+      "related": [
+        "BUG-05"
+      ]
+    },
+    "BUG-02": {
+      "type": "Data integrity",
+      "subtypes": [
+        "Functional"
+      ],
+      "severity": "Critical",
+      "priority": "P1",
+      "severity_why": "On a fresh install the website is never stored; on a site with an old value it can never be changed or cleared. No error is shown.",
+      "priority_why": "Every save; also stops users correcting a wrong URL.",
+      "component": "plugin_options_validate(), line 203 (copy only when stored value is '')",
+      "who": "Every admin.",
+      "likelihood": "Every save.",
+      "workaround": "None in the UI; only by editing the database.",
+      "found_by": [
+        "Manual",
+        "Automated browser suite",
+        "Unit tests U02-U03",
+        "Android 16 emulator and iPhone 16 Pro simulator (iOS 18)"
+      ],
+      "fix_risk": "Low.",
+      "related": [
+        "BUG-03",
+        "BUG-10",
+        "BUG-11"
+      ]
+    },
+    "BUG-03": {
+      "type": "Validation",
+      "subtypes": [
+        "Error handling",
+        "Functional"
+      ],
+      "severity": "Major",
+      "priority": "P1",
+      "severity_why": "A correct URL gets the error \"Website is not valid.\" on the first save, so the first thing a new user sees is a false error.",
+      "priority_why": "Hits every new install on the first save; it is the first impression of the plugin.",
+      "component": "Sanitize callback run twice by add_option() on the first save; second pass reads a missing key",
+      "who": "Every new site, first save only.",
+      "likelihood": "Once per site, 100% of fresh installs.",
+      "workaround": "Save a second time (the error goes away, the URL is still not stored because of BUG-02).",
+      "found_by": [
+        "Automated browser suite",
+        "Unit test U04",
+        "Android 16 emulator"
+      ],
+      "fix_risk": "Low.",
+      "related": [
+        "BUG-02",
+        "BUG-11"
+      ]
+    },
+    "BUG-04": {
+      "type": "Data integrity",
+      "subtypes": [
+        "Validation"
+      ],
+      "severity": "Major",
+      "priority": "P1",
+      "severity_why": "The error appears, but the invalid value replaces the user's last valid value anyway.",
+      "priority_why": "Any typo destroys good data; the error message gives a false sense of safety.",
+      "component": "plugin_options_validate(): add_settings_error() is called but the raw input is still returned",
+      "who": "Any admin who makes a typo.",
+      "likelihood": "Every invalid save.",
+      "workaround": "Retype the old value from memory.",
+      "found_by": [
+        "Manual",
+        "Automated browser suite",
+        "Unit tests"
+      ],
+      "fix_risk": "Medium: needs the old value per field.",
+      "related": [
+        "BUG-07",
+        "BUG-09"
+      ]
+    },
+    "BUG-05": {
+      "type": "Validation",
+      "subtypes": [
+        "Usability",
+        "Functional"
+      ],
+      "severity": "Major",
+      "priority": "P2",
+      "severity_why": "Fields marked * can be left empty; the field without * is forced. The form's own promise is wrong.",
+      "priority_why": "Empty required data reaches the database; users are blocked on an optional field.",
+      "component": "No nickname check; email checked only when not empty (line 181); address required (line 193)",
+      "who": "Every admin.",
+      "likelihood": "Whenever a field is left empty.",
+      "workaround": "Type something in Address.",
+      "found_by": [
+        "Manual",
+        "Automated browser suite",
+        "Unit tests U07-U09"
+      ],
+      "fix_risk": "Low; needs product decision on which fields are required.",
+      "related": [
+        "BUG-01"
+      ]
+    },
+    "BUG-06": {
+      "type": "Functional",
+      "subtypes": [
+        "Data integrity"
+      ],
+      "severity": "Major",
+      "priority": "P1",
+      "severity_why": "Users born in October cannot enter their date of birth; a stored October is shown as \"Choose...\" and erased by the next save.",
+      "priority_why": "About 1 in 12 users cannot complete the form correctly.",
+      "component": "Months array, lines 153-165 (no '10')",
+      "who": "Users born in October (~8%).",
+      "likelihood": "Always for them.",
+      "workaround": "None.",
+      "found_by": [
+        "Manual",
+        "Automated browser suite",
+        "iPhone native picker"
+      ],
+      "fix_risk": "Low.",
+      "related": []
+    },
+    "BUG-07": {
+      "type": "Validation",
+      "subtypes": [
+        "Error handling"
+      ],
+      "severity": "Major",
+      "priority": "P2",
+      "severity_why": "Valid years 1900-1969 are rejected although the message says 1900-2017; text like 1990abc is stored.",
+      "priority_why": "Blocks every user born before 1970 and stores bad data for others.",
+      "component": "Line 196: < 1970, intval(), trim() around the whole condition, && and || without brackets",
+      "who": "Users born 1900-1969; anyone with a typo.",
+      "likelihood": "Always for those inputs.",
+      "workaround": "None for 1900-1969.",
+      "found_by": [
+        "Manual",
+        "Automated browser suite",
+        "Unit tests",
+        "Code review"
+      ],
+      "fix_risk": "Low; upper limit 2017 needs product decision.",
+      "related": [
+        "BUG-04",
+        "BUG-08"
+      ]
+    },
+    "BUG-08": {
+      "type": "Validation",
+      "subtypes": [
+        "Data integrity"
+      ],
+      "severity": "Major",
+      "priority": "P2",
+      "severity_why": "Impossible dates (day 0, 32, 31 February, 29 February 2001) are stored as valid.",
+      "priority_why": "Any code that later reads the date will break or show nonsense.",
+      "component": "No check for day or full date",
+      "who": "Any admin.",
+      "likelihood": "Whenever a wrong day is typed.",
+      "workaround": "Type carefully.",
+      "found_by": [
+        "Automated browser suite",
+        "Unit tests"
+      ],
+      "fix_risk": "Low.",
+      "related": [
+        "BUG-07"
+      ]
+    },
+    "BUG-09": {
+      "type": "Validation",
+      "subtypes": [
+        "Localization",
+        "Error handling"
+      ],
+      "severity": "Major",
+      "priority": "P2",
+      "severity_why": "Real names with hyphens are rejected; symbols, HTML and Arabic-Indic digits are accepted; one input can show the same error twice.",
+      "priority_why": "Rejects real users (Mary-Jane) and accepts junk.",
+      "component": "Two partial blacklists, lines 178 and 187",
+      "who": "Users with hyphenated names; non-English input.",
+      "likelihood": "Always for those inputs.",
+      "workaround": "Remove the hyphen from the name.",
+      "found_by": [
+        "Manual",
+        "Automated browser suite",
+        "Unit tests"
+      ],
+      "fix_risk": "Low; name rules need product decision.",
+      "related": [
+        "BUG-04"
+      ]
+    },
+    "BUG-10": {
+      "type": "Security",
+      "subtypes": [
+        "Validation"
+      ],
+      "severity": "Minor",
+      "priority": "P2",
+      "severity_why": "javascript: and ftp: URLs pass validation. Not exploitable today only because the website is never stored (BUG-02) and output is escaped.",
+      "priority_why": "Becomes a stored-link risk (CWE-20, CWE-79 class) the moment BUG-02 is fixed, so fix both together.",
+      "component": "FILTER_VALIDATE_URL accepts any scheme",
+      "who": "Admins only (needs manage_options).",
+      "likelihood": "Needs a malicious or careless admin.",
+      "workaround": "Only by not typing javascript: or ftp: URLs; the plugin itself offers no protection.",
+      "found_by": [
+        "Code review",
+        "Automated browser suite"
+      ],
+      "fix_risk": "Low.",
+      "related": [
+        "BUG-02"
+      ],
+      "reference": "CWE-20 Improper Input Validation"
+    },
+    "BUG-11": {
+      "type": "Error handling",
+      "subtypes": [
+        "Compatibility",
+        "Functional"
+      ],
+      "severity": "Critical",
+      "priority": "P1",
+      "severity_why": "With WP_DEBUG and WP_DEBUG_DISPLAY on, every save ends on a blank options.php page with PHP warnings and \"headers already sent\"; the user never returns to the form. 54 of 54 saves broke, on PHP 7.4 and 8.x.",
+      "priority_why": "Developer and staging sites run with debug on; PHP 9 will turn these warnings into errors.",
+      "component": "Option keys read without defaults (lines 94, 110, 181, 203)",
+      "who": "Developers, staging sites, any site with debug display on.",
+      "likelihood": "Every save with debug display on.",
+      "workaround": "Turn WP_DEBUG_DISPLAY off (hides, does not fix).",
+      "found_by": [
+        "Debug-mode site",
+        "Automated browser suite",
+        "Unit test U23"
+      ],
+      "fix_risk": "Low.",
+      "related": [
+        "BUG-02",
+        "BUG-03"
+      ]
+    },
+    "BUG-12": {
+      "type": "Visual / UI",
+      "subtypes": [
+        "Compatibility",
+        "Usability"
+      ],
+      "severity": "Minor",
+      "priority": "P3",
+      "severity_why": "Chrome and Safari: fields touch the right edge with no margin. Firefox: fields run about 100 px past a 375 px screen and part of each field is hidden until the user scrolls sideways. Still usable.",
+      "priority_why": "Mobile admin use is common for quick edits; core settings pages do not do this.",
+      "component": "Form printed outside .wrap (lines 51-52); inputs size=40 without regular-text class",
+      "who": "Phone and portrait-tablet users.",
+      "likelihood": "Always at 768 px wide or less.",
+      "workaround": "None needed to use it; rotate to landscape on large phones.",
+      "found_by": [
+        "13 device profiles (Chrome, Safari engines)",
+        "Firefox at 375, 768, 1366 px",
+        "Android 16 emulator",
+        "iPhone 16 Pro simulator (iOS 18)",
+        "Cypress"
+      ],
+      "fix_risk": "Low.",
+      "related": [
+        "BUG-13"
+      ]
+    },
+    "BUG-13": {
+      "type": "Accessibility",
+      "subtypes": [
+        "Usability",
+        "Visual / UI"
+      ],
+      "severity": "Minor",
+      "priority": "P3",
+      "severity_why": "Screen readers announce unnamed edit fields; required state is not exposed; the Save button is 23 px tall; help text is 10 px.",
+      "priority_why": "WCAG 2.2 AA failures (1.3.1, 3.3.2, 4.1.2, 2.5.8); WordPress core targets AA.",
+      "component": "add_settings_field() without label_for; custom submit without button-primary",
+      "who": "Screen-reader, keyboard and touch users.",
+      "likelihood": "Always.",
+      "workaround": "None for screen-reader users.",
+      "found_by": [
+        "Device measurements",
+        "Code review",
+        "axe scan"
+      ],
+      "fix_risk": "Low.",
+      "related": [
+        "BUG-12"
+      ],
+      "reference": "WCAG 2.2 SC 1.3.1, 3.3.2, 4.1.2, 2.5.8"
+    },
+    "BUG-14": {
+      "type": "Validation",
+      "subtypes": [
+        "Data integrity",
+        "Usability"
+      ],
+      "severity": "Minor",
+      "priority": "P3",
+      "severity_why": "A valid email or URL copied with a space is rejected; a name made of a non-breaking space is accepted; a typed &amp; turns into & on the next save.",
+      "priority_why": "Copy-paste is common; data changes without the user editing it.",
+      "component": "No Unicode-aware trim before checks; esc_attr() does not double-encode",
+      "who": "Users who paste values.",
+      "likelihood": "When pasting.",
+      "workaround": "Delete the space by hand.",
+      "found_by": [
+        "Automated browser suite",
+        "Code review"
+      ],
+      "fix_risk": "Low.",
+      "related": [
+        "BUG-04"
+      ]
+    },
+    "BUG-15": {
+      "type": "Code quality",
+      "subtypes": [
+        "Localization",
+        "Maintainability"
+      ],
+      "severity": "Trivial",
+      "priority": "P4",
+      "severity_why": "No direct user effect today.",
+      "priority_why": "Blocks translation and risks name clashes with other plugins (plugin_options_validate is a generic global name).",
+      "component": "Whole file",
+      "who": "Developers and translators.",
+      "likelihood": "Not applicable: affects code and translation, not a user action.",
+      "workaround": "Not applicable (code quality).",
+      "found_by": [
+        "Code review",
+        "php -l on PHP 7.4 and 8.0-8.5"
+      ],
+      "fix_risk": "Low.",
+      "related": []
+    }
   }
- },
- "bugs": {
-  "BUG-01": {
-   "type": "Data integrity",
-   "subtypes": [
-    "Functional"
-   ],
-   "severity": "Critical",
-   "priority": "P1",
-   "severity_why": "Every nickname the user types is thrown away while the page says \"Settings saved.\" Silent data loss on a required field.",
-   "priority_why": "Affects every save on every site; the field is marked required, so users will notice and lose trust.",
-   "component": "plugin_options_validate(), lines 199-209 (returned array)",
-   "who": "Every admin who saves the form.",
-   "likelihood": "Every save.",
-   "workaround": "None in the UI.",
-   "found_by": [
-    "Manual",
-    "Automated browser suite",
-    "Unit test U01",
-    "Real Android and iOS"
-   ],
-   "fix_risk": "Low: one key added to the returned array.",
-   "related": [
-    "BUG-05"
-   ]
-  },
-  "BUG-02": {
-   "type": "Data integrity",
-   "subtypes": [
-    "Functional"
-   ],
-   "severity": "Critical",
-   "priority": "P1",
-   "severity_why": "On a fresh install the website is never stored; on a site with an old value it can never be changed or cleared. No error is shown.",
-   "priority_why": "Every save; also stops users correcting a wrong URL.",
-   "component": "plugin_options_validate(), line 203 (copy only when stored value is '')",
-   "who": "Every admin.",
-   "likelihood": "Every save.",
-   "workaround": "None in the UI; only by editing the database.",
-   "found_by": [
-    "Manual",
-    "Automated browser suite",
-    "Unit tests U02-U03",
-    "Real Android and iOS"
-   ],
-   "fix_risk": "Low.",
-   "related": [
-    "BUG-03",
-    "BUG-10",
-    "BUG-11"
-   ]
-  },
-  "BUG-03": {
-   "type": "Validation",
-   "subtypes": [
-    "Error handling",
-    "Functional"
-   ],
-   "severity": "Major",
-   "priority": "P1",
-   "severity_why": "A correct URL gets the error \"Website is not valid.\" on the first save, so the first thing a new user sees is a false error.",
-   "priority_why": "Hits every new install on the first save; it is the first impression of the plugin.",
-   "component": "Sanitize callback run twice by add_option() on the first save; second pass reads a missing key",
-   "who": "Every new site, first save only.",
-   "likelihood": "Once per site, 100% of fresh installs.",
-   "workaround": "Save a second time (the error goes away, the URL is still not stored because of BUG-02).",
-   "found_by": [
-    "Automated browser suite",
-    "Unit test U04",
-    "Real Android 16"
-   ],
-   "fix_risk": "Low.",
-   "related": [
-    "BUG-02",
-    "BUG-11"
-   ]
-  },
-  "BUG-04": {
-   "type": "Data integrity",
-   "subtypes": [
-    "Validation"
-   ],
-   "severity": "Major",
-   "priority": "P1",
-   "severity_why": "The error appears, but the invalid value replaces the user's last valid value anyway.",
-   "priority_why": "Any typo destroys good data; the error message gives a false sense of safety.",
-   "component": "plugin_options_validate(): add_settings_error() is called but the raw input is still returned",
-   "who": "Any admin who makes a typo.",
-   "likelihood": "Every invalid save.",
-   "workaround": "Retype the old value from memory.",
-   "found_by": [
-    "Manual",
-    "Automated browser suite",
-    "Unit tests"
-   ],
-   "fix_risk": "Medium: needs the old value per field.",
-   "related": [
-    "BUG-07",
-    "BUG-09"
-   ]
-  },
-  "BUG-05": {
-   "type": "Validation",
-   "subtypes": [
-    "Usability",
-    "Functional"
-   ],
-   "severity": "Major",
-   "priority": "P2",
-   "severity_why": "Fields marked * can be left empty; the field without * is forced. The form's own promise is wrong.",
-   "priority_why": "Empty required data reaches the database; users are blocked on an optional field.",
-   "component": "No nickname check; email checked only when not empty (line 181); address required (line 193)",
-   "who": "Every admin.",
-   "likelihood": "Whenever a field is left empty.",
-   "workaround": "Type something in Address.",
-   "found_by": [
-    "Manual",
-    "Automated browser suite",
-    "Unit tests U07-U09"
-   ],
-   "fix_risk": "Low; needs product decision on which fields are required.",
-   "related": [
-    "BUG-01"
-   ]
-  },
-  "BUG-06": {
-   "type": "Functional",
-   "subtypes": [
-    "Data integrity"
-   ],
-   "severity": "Major",
-   "priority": "P1",
-   "severity_why": "Users born in October cannot enter their date of birth; a stored October is shown as \"Choose...\" and erased by the next save.",
-   "priority_why": "About 1 in 12 users cannot complete the form correctly.",
-   "component": "Months array, lines 153-165 (no '10')",
-   "who": "Users born in October (~8%).",
-   "likelihood": "Always for them.",
-   "workaround": "None.",
-   "found_by": [
-    "Manual",
-    "Automated browser suite",
-    "iPhone native picker"
-   ],
-   "fix_risk": "Low.",
-   "related": []
-  },
-  "BUG-07": {
-   "type": "Validation",
-   "subtypes": [
-    "Error handling"
-   ],
-   "severity": "Major",
-   "priority": "P2",
-   "severity_why": "Valid years 1900-1969 are rejected although the message says 1900-2017; text like 1990abc is stored.",
-   "priority_why": "Blocks every user born before 1970 and stores bad data for others.",
-   "component": "Line 196: < 1970, intval(), trim() around the whole condition, && and || without brackets",
-   "who": "Users born 1900-1969; anyone with a typo.",
-   "likelihood": "Always for those inputs.",
-   "workaround": "None for 1900-1969.",
-   "found_by": [
-    "Manual",
-    "Automated browser suite",
-    "Unit tests",
-    "Code review"
-   ],
-   "fix_risk": "Low; upper limit 2017 needs product decision.",
-   "related": [
-    "BUG-04",
-    "BUG-08"
-   ]
-  },
-  "BUG-08": {
-   "type": "Validation",
-   "subtypes": [
-    "Data integrity"
-   ],
-   "severity": "Major",
-   "priority": "P2",
-   "severity_why": "Impossible dates (day 0, 32, 31 February, 29 February 2001) are stored as valid.",
-   "priority_why": "Any code that later reads the date will break or show nonsense.",
-   "component": "No check for day or full date",
-   "who": "Any admin.",
-   "likelihood": "Whenever a wrong day is typed.",
-   "workaround": "Type carefully.",
-   "found_by": [
-    "Automated browser suite",
-    "Unit tests"
-   ],
-   "fix_risk": "Low.",
-   "related": [
-    "BUG-07"
-   ]
-  },
-  "BUG-09": {
-   "type": "Validation",
-   "subtypes": [
-    "Localization",
-    "Error handling"
-   ],
-   "severity": "Major",
-   "priority": "P2",
-   "severity_why": "Real names with hyphens are rejected; symbols, HTML and Arabic-Indic digits are accepted; one input can show the same error twice.",
-   "priority_why": "Rejects real users (Mary-Jane) and accepts junk.",
-   "component": "Two partial blacklists, lines 178 and 187",
-   "who": "Users with hyphenated names; non-English input.",
-   "likelihood": "Always for those inputs.",
-   "workaround": "Remove the hyphen from the name.",
-   "found_by": [
-    "Manual",
-    "Automated browser suite",
-    "Unit tests"
-   ],
-   "fix_risk": "Low; name rules need product decision.",
-   "related": [
-    "BUG-04"
-   ]
-  },
-  "BUG-10": {
-   "type": "Security",
-   "subtypes": [
-    "Validation"
-   ],
-   "severity": "Minor",
-   "priority": "P2",
-   "severity_why": "javascript: and ftp: URLs pass validation. Not exploitable today only because the website is never stored (BUG-02) and output is escaped.",
-   "priority_why": "Becomes a stored-link risk (CWE-20, CWE-79 class) the moment BUG-02 is fixed, so fix both together.",
-   "component": "FILTER_VALIDATE_URL accepts any scheme",
-   "who": "Admins only (needs manage_options).",
-   "likelihood": "Needs a malicious or careless admin.",
-   "workaround": "-",
-   "found_by": [
-    "Code review",
-    "Automated browser suite"
-   ],
-   "fix_risk": "Low.",
-   "related": [
-    "BUG-02"
-   ],
-   "reference": "CWE-20 Improper Input Validation"
-  },
-  "BUG-11": {
-   "type": "Error handling",
-   "subtypes": [
-    "Compatibility",
-    "Functional"
-   ],
-   "severity": "Critical",
-   "priority": "P1",
-   "severity_why": "With WP_DEBUG and WP_DEBUG_DISPLAY on, every save ends on a blank options.php page with PHP warnings and \"headers already sent\"; the user never returns to the form. 54 of 54 saves broke, on PHP 7.4 and 8.x.",
-   "priority_why": "Developer and staging sites run with debug on; PHP 9 will turn these warnings into errors.",
-   "component": "Option keys read without defaults (lines 94, 110, 181, 203)",
-   "who": "Developers, staging sites, any site with debug display on.",
-   "likelihood": "Every save with debug display on.",
-   "workaround": "Turn WP_DEBUG_DISPLAY off (hides, does not fix).",
-   "found_by": [
-    "Debug-mode site",
-    "Automated browser suite",
-    "Unit test U23"
-   ],
-   "fix_risk": "Low.",
-   "related": [
-    "BUG-02",
-    "BUG-03"
-   ]
-  },
-  "BUG-12": {
-   "type": "Visual / UI",
-   "subtypes": [
-    "Compatibility",
-    "Usability"
-   ],
-   "severity": "Minor",
-   "priority": "P3",
-   "severity_why": "Chrome and Safari: fields touch the right edge with no margin. Firefox: fields run about 100 px past a 375 px screen and part of each field is hidden until the user scrolls sideways. Still usable.",
-   "priority_why": "Mobile admin use is common for quick edits; core settings pages do not do this.",
-   "component": "Form printed outside .wrap (lines 51-52); inputs size=40 without regular-text class",
-   "who": "Phone and portrait-tablet users.",
-   "likelihood": "Always at 768 px wide or less.",
-   "workaround": "None needed to use it; rotate to landscape on large phones.",
-   "found_by": [
-    "13 device profiles (Chrome, Safari engines)",
-    "Firefox at 375, 768, 1366 px",
-    "Real Android 16",
-    "Real iOS 18",
-    "Cypress"
-   ],
-   "fix_risk": "Low.",
-   "related": [
-    "BUG-13"
-   ]
-  },
-  "BUG-13": {
-   "type": "Accessibility",
-   "subtypes": [
-    "Usability",
-    "Visual / UI"
-   ],
-   "severity": "Minor",
-   "priority": "P3",
-   "severity_why": "Screen readers announce unnamed edit fields; required state is not exposed; the Save button is 23 px tall; help text is 10 px.",
-   "priority_why": "WCAG 2.2 AA failures (1.3.1, 3.3.2, 4.1.2, 2.5.8); WordPress core targets AA.",
-   "component": "add_settings_field() without label_for; custom submit without button-primary",
-   "who": "Screen-reader, keyboard and touch users.",
-   "likelihood": "Always.",
-   "workaround": "None for screen-reader users.",
-   "found_by": [
-    "Device measurements",
-    "Code review",
-    "axe scan"
-   ],
-   "fix_risk": "Low.",
-   "related": [
-    "BUG-12"
-   ],
-   "reference": "WCAG 2.2 SC 1.3.1, 3.3.2, 4.1.2, 2.5.8"
-  },
-  "BUG-14": {
-   "type": "Validation",
-   "subtypes": [
-    "Data integrity",
-    "Usability"
-   ],
-   "severity": "Minor",
-   "priority": "P3",
-   "severity_why": "A valid email or URL copied with a space is rejected; a name made of a non-breaking space is accepted; a typed &amp; turns into & on the next save.",
-   "priority_why": "Copy-paste is common; data changes without the user editing it.",
-   "component": "No Unicode-aware trim before checks; esc_attr() does not double-encode",
-   "who": "Users who paste values.",
-   "likelihood": "When pasting.",
-   "workaround": "Delete the space by hand.",
-   "found_by": [
-    "Automated browser suite",
-    "Code review"
-   ],
-   "fix_risk": "Low.",
-   "related": [
-    "BUG-04"
-   ]
-  },
-  "BUG-15": {
-   "type": "Code quality",
-   "subtypes": [
-    "Localization",
-    "Maintainability"
-   ],
-   "severity": "Trivial",
-   "priority": "P4",
-   "severity_why": "No direct user effect today.",
-   "priority_why": "Blocks translation and risks name clashes with other plugins (plugin_options_validate is a generic global name).",
-   "component": "Whole file",
-   "who": "Developers and translators.",
-   "likelihood": "-",
-   "workaround": "-",
-   "found_by": [
-    "Code review",
-    "php -l on PHP 7.4 and 8.0-8.5"
-   ],
-   "fix_risk": "Low.",
-   "related": []
-  }
- }
 }

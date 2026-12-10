@@ -12,7 +12,7 @@
 | How often | Always at 768 px wide or less. |
 | Workaround | None needed to use it; rotate to landscape on large phones. |
 | Component | `Form printed outside .wrap (lines 51-52); inputs size=40 without regular-text class` |
-| Found by | 13 device profiles (Chrome, Safari engines), Firefox at 375, 768, 1366 px, Real Android 16, Real iOS 18, Cypress |
+| Found by | 13 device profiles (Chrome, Safari engines), Firefox at 375, 768, 1366 px, Android 16 emulator, iPhone 16 Pro simulator (iOS 18), Cypress |
 | Fix risk | Low. |
 | Related | [BUG-13](BUG-13-no-field-has-a-label-save-button-is-23-px-tall.md) |
 | Status in 1.0.1 | Fixed: no overflow on any of 13 screen sizes |
@@ -28,7 +28,7 @@ Fields keep the same 10-12 px side margin as WordPress core settings screens.
 
 ## Actual
 
-On every profile up to 768 px (9 of 13, plus real Android and iOS) 7 fields end exactly at the screen edge with 0 px margin, and the page is 1 px wider than the screen, so it moves sideways when swiped. Desktop and large tablets are fine. Firefox is worse: at 375 px the fields are 465 px wide and run 101 px past the screen, so the page scrolls about 100 px sideways (at 768 px: 1 px past).
+On every profile up to 768 px (9 of 13, plus the Android emulator and iPhone simulator) 7 fields end exactly at the screen edge with 0 px margin, and the page is 1 px wider than the screen, so it moves sideways when swiped. Desktop and large tablets are fine. Firefox is worse: at 375 px the fields are 465 px wide and run 101 px past the screen, so the page scrolls about 100 px sideways (at 768 px: 1 px past).
 
 ## Cause in the code
 
@@ -44,9 +44,9 @@ Move the form into .wrap and use class="regular-text".
 
 _Firefox, 375 px: the fields run about 100 px past the screen._
 
-<img src="../docs/img/real-ios18-iphone16pro-after-android-save.jpg" width="320" alt="Real device run: ios18 iphone16pro after android save">
+<img src="../docs/img/real-ios18-iphone16pro-after-android-save.jpg" width="320" alt="Device run (emulator or simulator): ios18 iphone16pro after android save">
 
-_Real device run: ios18 iphone16pro after android save_
+_Device run (emulator or simulator): ios18 iphone16pro after android save_
 
 Automated checks for this bug: [Playwright cases](../e2e/playwright/cases.json), [Cypress test](../e2e/cypress/cypress/e2e/settings-bugs.cy.js) ([video, 1.0.0](../docs/video/cypress-original.mp4), [video, 1.0.1](../docs/video/cypress-fixed.mp4)).
 

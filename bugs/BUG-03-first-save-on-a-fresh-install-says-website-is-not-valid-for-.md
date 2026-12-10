@@ -12,7 +12,7 @@
 | How often | Once per site, 100% of fresh installs. |
 | Workaround | Save a second time (the error goes away, the URL is still not stored because of BUG-02). |
 | Component | `Sanitize callback run twice by add_option() on the first save; second pass reads a missing key` |
-| Found by | Automated browser suite, Unit test U04, Real Android 16 |
+| Found by | Automated browser suite, Unit test U04, Android 16 emulator |
 | Fix risk | Low. |
 | Related | [BUG-02](BUG-02-website-can-never-be-saved-or-changed.md), [BUG-11](BUG-11-with-wp-debug-on-every-save-breaks.md) |
 | Status in 1.0.1 | Fixed: 3 of 3 attempts pass on 1.0.1 |

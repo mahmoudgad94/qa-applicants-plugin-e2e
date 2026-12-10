@@ -13,7 +13,7 @@ Test work on **QA Applicants Test 1.0.0**, the WordPress plugin from the WPMU DE
 | Bugs | **15**: 3 critical, 7 major, 4 minor, 1 trivial, each with type, severity, priority and the reason for each |
 | E2E cases (Playwright) | **54**, run **10 times** across PHP 7.4 / 8.3, WP_DEBUG on / off, WordPress 6.5 / 7.2, Chromium / Firefox. Repeats match 100% |
 | Result on 1.0.0 | 12 pass, 42 fail with debug off; **0 of 54** with WP_DEBUG on, because every save breaks |
-| E2E per bug (Cypress) | 11 tests with video: **0 / 11** pass on 1.0.0, **11 / 11** on 1.0.1 |
+| E2E per bug (Cypress) | 11 tests with video (BUG-03 and BUG-14 are covered by Playwright cases, BUG-11 by the WP_DEBUG runs, BUG-15 by the RTL check and code review): **0 / 11** pass on 1.0.0, **11 / 11** on 1.0.1 |
 | Unit (white-box) | 27 checks of `plugin_options_validate()` on PHP 7.4, 8.0, 8.1, 8.2, 8.4, 8.5: 4 pass, 23 fail on every version |
 | Devices | 13 screen sizes (320–1920 px, Chromium and WebKit), Firefox at 375/768/1366 px, Android 16 emulator, iPhone 16 Pro simulator |
 | Environments | Editor / Author / Subscriber roles, Multisite, next to Smush, Forminator and Hummingbird, Arabic right-to-left admin, keyboard only, axe-core WCAG 2.2 AA |
@@ -50,7 +50,7 @@ The tests are written as the **correct** behaviour. On 1.0.0 a failing test is a
 | Layer | Tool | What it checks |
 |---|---|---|
 | E2E form cases | Playwright (Python) | Types each case into the real form, clicks Save Changes, records the notices and PHP messages, reloads, and reads back what was stored. Two screenshots per case |
-| E2E per bug | Cypress | One test per bug, recorded on video |
+| E2E per bug | Cypress | One test for 11 of the 15 bugs, recorded on video |
 | White-box | PHP | `plugin_options_validate()` called directly with minimal WordPress stubs |
 | Devices | Playwright | Overflow, margins, tap-target size and screenshots at 13 sizes |
 | Environments | Playwright | Roles and forged requests, Multisite, plugin conflicts, RTL, keyboard, axe-core |
@@ -95,7 +95,7 @@ pip install -r e2e/playwright/requirements.txt && python -m playwright install c
 python e2e/playwright/run_cases.py http://127.0.0.1:9400 results/local/playwright
 python scripts/check_baseline.py playwright results/local/playwright/results.json original-debug-off
 
-# 3. Cypress: one test per bug, with video
+# 3. Cypress: 11 bug tests, with video
 cd e2e/cypress && npm ci && QA_BASE_URL=http://127.0.0.1:9400 npx cypress run --reporter json > ../../results/local/cypress.txt; cd ../..
 python scripts/check_baseline.py cypress results/local/cypress.txt original
 
